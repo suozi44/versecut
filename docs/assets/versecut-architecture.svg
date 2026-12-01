@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Versecut 6-Layer Optical Stage & Vocal-First Pipeline Architecture">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17161B"/>
+      <stop offset="100%" stop-color="#111015"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97757"/>
+      <stop offset="100%" stop-color="#F2C46B"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6A9BCC"/>
+      <stop offset="100%" stop-color="#788C5D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="520" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="518" rx="19" fill="none" stroke="rgba(250,249,245,0.12)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="44" y="48" fill="#FAF9F5" font-family="'Georgia', serif" font-size="24" font-weight="700" letter-spacing="0.5">Versecut v3.0 · Vocal-First Pipeline &amp; 6-Layer Cinema Optical Stage</text>
+  <text x="44" y="72" fill="#A8A39A" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="1.4">ZERO PYTHON · ZERO NPM AT CORE RUNTIME · NODE ESM + CHROMIUM CDP + FFMPEG + OPTIONAL REMOTION</text>
+
+  <!-- Left Column: 5-Step Vocal-First Pipeline -->
+  <g transform="translate(44, 102)">
+    <text x="0" y="0" fill="#F2C46B" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.8">01 · VOCAL-FIRST DIRECTION PIPELINE</text>
+
+    <g transform="translate(0, 18)">
+      <rect width="340" height="62" rx="12" fill="#212028" stroke="rgba(250,249,245,0.12)"/>
+      <rect x="12" y="14" width="6" height="34" rx="3" fill="#D97757"/>
+      <text x="30" y="30" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">1. Lyrics &amp; Meaning (词 → 意)</text>
+      <text x="30" y="50" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="12">LRC/SRT/VTT word timings + plain-language intent</text>
+    </g>
+
+    <g transform="translate(0, 92)">
+      <rect width="340" height="62" rx="12" fill="#212028" stroke="rgba(250,249,245,0.12)"/>
+      <rect x="12" y="14" width="6" height="34" rx="3" fill="#F2C46B"/>
+      <text x="30" y="30" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">2. Acoustic Beat Evidence (拍)</text>
+      <text x="30" y="50" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="12">10ms spectral onsets &amp; dropouts · SHA-256 bound</text>
+    </g>
+
+    <g transform="translate(0, 166)">
+      <rect width="340" height="62" rx="12" fill="#212028" stroke="rgba(250,249,245,0.12)"/>
+      <rect x="12" y="14" width="6" height="34" rx="3" fill="#6A9BCC"/>
+      <text x="30" y="30" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">3. Style Audition (画 · 10 Native Styles)</text>
+      <text x="30" y="50" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="12">3-still audition · adopt / adapt / bypass decision</text>
+    </g>
+
+    <g transform="translate(0, 240)">
+      <rect width="340" height="62" rx="12" fill="#212028" stroke="rgba(250,249,245,0.12)"/>
+      <rect x="12" y="14" width="6" height="34" rx="3" fill="#788C5D"/>
+      <text x="30" y="30" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">4. Dry-Vocal Master + Harmony Foley (声)</text>
+      <text x="30" y="50" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="12">Original song untouched · opt-in foley ducks 300-3.5kHz</text>
+    </g>
+
+    <g transform="translate(0, 314)">
+      <rect width="340" height="62" rx="12" fill="#261F22" stroke="rgba(217,119,87,0.45)"/>
+      <rect x="12" y="14" width="6" height="34" rx="3" fill="url(#accent)"/>
+      <text x="30" y="30" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="14.5" font-weight="700">5. 4 Automated Gates &amp; 3-Eye Review</text>
+      <text x="30" y="50" fill="#E4C8B4" font-family="system-ui, sans-serif" font-size="12">Camera · Sync/AAC 0ms · Real DOM · Rhythm + Proxy</text>
+    </g>
+  </g>
+
+  <!-- Connector Arrow -->
+  <g stroke="url(#accent)" stroke-width="2.5" fill="none">
+    <path d="M398 292 L434 292"/>
+    <path d="M426 285 L435 292 L426 299"/>
+  </g>
+
+  <!-- Right Column: 6-Layer Optical Cinema Stage Stack -->
+  <g transform="translate(454, 102)">
+    <text x="0" y="0" fill="#F2C46B" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.8">02 · 6-LAYER DETERMINISTIC OPTICAL STAGE (16:9 &amp; 9:16 DOUYIN SAFE-ZONE)</text>
+
+    <!-- L6 Subtitle (Top) -->
+    <g transform="translate(0, 18)">
+      <rect width="702" height="54" rx="11" fill="#2A2022" stroke="#D97757" stroke-width="1.6"/>
+      <text x="20" y="25" fill="#F6D58E" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L6  #subtitle-layer</text>
+      <text x="220" y="25" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Screen-Space Editorial Lyrics (Strictly ABOVE FX, Zero Shake)</text>
+      <text x="20" y="43" fill="#C9BEB4" font-family="system-ui, sans-serif" font-size="11.5">Word-timed highlight · >=5% frame height (54px 16:9 / 96px 9:16) · Verified via real DOM getBoundingClientRect()</text>
+    </g>
+
+    <!-- L5 FX -->
+    <g transform="translate(0, 80)">
+      <rect width="702" height="52" rx="11" fill="#21202A" stroke="rgba(250,249,245,0.16)"/>
+      <text x="20" y="24" fill="#6A9BCC" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L5  #fx-layer</text>
+      <text x="220" y="24" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Optical Cinema Atmosphere</text>
+      <text x="20" y="41" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="11.5">Restrained vignette (&lt;=0.48) · Breathing volumetric light · Chorus beat flash · Deterministic 24Hz film/paper grain</text>
+    </g>
+
+    <!-- L4 Fore -->
+    <g transform="translate(0, 140)">
+      <rect width="702" height="52" rx="11" fill="#1F1E28" stroke="rgba(250,249,245,0.14)"/>
+      <text x="20" y="24" fill="#788C5D" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L4  #fore-layer</text>
+      <text x="220" y="24" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">1.42x Foreground Parallax &amp; Framing</text>
+      <text x="20" y="41" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="11.5">Overscanned +60px · Swaying sheer curtains, pine boughs, proscenium tunnel arch, sunlit bokeh motes</text>
+    </g>
+
+    <!-- L3 World -->
+    <g transform="translate(0, 200)">
+      <rect width="702" height="56" rx="11" fill="#24222D" stroke="#6A9BCC" stroke-width="1.4"/>
+      <text x="20" y="25" fill="#F2C46B" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L3  #world-mount</text>
+      <text x="220" y="25" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">1.0x Narrative Hero World &amp; DOM Anchors</text>
+      <text x="20" y="44" fill="#C9C4BA" font-family="system-ui, sans-serif" font-size="11.5">10 generative art engines (Watercolor · Shan-Shui · 320x180 Pixel · Torn Paper · Riso · Ukiyo-e · One-Line) + heroBounds</text>
+    </g>
+
+    <!-- L2 Ghost -->
+    <g transform="translate(0, 264)">
+      <rect width="702" height="50" rx="11" fill="#1D1C25" stroke="rgba(250,249,245,0.12)"/>
+      <text x="20" y="23" fill="#B0AEA5" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L2  #ghost-layer</text>
+      <text x="220" y="23" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">Frozen Cross-Shot Mist Dissolve</text>
+      <text x="20" y="40" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="11.5">Peak 0.76 smooth film dissolve between outgoing &amp; incoming shots — zero harsh visual snaps</text>
+    </g>
+
+    <!-- L1 BG -->
+    <g transform="translate(0, 322)">
+      <rect width="702" height="54" rx="11" fill="#1A1922" stroke="rgba(250,249,245,0.12)"/>
+      <text x="20" y="24" fill="#D97757" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">L1  #bg-layer</text>
+      <text x="220" y="24" fill="#FAF9F5" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">0.38x Distant Atmospheric Canvas (+60px Overscan)</text>
+      <text x="20" y="42" fill="#A8A39A" font-family="system-ui, sans-serif" font-size="11.5">Offscreen-cached procedural washes, FBM peaks, curl-noise nebula &amp; C1 world camera (PUNCH &lt;=0.06, zero rotZ)</text>
+    </g>
+  </g>
+</svg>

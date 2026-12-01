@@ -1,0 +1,43 @@
+Versecut (词镜) — computational art references
+
+styles/_shared/craft.mjs implements seeded Canvas drawing for this project.
+These credits distinguish visual techniques from redistributed recordings,
+artwork, fonts, or an endorsement; none of those are supplied by the authors.
+
+* Lingdong Huang, {Shan, Shui}*: variable-width ink strokes and layered
+  procedural mountains informed the brush and landscape routines. Upstream:
+  https://github.com/LingDong-/shan-shui-inf (MIT; notice below).
+* Tyler Hobbs, A Guide to Simulating Watercolor Paint with Generative Art
+  (2017): recursive polygon deformation and translucent washes. This is a
+  technique citation, not a license to reuse the author's illustrations.
+  https://www.tylerxhobbs.com/words/a-guide-to-simulating-watercolor-paint-with-generative-art
+* Anthropic's brand-guidelines and algorithmic-art skills: palette references
+  and seeded flow-field studies, respectively. The upstream examples have
+  their own Apache-2.0 license; no upstream skill, logo or font is bundled.
+  https://github.com/anthropics/skills/tree/main/skills/brand-guidelines
+  https://github.com/anthropics/skills/tree/main/skills/algorithmic-art
+
+Versecut's source is covered by the adjacent LICENSE. The shipped showcase
+uses original lyrics and synthesized audio. FFmpeg, the browser and optional
+Remotion packages are external tools and retain their own licenses.
+
+MIT License — {Shan, Shui}*
+Copyright (c) 2018 Lingdong Huang
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

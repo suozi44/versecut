@@ -1,0 +1,368 @@
+#!/usr/bin/env node
+import path from 'node:path';
+import { existsSync, realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import {
+  invariant,
+  readJsonSafe,
+  writeJson,
+  exists,
+  projectFile,
+  assertPublic,
+  safeError,
+  shaFile,
+  protectOutput,
+} from './utils/io.mjs';
+import { doctor } from './utils/doctor.mjs';
+import { initProject } from './utils/init.mjs';
+import { importLyrics } from './audio/lyrics-parser.mjs';
+import { extractBeatEvents } from './audio/beat-events.mjs';
+import { beatClick } from './audio/beat-click.mjs';
+import { mixAudio } from './audio/foley-mixer.mjs';
+import { mixPicture, pictureRange } from './audio/mux-master.mjs';
+import { measureAudioOffset } from './audio/loudness-offset.mjs';
+import { validateStoryboard, clipDuration } from './schema/validate-storyboard.mjs';
+import { boardForAspect, loadProject, skillDefault } from './render/project.mjs';
+import { renderStills, renderVideo } from './render/chunk-renderer.mjs';
+import { renderRemotion } from './render/remotion.mjs';
+import { buildGallery } from './render/gallery-builder.mjs';
+import { lintCamera } from './gates/camera-lint.mjs';
+import { lintSync } from './gates/sync-lint.mjs';
+import { runLayoutLint } from './gates/layout-lint.mjs';
+import { lintRhythm } from './gates/rhythm-lint.mjs';
+import { prepareReview, parseTime } from './gates/review-prep.mjs';
+
+const help = {
+  doctor: '[--compare previous.json] [--out doctor.json] — required and optional capability evidence',
+  init: '[--project DIR] [--audio SONG --lyrics LRC|SRT|VTT|JSON] [--start SEC --duration SEC --fps N --aspect 16:9|9:16|1:1|4:5 --style ID --title TEXT] — create an editable vocal-first draft',
+  lyrics:
+    '--input LRC|SRT|VTT|JSON [--duration SOURCE_END_SEC] [--out lyrics.v3.json] — preserve explicit word timings and metadata',
+  analyze:
+    '[--project DIR | --audio SONG] [--source-offset SEC --duration SEC --bpm N] [--out FILE] — bind SHA/interval; observations never filled from grid',
+  'beat-click':
+    '[--grid] [--out check.wav|check.mp3] — original song plus observed transients (grid only by explicit request)',
+  validate: '[--project DIR] [--storyboard FILE --beats FILE] — verify schema, actual audio and binding',
+  stills: '[--frames 0,15,30] [--out-dir DIR] [--aspect 9:16 --style ID] — native stage PNGs',
+  render:
+    '[--out FILE] [--workers N --chunk-frames N --cache-dir DIR --cache-max-gb GB --force-unlock --verify-frames --short-side PX --crf N] [--clip [START:END]] [--stills [0,15]] [--foley | --picture-only] [--engine cdp|remotion --export-only --out-dir DIR] — checked, resumable movie; preview 540p',
+  mix: '[--foley] [--out master.wav | --video picture.mp4 --out final.mp4] — original clip, opt-in organic foley with vocal-band protection',
+  lint: '[--only camera,sync,layout,rhythm] [--video FILE] [--aspects 16:9,9:16 --every SEC] [--strict] [--out report.json] — no video: camera/sync/layout only; AAC not proven',
+  review:
+    '--video FILE [--every SEC --srt FILE --around TIME,TIME --out-dir DIR] — ≤7MB audible proxy, contact sheets, native evidence',
+  gallery:
+    '[--frame N] [--out-dir DIR] — 11 full-resolution stills, square crops, comparison PNG and offline HTML',
+};
+const globalOptions =
+  'All commands: --help, --json. Project commands: --project DIR, --storyboard FILE, --beats FILE, --skill-root DIR. Input/output flags resolve from the working directory; default artifacts live in the project.';
+const bool = new Set([
+  'help',
+  'json',
+  'foley',
+  'grid',
+  'export-only',
+  'picture-only',
+  'force-unlock',
+  'verify-frames',
+  'strict',
+]);
+const optional = new Set(['clip', 'stills']);
+const known = new Set([
+  ...bool,
+  ...optional,
+  ...'project storyboard beats skill-root out out-dir input audio lyrics title start source-offset duration fps aspect style compare bpm frames workers chunk-frames cache-dir cache-max-gb short-side crf engine only video aspects every srt around frame'.split(
+    ' ',
+  ),
+]);
+function parse(args) {
+  const opts = {};
+  for (let i = 0; i < args.length; i++) {
+    const raw = args[i];
+    invariant(raw.startsWith('--'), 'Expected a named --option');
+    const eq = raw.indexOf('='),
+      key = raw.slice(2, eq < 0 ? undefined : eq),
+      k = { dir: 'project', in: 'input', offset: 'source-offset' }[key] ?? key;
+    invariant(known.has(k), `Unknown option --${k}`);
+    if (bool.has(k)) {
+      invariant(eq < 0, `--${k} is a flag`);
+      opts[k] = true;
+    } else if (eq >= 0) opts[k] = raw.slice(eq + 1);
+    else if (optional.has(k) && (!args[i + 1] || args[i + 1].startsWith('--'))) opts[k] = true;
+    else {
+      invariant(args[i + 1] && !args[i + 1].startsWith('--'), `--${k} requires a value`);
+      opts[k] = args[++i];
+    }
+  }
+  return opts;
+}
+const num = (o, k) => {
+  if (o[k] == null) return undefined;
+  const n = Number(o[k]);
+  invariant(String(o[k]).trim() && Number.isFinite(n), `--${k} must be numeric`);
+  return n;
+};
+const csv = (v) =>
+  v == null
+    ? undefined
+    : String(v)
+        .split(',')
+        .map((s) => s.trim());
+export async function execute(args) {
+  const [cmd, ...rest] = args;
+  if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help' || cmd === '--json')
+    return { usage: 'versecut COMMAND [options]', commands: Object.keys(help), options: globalOptions };
+  invariant(Object.hasOwn(help, cmd), `Unknown command: ${cmd}`);
+  if (rest.includes('--help') || rest.includes('-h'))
+    return { usage: `versecut ${cmd} ${help[cmd]}`, options: globalOptions };
+  const o = parse(rest),
+    root = path.resolve(o.project ?? (o.storyboard ? path.dirname(o.storyboard) : '.')),
+    out = (name) => o.out ?? path.join(root, name);
+  const common = {
+    projectRoot: root,
+    skillRoot: o['skill-root'] ?? skillDefault,
+    storyboardPath: o.storyboard,
+    beatsPath: o.beats,
+    aspect: o.aspect,
+    styleId: o.style,
+    outDir: o['out-dir'],
+    out: o.out,
+    workers: num(o, 'workers'),
+    foley: o.foley,
+  };
+  const resultFile = async (r) => {
+    if (o.out) {
+      await protectOutput(o.out, [
+        o.compare,
+        o.storyboard ?? path.join(root, 'storyboard.v3.json'),
+        o.beats ?? path.join(root, 'beat-events.v3.json'),
+        o.audio,
+        o.video,
+      ]);
+      await writeJson(o.out, r);
+    }
+    return r;
+  };
+  if (cmd === 'doctor') return resultFile(await doctor({ ...common, compare: o.compare }));
+  if (cmd === 'init')
+    return initProject({
+      ...common,
+      audio: o.audio,
+      lyrics: o.lyrics,
+      title: o.title,
+      fps: num(o, 'fps'),
+      start: num(o, 'start'),
+      duration: num(o, 'duration'),
+    });
+  if (cmd === 'lyrics') {
+    invariant(o.input || o.lyrics, '--input required');
+    await protectOutput(out('lyrics.v3.json'), [o.input || o.lyrics]);
+    const doc = await importLyrics(o.input || o.lyrics, { durationSec: num(o, 'duration') });
+    await writeJson(out('lyrics.v3.json'), doc);
+    return {
+      file: path.basename(out('lyrics.v3.json')),
+      lines: doc.lyrics.length,
+      wordTimed: doc.lyrics.filter((l) => l.words?.length).length,
+    };
+  }
+  if (cmd === 'analyze') {
+    const bp = o.storyboard ?? path.join(root, 'storyboard.v3.json'),
+      s = (await exists(bp)) ? await readJsonSafe(bp) : null;
+    const audio = o.audio ?? (s && (await projectFile(root, s.audio.path)));
+    invariant(audio, '--audio or project storyboard required');
+    const sourceOffsetSec = num(o, 'source-offset') ?? num(o, 'start') ?? s?.audio?.sourceOffsetSec ?? 0,
+      duration = num(o, 'duration') ?? (s && clipDuration(s)) ?? undefined;
+    if (s) {
+      invariant(
+        Math.abs(sourceOffsetSec - s.audio.sourceOffsetSec) < 1e-6 &&
+          Math.abs(duration - clipDuration(s)) < 1e-6,
+        'Requested analysis interval does not match storyboard',
+      );
+      invariant(
+        s.audio.sha256 && (await shaFile(audio)) === s.audio.sha256,
+        'Actual source file SHA-256 mismatch',
+      );
+    }
+    await protectOutput(out('beat-events.v3.json'), [audio, bp]);
+    const b = await extractBeatEvents({
+      audio,
+      sourceOffsetSec,
+      clipDurationSec: duration,
+      bpm: num(o, 'bpm'),
+      expectedSha256: s?.audio.sha256,
+    });
+    await writeJson(out('beat-events.v3.json'), b);
+    return {
+      file: path.basename(out('beat-events.v3.json')),
+      audioSha256: b.audioSha256,
+      sourceOffsetSec,
+      clipDurationSec: b.clipDurationSec,
+      observed: b.observed.onsets.length,
+      bpm: b.theoreticalGrid.bpm,
+    };
+  }
+  if (cmd === 'review') {
+    invariant(o.video, '--video required');
+    return prepareReview({
+      video: o.video,
+      outDir: o['out-dir'] ?? path.join(root, 'review'),
+      every: num(o, 'every'),
+      srt: o.srt,
+      around: csv(o.around) ?? [],
+    });
+  }
+  if (cmd === 'render' && !o.stills) {
+    const engine = o.engine ?? 'cdp';
+    invariant(['remotion', 'cdp'].includes(engine), 'Unknown render engine');
+    if (engine === 'remotion') {
+      for (const k of [
+        'clip',
+        'picture-only',
+        'short-side',
+        'cache-dir',
+        'chunk-frames',
+        'force-unlock',
+        'verify-frames',
+        'cache-max-gb',
+        ...(o['export-only'] ? ['out', 'workers', 'crf'] : ['out-dir']),
+      ])
+        invariant(o[k] === undefined, `--${k} unsupported with Remotion`);
+      return renderRemotion({ ...common, crf: num(o, 'crf'), exportOnly: o['export-only'] });
+    }
+    invariant(!o['export-only'], '--export-only requires --engine remotion');
+    return renderVideo({
+      ...common,
+      pictureOnly: o['picture-only'],
+      clip: o.clip,
+      shortSide: num(o, 'short-side'),
+      crf: num(o, 'crf'),
+      cacheDir: o['cache-dir'],
+      forceUnlock: o['force-unlock'],
+      verifyFrames: o['verify-frames'],
+      cacheMaxGb: num(o, 'cache-max-gb'),
+      chunkFrames: num(o, 'chunk-frames'),
+    });
+  }
+  if (cmd === 'stills' || (cmd === 'render' && o.stills))
+    return renderStills({
+      ...common,
+      frames: csv(o.frames ?? (o.stills === true ? undefined : o.stills))?.map(Number),
+    });
+  if (cmd === 'gallery') return buildGallery({ ...common, frame: num(o, 'frame') });
+  if (
+    cmd === 'beat-click' &&
+    o.audio &&
+    !(await exists(o.storyboard ?? path.join(root, 'storyboard.v3.json')))
+  ) {
+    const beats = await readJsonSafe(o.beats ?? path.join(root, 'beat-events.v3.json'));
+    const binding = {
+      audio: {
+        sha256: await shaFile(o.audio),
+        sourceOffsetSec: num(o, 'source-offset') ?? beats.sourceOffsetSec,
+      },
+      range: { startSec: 0, endSec: num(o, 'duration') ?? beats.clipDurationSec },
+    };
+    return beatClick({
+      audio: o.audio,
+      storyboard: binding,
+      beats,
+      out: out('beat-click.wav'),
+      grid: o.grid,
+    });
+  }
+  const p = await loadProject(common);
+  if (o.audio)
+    invariant((await shaFile(o.audio)) === p.board.audio.sha256, 'Explicit audio SHA-256 mismatch');
+  if (cmd === 'validate') return resultFile(validateStoryboard(p.board, p.beats));
+  if (cmd === 'beat-click')
+    return beatClick({
+      storyboard: p.board,
+      beats: p.beats,
+      audio: p.audio,
+      out: out('beat-click.wav'),
+      grid: o.grid,
+    });
+  if (cmd === 'mix' && o.video)
+    return mixPicture({ project: p, video: o.video, out: out('final.mp4'), foley: o.foley });
+  if (cmd === 'mix')
+    return mixAudio({
+      audio: p.audio,
+      out: out('mix.wav'),
+      sourceOffsetSec: p.board.audio.sourceOffsetSec,
+      duration: p.duration,
+      rangeStart: p.board.range.startSec,
+      projectRoot: root,
+      events: p.board.optionalFoley,
+      enabled: o.foley,
+    });
+  if (cmd === 'lint') {
+    const gates = csv(o.only) ?? ['camera', 'sync', 'layout', ...(o.video ? ['rhythm'] : [])];
+    invariant(
+      gates.every((k) => ['camera', 'sync', 'layout', 'rhythm'].includes(k)),
+      'Unknown lint gate',
+    );
+    const checks = {};
+    if (gates.includes('camera')) {
+      const aspects = [...new Set([p.board.aspect, ...(csv(o.aspects) ?? [])])];
+      const results = Object.fromEntries(aspects.map((a) => [a, lintCamera(boardForAspect(p.board, a))]));
+      checks.camera = {
+        ...results[p.board.aspect],
+        passed: Object.values(results).every((r) => r.passed),
+        aspects: results,
+      };
+    }
+    if (gates.includes('sync')) {
+      const part = o.video ? await pictureRange(p, o.video) : null;
+      const offset = part
+        ? await measureAudioOffset(p.audio, o.video, {
+            sourceOffsetSec: part.start,
+            duration: part.duration,
+          })
+        : undefined;
+      checks.sync = lintSync(p.board, p.beats, { offset });
+    }
+    if (gates.includes('layout'))
+      checks.layout = await runLayoutLint({ ...common, aspects: csv(o.aspects), every: num(o, 'every') });
+    if (gates.includes('rhythm')) {
+      invariant(o.video, 'Rhythm lint requires --video');
+      const part = await pictureRange(p, o.video),
+        shift = part.local;
+      checks.rhythm = await lintRhythm(o.video, {
+        allowBlack: (p.board.intentionalBlack ?? []).map((r) => ({
+          startSec: r.startSec - shift,
+          endSec: r.endSec - shift,
+        })),
+      });
+    }
+    return resultFile({ passed: Object.values(checks).every((c) => c.passed), checks });
+  }
+}
+if (
+  process.argv[1] &&
+  existsSync(process.argv[1]) &&
+  pathToFileURL(realpathSync(process.argv[1])).href === import.meta.url
+) {
+  const args = process.argv.slice(2),
+    json = args.includes('--json');
+  try {
+    const value = assertPublic(await execute(args));
+    const unproven =
+      value.passed !== false &&
+      args.includes('--strict') &&
+      (value.checks?.sync?.stats.measuredOffsetSec === null ||
+        value.sound?.offset?.status === 'unmeasurable');
+    if (unproven) Object.assign(value, { passed: false, unproven: 'AAC offset' });
+    process.stdout.write(
+      (json
+        ? JSON.stringify(value)
+        : value.usage
+          ? [value.usage, value.commands?.join(' · '), value.options].filter(Boolean).join('\n')
+          : JSON.stringify(value, null, 2)) + '\n',
+    );
+    if (unproven) process.exitCode = 3;
+    else if (value.passed === false) process.exitCode = 1;
+  } catch (e) {
+    const message = safeError(e);
+    process.stderr.write(`versecut: ${message}\n`);
+    if (json) process.stdout.write(JSON.stringify({ passed: false, error: message }) + '\n');
+    process.exitCode = e.exitCode ?? 2;
+  }
+}

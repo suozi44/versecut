@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 3,
+  "title": "雨后窗台 · Rainy Window Sill / Eleven Materials (16:9)",
+  "aspect": "16:9",
+  "fps": 30,
+  "range": {
+    "startSec": 0,
+    "endSec": 46
+  },
+  "audio": {
+    "path": "audio/demo-vocals.wav",
+    "sha256": "29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8",
+    "durationSec": 46,
+    "sourceOffsetSec": 0,
+    "license": "原创中文歌词：MIT / CC0。人声与钢琴母带由 Apache-2.0 开源模型 DiffRhythm 2（谛韵）生成；Apache-2.0 指模型许可。"
+  },
+  "style": {
+    "decision": "adopt",
+    "styleId": "editorial-paper",
+    "overrides": {}
+  },
+  "lyrics": [
+    {
+      "id": "L1",
+      "startSec": 2.81,
+      "endSec": 5.86,
+      "text": "雨滴敲在玻璃上，",
+      "plainMeaning": "窗内的人听见雨，视线从指尖移向窗外。",
+      "emotion": "倾听",
+      "tier": "l1",
+      "words": [
+        {
+          "text": "雨",
+          "startSec": 2.81,
+          "endSec": 3.04
+        },
+        {
+          "text": "滴",
+          "startSec": 3.04,
+          "endSec": 3.28
+        },
+        {
+          "text": "敲",
+          "startSec": 3.28,
+          "endSec": 3.62
+        },
+        {
+          "text": "在",
+          "startSec": 3.62,
+          "endSec": 4.1
+        },
+        {
+          "text": "玻",
+          "startSec": 4.1,
+          "endSec": 4.8
+        },
+        {
+          "text": "璃",
+          "startSec": 4.8,
+          "endSec": 5.24
+        },
+        {
+          "text": "上",
+          "startSec": 5.24,
+          "endSec": 5.7
+        },
+        {
+          "text": "，",
+          "startSec": 5.7,
+          "endSec": 5.86
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "startSec": 7.21,
+      "endSec": 10.2,
+      "text": "城市亮起微黄的光",
+      "plainMeaning": "城市逐窗点灯，让落单的人也感到有人相伴。",
+      "emotion": "微光",
+      "tier": "l1",
+      "words": [
+        {
+          "text": "城",
+          "startSec": 7.21,
+          "endSec": 7.44
+        },
+        {
+          "text": "市",
+          "startSec": 7.44,
+          "endSec": 7.7
+        },
+        {
+          "text": "亮",
+          "startSec": 7.7,
+          "endSec": 8.04
+        },
+        {
+          "text": "起",
+          "startSec": 8.04,
+          "endSec": 8.44
+        },
+        {
+          "text": "微",
+          "startSec": 8.44,
+          "endSec": 8.78
+        },
+        {
+          "text": "黄",
+          "startSec": 8.78,
+          "endSec": 9.22
+        },
+        {
+          "text": "的",
+          "startSec": 9.22,
+          "endSec": 9.6
+        },
+        {
+          "text": "光",
+          "startSec": 9.6,
+          "endSec": 10.2
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "startSec": 11.65,
+      "endSec": 14.7,
+      "text": "你把折好的纸信，",
+      "plainMeaning": "想说的话留在了对方亲手折过的信上。",
+      "emotion": "追忆",
+      "tier": "turn",
+      "words": [
+        {
+          "text": "你",
+          "startSec": 11.65,
+          "endSec": 11.88
+        },
+        {
+          "text": "把",
+          "startSec": 11.88,
+          "endSec": 12.12
+        },
+        {
+          "text": "折",
+          "startSec": 12.12,
+          "endSec": 12.44
+        },
+        {
+          "text": "好",
+          "startSec": 12.44,
+          "endSec": 12.81
+        },
+        {
+          "text": "的",
+          "startSec": 12.81,
+          "endSec": 13.18
+        },
+        {
+          "text": "纸",
+          "startSec": 13.18,
+          "endSec": 14.02
+        },
+        {
+          "text": "信",
+          "startSec": 14.02,
+          "endSec": 14.5
+        },
+        {
+          "text": "，",
+          "startSec": 14.5,
+          "endSec": 14.7
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "startSec": 15.92,
+      "endSec": 19.38,
+      "text": "留在月台最后一班车",
+      "plainMeaning": "列车已远，离开的人仍在站台边的记忆里。",
+      "emotion": "惜别",
+      "tier": "l1",
+      "words": [
+        {
+          "text": "留",
+          "startSec": 15.92,
+          "endSec": 16.26
+        },
+        {
+          "text": "在",
+          "startSec": 16.26,
+          "endSec": 16.54
+        },
+        {
+          "text": "月",
+          "startSec": 16.54,
+          "endSec": 16.84
+        },
+        {
+          "text": "台",
+          "startSec": 16.84,
+          "endSec": 17.22
+        },
+        {
+          "text": "最",
+          "startSec": 17.22,
+          "endSec": 17.58
+        },
+        {
+          "text": "后",
+          "startSec": 17.58,
+          "endSec": 18
+        },
+        {
+          "text": "一",
+          "startSec": 18,
+          "endSec": 18.46
+        },
+        {
+          "text": "班",
+          "startSec": 18.46,
+          "endSec": 18.8
+        },
+        {
+          "text": "车",
+          "startSec": 18.8,
+          "endSec": 19.38
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "startSec": 20.34,
+      "endSec": 23.48,
+      "text": "别怕黑夜太漫长，",
+      "plainMeaning": "影子可以比人高，人也可以走出黑夜。",
+      "emotion": "鼓起勇气",
+      "tier": "hero",
+      "words": [
+        {
+          "text": "别",
+          "startSec": 20.34,
+          "endSec": 20.64
+        },
+        {
+          "text": "怕",
+          "startSec": 20.64,
+          "endSec": 20.94
+        },
+        {
+          "text": "黑",
+          "startSec": 20.94,
+          "endSec": 21.26
+        },
+        {
+          "text": "夜",
+          "startSec": 21.26,
+          "endSec": 21.74
+        },
+        {
+          "text": "太",
+          "startSec": 21.74,
+          "endSec": 22.4
+        },
+        {
+          "text": "漫",
+          "startSec": 22.4,
+          "endSec": 22.8
+        },
+        {
+          "text": "长",
+          "startSec": 22.8,
+          "endSec": 23.28
+        },
+        {
+          "text": "，",
+          "startSec": 23.28,
+          "endSec": 23.48
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "startSec": 24.56,
+      "endSec": 28.28,
+      "text": "天亮前风会吹开云层",
+      "plainMeaning": "黑夜会过去，风已经在替人推开云层。",
+      "emotion": "破晓",
+      "tier": "turn",
+      "words": [
+        {
+          "text": "天",
+          "startSec": 24.56,
+          "endSec": 24.98
+        },
+        {
+          "text": "亮",
+          "startSec": 24.98,
+          "endSec": 25.26
+        },
+        {
+          "text": "前",
+          "startSec": 25.26,
+          "endSec": 25.62
+        },
+        {
+          "text": "风",
+          "startSec": 25.62,
+          "endSec": 25.92
+        },
+        {
+          "text": "会",
+          "startSec": 25.92,
+          "endSec": 26.38
+        },
+        {
+          "text": "吹",
+          "startSec": 26.38,
+          "endSec": 26.7
+        },
+        {
+          "text": "开",
+          "startSec": 26.7,
+          "endSec": 27.3
+        },
+        {
+          "text": "云",
+          "startSec": 27.3,
+          "endSec": 27.76
+        },
+        {
+          "text": "层",
+          "startSec": 27.76,
+          "endSec": 28.28
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "startSec": 29.27,
+      "endSec": 32.28,
+      "text": "提盏灯穿长街，",
+      "plainMeaning": "提一盏暖灯穿过长街，步伐越来越轻快。",
+      "emotion": "启程",
+      "tier": "turn",
+      "words": [
+        {
+          "text": "提",
+          "startSec": 29.27,
+          "endSec": 29.5
+        },
+        {
+          "text": "盏",
+          "startSec": 29.5,
+          "endSec": 29.98
+        },
+        {
+          "text": "灯",
+          "startSec": 29.98,
+          "endSec": 30.48
+        },
+        {
+          "text": "穿",
+          "startSec": 30.48,
+          "endSec": 30.76
+        },
+        {
+          "text": "长",
+          "startSec": 30.76,
+          "endSec": 31.34
+        },
+        {
+          "text": "街",
+          "startSec": 31.34,
+          "endSec": 32.08
+        },
+        {
+          "text": "，",
+          "startSec": 32.08,
+          "endSec": 32.28
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "startSec": 33.61,
+      "endSec": 36.82,
+      "text": "每一步都朝着你",
+      "plainMeaning": "每一个脚印都在缩短与对方的距离。",
+      "emotion": "奔赴",
+      "tier": "hero",
+      "words": [
+        {
+          "text": "每",
+          "startSec": 33.61,
+          "endSec": 34.14
+        },
+        {
+          "text": "一",
+          "startSec": 34.14,
+          "endSec": 34.5
+        },
+        {
+          "text": "步",
+          "startSec": 34.5,
+          "endSec": 34.86
+        },
+        {
+          "text": "都",
+          "startSec": 34.86,
+          "endSec": 35.18
+        },
+        {
+          "text": "朝",
+          "startSec": 35.18,
+          "endSec": 35.6
+        },
+        {
+          "text": "着",
+          "startSec": 35.6,
+          "endSec": 36.02
+        },
+        {
+          "text": "你",
+          "startSec": 36.02,
+          "endSec": 36.82
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "startSec": 38.38,
+      "endSec": 40.84,
+      "text": "山风满星，",
+      "plainMeaning": "抵达之后，山风轻拂、满天繁星。",
+      "emotion": "澄澈",
+      "tier": "l1",
+      "words": [
+        {
+          "text": "山",
+          "startSec": 38.38,
+          "endSec": 38.88
+        },
+        {
+          "text": "风",
+          "startSec": 38.88,
+          "endSec": 39.42
+        },
+        {
+          "text": "满",
+          "startSec": 39.42,
+          "endSec": 39.98
+        },
+        {
+          "text": "星",
+          "startSec": 39.98,
+          "endSec": 40.64
+        },
+        {
+          "text": "，",
+          "startSec": 40.64,
+          "endSec": 40.84
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "startSec": 43.02,
+      "endSec": 44.98,
+      "text": "余温长在",
+      "plainMeaning": "歌声收束，旅途留下的温度仍在。",
+      "emotion": "余韵",
+      "tier": "poem",
+      "words": [
+        {
+          "text": "余",
+          "startSec": 43.02,
+          "endSec": 43.38
+        },
+        {
+          "text": "温",
+          "startSec": 43.38,
+          "endSec": 43.9
+        },
+        {
+          "text": "长",
+          "startSec": 43.9,
+          "endSec": 44.36
+        },
+        {
+          "text": "在",
+          "startSec": 44.36,
+          "endSec": 44.98
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "startSec": 0,
+      "endSec": 2.75,
+      "styleId": "editorial-paper",
+      "lyricIds": [
+        "L1"
+      ],
+      "framing": "medium",
+      "sceneType": "rainy-window",
+      "hero": {
+        "subject": "窗边女孩",
+        "action": "前奏钢琴响起，女孩靠窗凝望第一阵落雨",
+        "props": [
+          "rain",
+          "windowpane"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 1.23,
+      "transitionOut": {
+        "type": "light-leak",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S2",
+      "startSec": 2.75,
+      "endSec": 7.15,
+      "styleId": "pixel-cinema",
+      "lyricIds": [
+        "L1"
+      ],
+      "framing": "wide",
+      "sceneType": "rainy-window",
+      "hero": {
+        "subject": "窗边旅人",
+        "action": "雨滴敲在玻璃上，像素雨夜窗景逐字点亮",
+        "props": [
+          "window",
+          "rain"
+        ]
+      },
+      "paletteMood": "cold",
+      "beatAnchorSec": 3.4,
+      "transitionOut": {
+        "type": "paper-tear",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S3",
+      "startSec": 7.15,
+      "endSec": 11.6,
+      "styleId": "collage-stopmotion",
+      "lyricIds": [
+        "L2"
+      ],
+      "framing": "wide",
+      "sceneType": "rainy-window",
+      "hero": {
+        "subject": "剪纸女孩",
+        "action": "拼贴街区一盏盏亮起微黄暖光",
+        "props": [
+          "city-lights",
+          "window"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 7.85,
+      "transitionOut": {
+        "type": "ink-sweep",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S4",
+      "startSec": 11.6,
+      "endSec": 15.85,
+      "styleId": "ink-vermilion",
+      "lyricIds": [
+        "L3"
+      ],
+      "framing": "detail",
+      "sceneType": "paper-letter",
+      "hero": {
+        "subject": "雨中仕女",
+        "action": "仕女展开折好的纸信，淡墨随心事洇开",
+        "props": [
+          "letter",
+          "ink-wash"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 11.98,
+      "transitionOut": {
+        "type": "shadow-curtain",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S5",
+      "startSec": 15.85,
+      "endSec": 20.3,
+      "styleId": "shadow-puppet",
+      "lyricIds": [
+        "L4"
+      ],
+      "framing": "medium",
+      "sceneType": "rainy-window",
+      "hero": {
+        "subject": "月台皮影",
+        "action": "皮影幕布上最后一班列车缓缓驶离月台",
+        "props": [
+          "silk-screen",
+          "rail"
+        ]
+      },
+      "paletteMood": "cold",
+      "beatAnchorSec": 16.41,
+      "transitionOut": {
+        "type": "watercolor-bloom",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S6",
+      "startSec": 20.3,
+      "endSec": 24.5,
+      "styleId": "one-line-kinetic",
+      "lyricIds": [
+        "L5"
+      ],
+      "framing": "closeup",
+      "sceneType": "rooftop-dawn",
+      "hero": {
+        "subject": "迎风侧脸",
+        "action": "一笔线条在漫长黑夜中抬头扬起微光",
+        "props": [
+          "ink-line",
+          "star"
+        ]
+      },
+      "paletteMood": "climax",
+      "beatAnchorSec": 22.13,
+      "transitionOut": {
+        "type": "popup-fold",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S7",
+      "startSec": 24.5,
+      "endSec": 29.2,
+      "styleId": "papercraft-diorama",
+      "lyricIds": [
+        "L6"
+      ],
+      "framing": "medium",
+      "sceneType": "rooftop-dawn",
+      "hero": {
+        "subject": "立体纸偶",
+        "action": "层叠纸艺云层被天亮前的清风轻轻吹开",
+        "props": [
+          "paper-cloud",
+          "dawn"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 25.46,
+      "transitionOut": {
+        "type": "iris-wipe",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S8",
+      "startSec": 29.2,
+      "endSec": 33.4,
+      "styleId": "rubber-hose-film",
+      "lyricIds": [
+        "L7"
+      ],
+      "framing": "wide",
+      "sceneType": "alley-lantern",
+      "hero": {
+        "subject": "胶片提灯人",
+        "action": "复古胶片小演员提一盏灯轻快穿过长街",
+        "props": [
+          "lantern",
+          "streetlamp"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 29.8,
+      "transitionOut": {
+        "type": "riso-roller",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S9",
+      "startSec": 33.4,
+      "endSec": 38.3,
+      "styleId": "risograph-zine",
+      "lyricIds": [
+        "L8"
+      ],
+      "framing": "medium",
+      "sceneType": "rooftop-dawn",
+      "hero": {
+        "subject": "奔跑旅人",
+        "action": "孔版画报奔跑人物每一步都朝着你飞奔",
+        "props": [
+          "printed-sun",
+          "sneakers"
+        ]
+      },
+      "paletteMood": "climax",
+      "beatAnchorSec": 34.23,
+      "transitionOut": {
+        "type": "baren-wipe",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S10",
+      "startSec": 38.3,
+      "endSec": 43.02,
+      "styleId": "ukiyoe-woodblock",
+      "lyricIds": [
+        "L9"
+      ],
+      "framing": "wide",
+      "sceneType": "alley-lantern",
+      "hero": {
+        "subject": "山巅旅人",
+        "action": "木版浮世绘旅人驻足山巅，山风吹拂满天星河",
+        "props": [
+          "mountain",
+          "woodgrain"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 38.64,
+      "transitionOut": {
+        "type": "snow-gust",
+        "durSec": 0.72,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S11",
+      "startSec": 43.02,
+      "endSec": 46,
+      "styleId": "starlight-noir",
+      "lyricIds": [
+        "L10"
+      ],
+      "framing": "wide",
+      "sceneType": "starlight-horizon",
+      "hero": {
+        "subject": "星下旅人",
+        "action": "旅人望向星光地平线，在尾音中守住掌心余温",
+        "props": [
+          "stars",
+          "horizon"
+        ]
+      },
+      "paletteMood": "warm",
+      "beatAnchorSec": 43.06,
+      "transitionOut": {
+        "type": "cut",
+        "durSec": 0
+      }
+    }
+  ],
+  "cameraKeys": [
+    {
+      "t": 0,
+      "x": 1020,
+      "y": 563,
+      "z": 1.12,
+      "type": "PUSH"
+    },
+    {
+      "t": 2.33,
+      "x": 829,
+      "y": 620,
+      "z": 1.24,
+      "type": "PUSH"
+    },
+    {
+      "t": 4.81,
+      "x": 1050,
+      "y": 580,
+      "z": 1.16,
+      "type": "PUSH"
+    },
+    {
+      "t": 6.73,
+      "x": 826,
+      "y": 640,
+      "z": 1.26,
+      "type": "PUSH"
+    },
+    {
+      "t": 8.96,
+      "x": 1000,
+      "y": 596,
+      "z": 1.13,
+      "type": "PUSH"
+    },
+    {
+      "t": 11.12,
+      "x": 835,
+      "y": 654.2,
+      "z": 1.23,
+      "type": "PUSH"
+    },
+    {
+      "t": 13.33,
+      "x": 965,
+      "y": 616.4,
+      "z": 1.16,
+      "type": "PUSH"
+    },
+    {
+      "t": 15.53,
+      "x": 872,
+      "y": 659.6,
+      "z": 1.24,
+      "type": "PUSH"
+    },
+    {
+      "t": 17.49,
+      "x": 1050,
+      "y": 600.2,
+      "z": 1.13,
+      "type": "PUSH"
+    },
+    {
+      "t": 19.92,
+      "x": 824,
+      "y": 654.2,
+      "z": 1.23,
+      "type": "PUSH"
+    },
+    {
+      "t": 22.13,
+      "x": 1030,
+      "y": 605.6,
+      "z": 1.14,
+      "type": "PUSH"
+    },
+    {
+      "t": 23.77,
+      "x": 859,
+      "y": 665,
+      "z": 1.25,
+      "type": "PUSH"
+    },
+    {
+      "t": 25.46,
+      "x": 1065,
+      "y": 605.6,
+      "z": 1.14,
+      "type": "PUSH"
+    },
+    {
+      "t": 27.45,
+      "x": 842,
+      "y": 670.4,
+      "z": 1.26,
+      "type": "PUSH"
+    },
+    {
+      "t": 29.55,
+      "x": 1032,
+      "y": 605.6,
+      "z": 1.14,
+      "type": "PUSH"
+    },
+    {
+      "t": 31.5,
+      "x": 842,
+      "y": 624,
+      "z": 1.21,
+      "type": "PUSH"
+    },
+    {
+      "t": 33.1,
+      "x": 1025,
+      "y": 591,
+      "z": 1.14,
+      "type": "PUNCH",
+      "punchAmp": 0.018,
+      "punchDur": 0.36
+    },
+    {
+      "t": 34.94,
+      "x": 830,
+      "y": 622,
+      "z": 1.24,
+      "type": "PUSH"
+    },
+    {
+      "t": 36.92,
+      "x": 1045,
+      "y": 580,
+      "z": 1.15,
+      "type": "PUSH"
+    },
+    {
+      "t": 38.64,
+      "x": 839,
+      "y": 628,
+      "z": 1.25,
+      "type": "PUSH"
+    },
+    {
+      "t": 40.37,
+      "x": 1040,
+      "y": 584,
+      "z": 1.15,
+      "type": "PUSH"
+    },
+    {
+      "t": 42.46,
+      "x": 849,
+      "y": 654.2,
+      "z": 1.23,
+      "type": "PUSH"
+    },
+    {
+      "t": 44.46,
+      "x": 1033,
+      "y": 577,
+      "z": 1.14,
+      "type": "PUSH"
+    },
+    {
+      "t": 46,
+      "x": 890,
+      "y": 608,
+      "z": 1.19,
+      "type": "PUSH"
+    }
+  ],
+  "optionalFoley": []
+}

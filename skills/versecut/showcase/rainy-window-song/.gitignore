@@ -1,0 +1,11 @@
+# Keep local renders, review frames and resumable chunks out of git and npm packs.
+# These are the inputs needed to run the released example in isolation.
+*
+!/.gitignore
+!/README.md
+!/lyrics.lrc
+!/beat-events.v3.json
+!/storyboard.v3.json
+!/storyboard.portrait.v3.json
+!/audio/
+!/audio/demo-vocals.wav

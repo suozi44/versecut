@@ -1,0 +1,27 @@
+{
+  "name": "versecut",
+  "version": "3.0.0",
+  "description": "Versecut turns lyrics and audio into frame-accurate, code-rendered music videos.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "versecut": "./skills/versecut/core/cli.mjs",
+    "mv-cli": "./skills/versecut/core/cli.mjs"
+  },
+  "scripts": {
+    "versecut": "node skills/versecut/core/cli.mjs",
+    "mv": "node skills/versecut/core/cli.mjs",
+    "test": "node tests/v3/run-suite.mjs",
+    "audit:release": "node tests/v3/audit-release.mjs",
+    "verify:showcase": "node tests/v3/verify-showcase.mjs",
+    "doctor": "node skills/versecut/core/cli.mjs doctor"
+  },
+  "files": [
+    "skills/versecut/",
+    ".claude-plugin/",
+    ".codex-plugin/"
+  ]
+}

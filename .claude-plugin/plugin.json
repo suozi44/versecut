@@ -1,0 +1,25 @@
+{
+  "name": "versecut",
+  "version": "3.0.0",
+  "description": "Create lyric-led music videos in ten native code-art styles, with measured beat sync and four render checks.",
+  "author": {
+    "name": "zizhengLI4"
+  },
+  "license": "MIT",
+  "keywords": [
+    "lyric-mv",
+    "code-video",
+    "canvas",
+    "svg",
+    "remotion",
+    "beat-sync",
+    "music-video",
+    "douyin",
+    "generative-art"
+  ],
+  "skills": [
+    "./skills/versecut"
+  ],
+  "homepage": "https://github.com/zizhengLI4/lyric-driven-code-mv-skill",
+  "repository": "https://github.com/zizhengLI4/lyric-driven-code-mv-skill"
+}
