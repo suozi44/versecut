@@ -22,6 +22,7 @@
   "scripts": {
     "versecut": "node skills/versecut/core/cli.mjs",
     "mv": "node skills/versecut/core/cli.mjs",
+    "eval:skill": "node evals/run.mjs",
     "test": "node tests/v3/run-suite.mjs",
     "audit:release": "node tests/v3/audit-release.mjs",
     "verify:showcase": "node tests/v3/verify-showcase.mjs",

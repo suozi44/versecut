@@ -67,3 +67,14 @@ versecut gallery --project mv --frame 30 --out-dir gallery
 `#bg-layer -> #world-mount -> #fore-layer -> #transition-layer -> #fx-layer -> #subtitle-layer`。
 `actions` 是创作注释，不能证明可见动作；开唱只认转场 50% 揭示时刻；drop 还可由实际输出帧上与零振幅反事实相差至少 1px 的相机 PUNCH 覆盖。锚点只对齐实测强拍。
 分段缓存使用心跳锁；核实所有者后才使用 `--force-unlock`。`--cache-max-gb` 清理非活跃的旧缓存（保留当前分块）；`--verify-frames` 复核帧号与同帧 PNG。Windows 替换失败保留临时成片。
+
+## 可信审片与修改单
+
+```sh
+versecut preview --project mv --guides --json
+versecut review-plan --project mv --input review-plan.v1.json --out impact.json --json
+```
+
+打开第一条命令打印的 `previewUrl`；按 Ctrl-C 关闭会话。服务只接受 loopback GET/HEAD，不接收写入。默认显示 authored 分镜；显式 `--aspect` / `--style` 只作对比，不会改变修改单绑定的画幅和指纹。显式 `--beats` 必须可读；未提供且工程没有节拍侧车时摘要为 `null`。请在本地可信工程上运行；若审片期间保存了工程，重启会话再导出。
+
+第二条命令只读校验，不自动改片。`valid`（0）表示分镜、节拍、已核实的原声及可选自定义场景摘要和时间轴均匹配；`stale`（1）意见保留作只读参考；`invalid`（2）检查 `errors`，不要套用。局部修改用 `impact.recommendedClipSpec` 给出的片段本地秒执行 `render --clip START:END`；涉及全片或原声时做全片验证。局部预览不等于全片签收；最终仍须带视频的四门 lint 和有声 review。示例及真实宿主测试说明见 [评测手册](https://github.com/suozi44/versecut/blob/main/evals/live-host-prompts.md)。

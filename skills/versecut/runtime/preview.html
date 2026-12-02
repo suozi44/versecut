@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Crect width='88' height='88' rx='22' fill='%23141413'/%3E%3Cpath d='M23 23 L42.5 67 L49 52 L35.5 23 Z' fill='%23FAF9F5'/%3E%3Cpath d='M53.5 23 L45 43 L49.5 53.5 L65.5 23 Z' fill='%23D97757'/%3E%3C/svg%3E" />
-  <title>Versecut Studio · 词镜 v3.0 实时预览工作台</title>
+  <title>Versecut Studio · 词镜 v3.0 实时预览与审片工作台</title>
   <style>
     :root {
       --ui-bg: #131217;
@@ -15,6 +15,9 @@
       --ui-muted: #A8A39A;
       --ui-accent: #D97757;
       --ui-gold: #F2C46B;
+      --ui-teal: #5AD2A0;
+      --ui-danger: #F06454;
+      --rw-width: 368px;
       --ui-font: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
       --ui-serif: Georgia, 'Source Han Serif SC', 'Noto Serif SC', serif;
       --ui-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -36,7 +39,8 @@
       background: transparent;
     }
     body.render-mode #chrome-header,
-    body.render-mode #chrome-footer {
+    body.render-mode #chrome-footer,
+    body.render-mode #review-drawer {
       display: none !important;
     }
     body.render-mode #stage-viewport {
@@ -136,9 +140,13 @@
       cursor: pointer;
       transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
     }
-    select:hover, button:hover {
+    select:hover:not(:disabled), button:hover:not(:disabled) {
       border-color: rgba(217, 119, 87, 0.72);
       background: var(--ui-surface-2);
+    }
+    button:disabled, select:disabled, textarea:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     button.active {
       background: var(--ui-accent);
@@ -160,11 +168,37 @@
         radial-gradient(ellipse 68% 68% at 50% 42%, rgba(217, 119, 87, 0.08) 0%, transparent 62%),
         radial-gradient(circle at 50% 45%, #211F2A 0%, #121116 78%);
     }
+    body.review-open #stage-viewport,
+    body.review-open #chrome-footer {
+      right: var(--rw-width);
+    }
     #stage-host {
       transform-origin: center center;
       box-shadow: 0 32px 92px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(250, 249, 245, 0.10);
       border-radius: 8px;
       overflow: hidden;
+    }
+    .stage-error-card {
+      max-width: 560px;
+      padding: 24px 28px;
+      border-radius: 14px;
+      background: rgba(28, 26, 34, 0.96);
+      border: 1px solid rgba(240, 100, 84, 0.55);
+      color: var(--ui-text);
+      line-height: 1.6;
+    }
+    .stage-error-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #FF9A8B;
+    }
+    .stage-error-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ui-muted);
+      font-family: var(--ui-mono);
+      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     #chrome-footer {
@@ -265,6 +299,339 @@
       font-family: var(--ui-mono);
       font-size: 11.5px;
       color: var(--ui-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Interactive Review Drawer (only shown when !renderMode) */
+    #review-drawer {
+      position: fixed;
+      top: 58px;
+      right: 0;
+      bottom: 0;
+      width: var(--rw-width);
+      background: #17161D;
+      border-left: 1px solid var(--ui-border);
+      z-index: 25;
+      display: none;
+    }
+    body.review-open #review-drawer {
+      display: block;
+    }
+    .rw-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      overflow: hidden;
+    }
+    .rw-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: none;
+    }
+    .rw-head-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rw-head h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ui-text);
+    }
+    .rw-head-meta {
+      font-family: var(--ui-mono);
+      font-size: 11px;
+      color: var(--ui-muted);
+      word-break: break-all;
+    }
+    .rw-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-surface);
+      color: var(--ui-muted);
+    }
+    .rw-badge-ok {
+      border-color: rgba(90, 210, 160, 0.55);
+      background: rgba(90, 210, 160, 0.14);
+      color: #8BF0C6;
+    }
+    .rw-badge-demo, .rw-badge-warn {
+      border-color: rgba(242, 196, 107, 0.55);
+      background: rgba(242, 196, 107, 0.14);
+      color: var(--ui-gold);
+    }
+    .rw-badge-error {
+      border-color: rgba(240, 100, 84, 0.65);
+      background: rgba(240, 100, 84, 0.16);
+      color: #FFA094;
+    }
+    .rw-banner {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      flex: none;
+    }
+    .rw-banner strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+    .rw-banner-line {
+      font-family: var(--ui-mono);
+      font-size: 11px;
+      word-break: break-word;
+    }
+    .rw-banner-error {
+      background: rgba(240, 100, 84, 0.15);
+      border: 1px solid rgba(240, 100, 84, 0.6);
+      color: #FFC6BE;
+    }
+    .rw-banner-warn {
+      background: rgba(242, 196, 107, 0.13);
+      border: 1px solid rgba(242, 196, 107, 0.5);
+      color: #F7DFA5;
+    }
+    .rw-card {
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 10px;
+      padding: 10px;
+      flex: none;
+    }
+    .rw-frame-code {
+      font-family: var(--ui-mono);
+      font-size: 11.5px;
+      color: var(--ui-gold);
+      margin-bottom: 4px;
+    }
+    .rw-frame-sub {
+      font-size: 11.5px;
+      color: var(--ui-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rw-composer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rw-section-label {
+      font-size: 11.5px;
+      color: var(--ui-muted);
+      font-weight: 600;
+    }
+    .rw-target-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .rw-target-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      text-align: left;
+      min-width: 0;
+    }
+    .rw-target-lbl {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .rw-target-id {
+      font-family: var(--ui-mono);
+      font-size: 10.5px;
+      color: var(--ui-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rw-target-btn.active .rw-target-id {
+      color: rgba(255, 248, 240, 0.9);
+    }
+    .rw-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rw-field-label {
+      font-size: 11px;
+      color: var(--ui-muted);
+    }
+    .rw-mini-btn {
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .rw-reset-btn {
+      margin-top: 6px;
+    }
+    .rw-select, .rw-textarea {
+      width: 100%;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      border: 1px solid var(--ui-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+    }
+    .rw-textarea {
+      resize: vertical;
+      min-height: 62px;
+      line-height: 1.45;
+    }
+    .rw-textarea:focus, .rw-select:focus {
+      outline: none;
+      border-color: var(--ui-accent);
+    }
+    .rw-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .rw-btn-primary {
+      background: var(--ui-accent);
+      border-color: var(--ui-accent);
+      color: #FFF8F0;
+    }
+    .rw-btn-primary:hover:not(:disabled) {
+      background: #E28565;
+      border-color: #E28565;
+    }
+    .rw-btn-subtle {
+      background: transparent;
+      color: var(--ui-muted);
+    }
+    .rw-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ui-text);
+      flex: none;
+    }
+    .rw-link-btn {
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      color: var(--ui-muted);
+    }
+    .rw-notes-list {
+      flex: 1 1 auto;
+      min-height: 70px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+    .rw-empty {
+      padding: 14px 10px;
+      border-radius: 9px;
+      border: 1px dashed var(--ui-border);
+      font-size: 12px;
+      color: var(--ui-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .rw-note-item {
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rw-note-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rw-note-id {
+      font-family: var(--ui-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ui-accent);
+    }
+    .rw-note-jump {
+      padding: 2px 6px;
+      font-family: var(--ui-mono);
+      font-size: 10.5px;
+      border-radius: 5px;
+      color: var(--ui-teal);
+    }
+    .rw-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--ui-surface-2);
+      font-family: var(--ui-mono);
+      font-size: 10.5px;
+      color: var(--ui-text);
+    }
+    .rw-pill-cat {
+      color: var(--ui-gold);
+    }
+    .rw-note-del {
+      margin-left: auto;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      border-radius: 5px;
+      color: var(--ui-muted);
+    }
+    .rw-note-body {
+      font-size: 12px;
+      color: var(--ui-text);
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .rw-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--ui-border);
+      padding-top: 8px;
+      flex: none;
+    }
+    .rw-actions-row {
+      display: flex;
+      gap: 6px;
+    }
+    .rw-actions-row > button {
+      flex: 1 1 0;
+    }
+    .rw-status {
+      min-height: 16px;
+      font-size: 11px;
+      font-family: var(--ui-mono);
+      color: var(--ui-muted);
+      word-break: break-word;
+    }
+
+    @media (max-width: 1040px) {
+      :root { --rw-width: 312px; }
+      .brand span.sub { display: none; }
     }
   </style>
 </head>
@@ -293,6 +660,7 @@
         <option value="4:5">4:5 信息流竖幅 (1080×1350)</option>
       </select>
       <button id="guides-btn" type="button">安全区参考线</button>
+      <button id="review-toggle-btn" type="button" class="active">审片批注台</button>
     </div>
   </header>
 
@@ -300,13 +668,15 @@
     <div id="stage-host"></div>
   </main>
 
+  <aside id="review-drawer" aria-label="审片批注侧栏"></aside>
+
   <footer id="chrome-footer">
     <div class="style-rail" id="style-rail" title="点击即时切换 11 大原生画风"></div>
     <div class="lyric-strip">
       <div class="lyric-meaning" id="lyric-meaning">准备就绪 · 空格播放/暂停 · ← / → 逐帧步进</div>
       <div class="timecode" id="timecode-label">00:00.00 / 00:00.00 · F0</div>
     </div>
-    <div id="timeline-track" title="点击跳转 · 红点为观测 dropHits · 金点为观测 downbeats · 底部色条为歌词句">
+    <div id="timeline-track" title="点击跳转 · 红点为观测 dropHits · 金点为观测 downbeats · 青点为审片批注 · 底部色条为歌词句">
       <canvas id="timeline-canvas"></canvas>
     </div>
     <div class="transport-row">
@@ -371,10 +741,23 @@
       ],
     };
 
+    const MEDIA_ERROR_LABELS = {
+      1: "MEDIA_ERR_ABORTED (加载中止)",
+      2: "MEDIA_ERR_NETWORK (网络/404 失败)",
+      3: "MEDIA_ERR_DECODE (音频解码失败)",
+      4: "MEDIA_ERR_SRC_NOT_SUPPORTED (音频源不存在或格式不支持)",
+    };
+
+    function isEditableTarget(target) {
+      if (!target || !(target instanceof HTMLElement)) return false;
+      const tag = target.tagName;
+      return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+    }
+
     async function fetchJson(url) {
       if (!url) return null;
       const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
       return res.json();
     }
 
@@ -385,7 +768,11 @@
     const sbUrl = qs.get("storyboard");
     const beatsUrl = qs.get("beats");
     const lyricsUrl = qs.get("lyrics");
-    const loadOrFail = async (url, label) => {
+    const reviewContextUrl = renderMode ? null : qs.get("reviewContext");
+    const audioUrl = qs.get("audio") || null;
+
+    const loadErrors = [];
+    const loadExplicitJson = async (url, label) => {
       if (!url) return null;
       try {
         return await fetchJson(url);
@@ -393,42 +780,22 @@
         if (renderMode) {
           throw new Error(`Failed to load explicit ${label} in render mode (${url}): ${err.message}`);
         }
-        console.warn(`[versecut-preview] Fallback after ${label} load error:`, err);
+        loadErrors.push({ resource: label, url, message: err.message || String(err) });
         return null;
       }
     };
 
-    const [loadedStoryboard, loadedBeats, loadedLyrics] = await Promise.all([
-      loadOrFail(sbUrl, "storyboard"),
-      loadOrFail(beatsUrl, "beats"),
-      loadOrFail(lyricsUrl, "lyrics"),
+    const [loadedStoryboard, loadedBeats, loadedLyrics, loadedReviewContext] = await Promise.all([
+      loadExplicitJson(sbUrl, "storyboard"),
+      loadExplicitJson(beatsUrl, "beats"),
+      loadExplicitJson(lyricsUrl, "lyrics"),
+      loadExplicitJson(reviewContextUrl, "reviewContext"),
     ]);
-
-    const storyboard = loadedStoryboard || DEFAULT_DEMO_STORYBOARD;
-    if (loadedLyrics && Array.isArray(loadedLyrics.lyrics)) {
-      storyboard.lyrics = loadedLyrics.lyrics;
-    }
-
-    const baseAspect = storyboard?.aspect || "16:9";
-    const scaleStoryboardForAspect = (sb, targetAspect) => {
-      if (!sb || !Array.isArray(sb.cameraKeys) || targetAspect === baseAspect) return sb;
-      return {
-        ...sb,
-        aspect: targetAspect,
-        cameraKeys: convertCameraKeysForAspect(sb.cameraKeys, baseAspect, targetAspect),
-      };
-    };
-
-    const explicitStyleOverride = qs.get("style") || null;
-    const initialAspect = qs.get("aspect") || storyboard?.aspect || "16:9";
-    const initialFps = Number(qs.get("fps") || storyboard?.fps || 30);
-    const audioClipLocal = qs.get("audioClipLocal") === "1";
-    const audioOffsetSec = audioClipLocal
-      ? 0
-      : Number(qs.get("audioOffset") ?? storyboard?.audio?.sourceOffsetSec ?? storyboard?.range?.startSec ?? 0);
 
     const stageHost = document.getElementById("stage-host");
     const viewport = document.getElementById("stage-viewport");
+    const reviewDrawer = document.getElementById("review-drawer");
+    const reviewToggleBtn = document.getElementById("review-toggle-btn");
     const styleSelect = document.getElementById("style-select");
     const styleRail = document.getElementById("style-rail");
     const aspectSelect = document.getElementById("aspect-select");
@@ -444,241 +811,440 @@
     const timelineCanvas = document.getElementById("timeline-canvas");
     const audioEl = document.getElementById("mv-audio");
 
-    const audioUrl = qs.get("audio") || null;
-    if (audioUrl) {
-      audioEl.src = audioUrl;
-    }
+    const hasExplicitProjectParam = Boolean(sbUrl || beatsUrl || lyricsUrl || reviewContextUrl);
 
-    let customSceneRenderer = null;
-    if (storyboard?.customSceneModule) {
-      const modUrl = `/project/${String(storyboard.customSceneModule).replaceAll("\\", "/").replace(/^\/+/, "")}`;
-      const mod = await import(modUrl);
-      if (typeof mod.createCustomSceneRenderer === "function") {
-        customSceneRenderer = await mod.createCustomSceneRenderer({ storyboard });
+    // Interactive error mode: explicit project resources failed -> NEVER silently fall back to demo
+    if (!renderMode && loadErrors.length > 0) {
+      document.body.classList.add("review-open");
+      document.getElementById("project-title").textContent = "Versecut Studio · 加载失败";
+      lyricMeaningEl.textContent = "显式工程资源加载失败，已停止回退演示并禁用修改单导出";
+      beatSummaryEl.textContent = `错误数: ${loadErrors.length}`;
+
+      const card = document.createElement("div");
+      card.className = "stage-error-card";
+      const h2 = document.createElement("h2");
+      h2.textContent = "无法加载指定的工程资源（已禁止回退到示范分镜）";
+      const p = document.createElement("p");
+      p.textContent = loadErrors.map((e) => `[${e.resource}] ${e.message}`).join("\n");
+      card.appendChild(h2);
+      card.appendChild(p);
+      stageHost.textContent = "";
+      stageHost.appendChild(card);
+
+      for (const ctrl of [styleSelect, aspectSelect, guidesBtn, playBtn, prevBtn, nextBtn, muteBtn]) {
+        ctrl.disabled = true;
+      }
+
+      const { mountReviewWorkbench } = await import("./review-ui.mjs");
+      mountReviewWorkbench({
+        containerEl: reviewDrawer,
+        mode: "error",
+        loadErrors,
+        context: loadedReviewContext,
+        storyboard: null,
+      });
+
+      reviewToggleBtn.addEventListener("click", () => {
+        const open = document.body.classList.toggle("review-open");
+        reviewToggleBtn.classList.toggle("active", open);
+      });
+    } else {
+      const storyboard = sbUrl ? loadedStoryboard : DEFAULT_DEMO_STORYBOARD;
+      if (loadedLyrics && Array.isArray(loadedLyrics.lyrics)) {
+        storyboard.lyrics = loadedLyrics.lyrics;
+      }
+
+      const baseAspect = storyboard?.aspect || "16:9";
+      const scaleStoryboardForAspect = (sb, targetAspect) => {
+        if (!sb || !Array.isArray(sb.cameraKeys) || targetAspect === baseAspect) return sb;
+        return {
+          ...sb,
+          aspect: targetAspect,
+          cameraKeys: convertCameraKeysForAspect(sb.cameraKeys, baseAspect, targetAspect),
+        };
+      };
+
+      const explicitStyleOverride = qs.get("style") || null;
+      const initialAspect = qs.get("aspect") || storyboard?.aspect || "16:9";
+      const initialFps = Number(qs.get("fps") || storyboard?.fps || 30);
+      const audioClipLocal = qs.get("audioClipLocal") === "1";
+      const audioOffsetSec = audioClipLocal
+        ? 0
+        : Number(qs.get("audioOffset") ?? storyboard?.audio?.sourceOffsetSec ?? storyboard?.range?.startSec ?? 0);
+
+      let customSceneRenderer = null;
+      if (storyboard?.customSceneModule) {
+        const modUrl = `/project/${String(storyboard.customSceneModule).replaceAll("\\", "/").replace(/^\/+/, "")}`;
+        try {
+          const mod = await import(modUrl);
+          if (typeof mod.createCustomSceneRenderer === "function") {
+            customSceneRenderer = await mod.createCustomSceneRenderer({ storyboard });
+          } else {
+            customSceneRenderer = mod.customSceneRenderer || mod.default || null;
+          }
+        } catch (err) {
+          if (renderMode) {
+            throw new Error(`Failed to load customSceneModule (${modUrl}): ${err.message}`);
+          }
+          loadErrors.push({ resource: "customSceneModule", url: modUrl, message: err.message || String(err) });
+        }
+      }
+
+      if (!renderMode && loadErrors.length > 0) {
+        document.body.classList.add("review-open");
+        document.getElementById("project-title").textContent = "Versecut Studio · 加载失败";
+        const card = document.createElement("div");
+        card.className = "stage-error-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = "自定义场景模块加载失败（已禁止修改单导出）";
+        const p = document.createElement("p");
+        p.textContent = loadErrors.map((e) => `[${e.resource}] ${e.message}`).join("\n");
+        card.appendChild(h2);
+        card.appendChild(p);
+        stageHost.textContent = "";
+        stageHost.appendChild(card);
+
+        const { mountReviewWorkbench } = await import("./review-ui.mjs");
+        mountReviewWorkbench({
+          containerEl: reviewDrawer,
+          mode: "error",
+          loadErrors,
+          context: loadedReviewContext,
+          storyboard: null,
+        });
       } else {
-        customSceneRenderer = mod.customSceneRenderer || mod.default || null;
-      }
-    }
+        let initialAudioError = null;
+        let reviewUi = null;
 
-    let api = mountMvStage({
-      rootEl: stageHost,
-      storyboard: scaleStoryboardForAspect(storyboard, initialAspect),
-      beats: loadedBeats,
-      styleRegistry,
-      customSceneRenderer,
-      styleId: explicitStyleOverride,
-      aspect: initialAspect,
-      fps: initialFps,
-      renderMode,
-      showSafeGuides,
-    });
-
-    await api.ready();
-
-    if (!renderMode) {
-      document.getElementById("project-title").textContent = storyboard.title || "Versecut Studio";
-
-      const syncStyleChips = (activeId) => {
-        for (const btn of styleRail.querySelectorAll(".style-chip")) {
-          btn.classList.toggle("active", btn.dataset.styleId === activeId);
-        }
-      };
-
-      const switchStyle = async (nextId) => {
-        styleSelect.value = nextId;
-        await api.setStyle(nextId);
-        syncStyleChips(api.getMeta().styleId);
-        updateHud();
-      };
-
-      for (const s of styleRegistry.catalog) {
-        const opt = document.createElement("option");
-        opt.value = s.id;
-        opt.textContent = `${s.nameZh} (${s.id})`;
-        styleSelect.appendChild(opt);
-
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "style-chip";
-        chip.dataset.styleId = s.id;
-        chip.innerHTML = `<span class="swatch" style="background:${STYLE_SWATCHES[s.id] || "#D97757"}"></span>${s.nameZh}`;
-        chip.addEventListener("click", () => switchStyle(s.id));
-        styleRail.appendChild(chip);
-      }
-
-      styleSelect.value = api.getMeta().styleId;
-      syncStyleChips(api.getMeta().styleId);
-      aspectSelect.value = api.getMeta().aspect;
-      let guidesOn = showSafeGuides;
-      if (guidesOn) guidesBtn.classList.add("active");
-
-      const fitStage = () => {
-        const meta = api.getMeta();
-        const pad = 26;
-        const availW = Math.max(200, viewport.clientWidth - pad * 2);
-        const availH = Math.max(200, viewport.clientHeight - pad * 2);
-        const scale = Math.min(availW / meta.width, availH / meta.height);
-        stageHost.style.width = `${meta.width}px`;
-        stageHost.style.height = `${meta.height}px`;
-        stageHost.style.transform = `scale(${scale.toFixed(4)})`;
-      };
-
-      let playing = false;
-      let curSec = 0;
-      let lastRaf = 0;
-
-      const fmt = (sec) => {
-        const m = Math.floor(sec / 60);
-        const s = (sec % 60).toFixed(2).padStart(5, "0");
-        return `${String(m).padStart(2, "0")}:${s}`;
-      };
-
-      const drawTimeline = () => {
-        const meta = api.getMeta();
-        const rect = timelineTrack.getBoundingClientRect();
-        timelineCanvas.width = Math.max(200, Math.round(rect.width * devicePixelRatio));
-        timelineCanvas.height = Math.max(24, Math.round(rect.height * devicePixelRatio));
-        const ctx = timelineCanvas.getContext("2d");
-        const w = timelineCanvas.width;
-        const h = timelineCanvas.height;
-        const dur = Math.max(0.1, meta.durationSec);
-        const rangeStart = Number(storyboard?.range?.startSec ?? 0);
-
-        ctx.clearRect(0, 0, w, h);
-
-        for (const l of storyboard.lyrics || []) {
-          const x0 = ((l.startSec - rangeStart) / dur) * w;
-          const x1 = ((l.endSec - rangeStart) / dur) * w;
-          ctx.fillStyle = l.tier === "hero" ? "rgba(217,119,87,0.52)" : "rgba(250,249,245,0.18)";
-          ctx.fillRect(x0, h * 0.56, Math.max(2, x1 - x0), h * 0.34);
-        }
-
-        const obs = loadedBeats?.observed || {};
-        for (const t of obs.downbeats || []) {
-          const x = (t / dur) * w;
-          ctx.fillStyle = "rgba(242,196,107,0.68)";
-          ctx.fillRect(x, h * 0.14, 2, h * 0.34);
-        }
-        for (const t of obs.dropHits || []) {
-          const x = (t / dur) * w;
-          ctx.fillStyle = "#FF6B57";
-          ctx.fillRect(x - 1, 0, 3, h * 0.54);
-        }
-
-        const px = (curSec / dur) * w;
-        ctx.fillStyle = "#FAF9F5";
-        ctx.fillRect(px - 1, 0, 2.5, h);
-      };
-
-      const updateHud = () => {
-        const meta = api.getMeta();
-        const rangeStart = Number(storyboard?.range?.startSec ?? 0);
-        const active = resolveActiveLyric(storyboard.lyrics || [], rangeStart + curSec);
-        if (active) {
-          lyricMeaningEl.textContent = `[${active.lyric.tier}] ${active.lyric.text}  —  大白话意图：${active.lyric.plainMeaning || "（未填）"}`;
-        } else {
-          lyricMeaningEl.textContent = "乐句间奏 / 视觉呼吸段";
-        }
-        const f = Math.round(curSec * meta.fps);
-        timecodeEl.textContent = `${fmt(curSec)} / ${fmt(meta.durationSec)} · F${f}`;
-        const obs = loadedBeats?.observed || {};
-        beatSummaryEl.textContent = `观测拍点: ${(obs.dropHits || []).length} drop / ${(obs.downbeats || []).length} downbeat · 画风: ${meta.styleId}`;
-        drawTimeline();
-      };
-
-      const seekUi = async (sec) => {
-        const meta = api.getMeta();
-        curSec = Math.max(0, Math.min(meta.durationSec - 1 / meta.fps, sec));
-        await api.seekToTime(curSec);
-        if (audioUrl && Number.isFinite(audioEl.duration)) {
-          const targetAudioTime = Math.max(0, Math.min(audioEl.duration, curSec + audioOffsetSec));
-          if (Math.abs(audioEl.currentTime - targetAudioTime) > 0.08) {
-            audioEl.currentTime = targetAudioTime;
+        const reportAudioError = (msg) => {
+          initialAudioError = msg || null;
+          if (reviewUi) reviewUi.setAudioError(initialAudioError);
+          if (initialAudioError && !renderMode) {
+            beatSummaryEl.textContent = `音频异常: ${initialAudioError}`;
           }
-        }
-        updateHud();
-      };
+        };
 
-      const tick = async (now) => {
-        if (!playing) return;
-        const meta = api.getMeta();
-        if (audioUrl && !audioEl.paused && Number.isFinite(audioEl.currentTime)) {
-          curSec = Math.max(0, audioEl.currentTime - audioOffsetSec);
-        } else {
-          const dt = lastRaf ? (now - lastRaf) / 1000 : 0;
-          curSec += dt;
+        if (audioUrl) {
+          audioEl.addEventListener("error", () => {
+            const code = audioEl.error?.code;
+            const detail = MEDIA_ERROR_LABELS[code] || audioEl.error?.message || "未知音频加载错误";
+            reportAudioError(`${detail} (${audioUrl})`);
+          });
+          audioEl.addEventListener("playing", () => {
+            if (!audioEl.error) reportAudioError(null);
+          });
+          audioEl.src = audioUrl;
         }
-        lastRaf = now;
-        if (curSec >= meta.durationSec) {
-          curSec = 0;
-          if (audioUrl) audioEl.currentTime = audioOffsetSec;
-        }
-        await api.seekToTime(curSec);
-        updateHud();
-        requestAnimationFrame(tick);
-      };
 
-      const togglePlay = () => {
-        playing = !playing;
-        playBtn.textContent = playing ? "暂停" : "播放";
-        playBtn.classList.toggle("active", playing);
-        if (playing) {
-          lastRaf = performance.now();
-          if (audioUrl) {
-            audioEl.currentTime = curSec + audioOffsetSec;
-            audioEl.play().catch(() => {});
-          }
-          requestAnimationFrame(tick);
-        } else if (audioUrl) {
-          audioEl.pause();
-        }
-      };
-
-      playBtn.addEventListener("click", togglePlay);
-      prevBtn.addEventListener("click", () => seekUi(curSec - 1 / api.getMeta().fps));
-      nextBtn.addEventListener("click", () => seekUi(curSec + 1 / api.getMeta().fps));
-      muteBtn.addEventListener("click", () => {
-        audioEl.muted = !audioEl.muted;
-        muteBtn.textContent = audioEl.muted ? "声音: 关" : "声音: 开";
-      });
-      guidesBtn.addEventListener("click", () => {
-        guidesOn = !guidesOn;
-        guidesBtn.classList.toggle("active", guidesOn);
-        api.setSafeGuides(guidesOn);
-      });
-      styleSelect.addEventListener("change", () => switchStyle(styleSelect.value));
-      aspectSelect.addEventListener("change", async () => {
-        const nextAspect = aspectSelect.value;
-        api = mountMvStage({
+        let api = mountMvStage({
           rootEl: stageHost,
-          storyboard: scaleStoryboardForAspect(storyboard, nextAspect),
+          storyboard: scaleStoryboardForAspect(storyboard, initialAspect),
           beats: loadedBeats,
           styleRegistry,
           customSceneRenderer,
-          styleId: styleSelect.value,
-          aspect: nextAspect,
+          styleId: explicitStyleOverride,
+          aspect: initialAspect,
           fps: initialFps,
-          renderMode: false,
-          showSafeGuides: guidesOn,
+          renderMode,
+          showSafeGuides,
         });
-        await api.ready();
-        fitStage();
-        await seekUi(curSec);
-      });
-      timelineTrack.addEventListener("pointerdown", (ev) => {
-        const rect = timelineTrack.getBoundingClientRect();
-        const u = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
-        seekUi(u * api.getMeta().durationSec);
-      });
-      window.addEventListener("keydown", (ev) => {
-        if (ev.code === "Space") { ev.preventDefault(); togglePlay(); }
-        if (ev.code === "ArrowLeft") { ev.preventDefault(); seekUi(curSec - 1 / api.getMeta().fps); }
-        if (ev.code === "ArrowRight") { ev.preventDefault(); seekUi(curSec + 1 / api.getMeta().fps); }
-      });
-      window.addEventListener("resize", () => { fitStage(); drawTimeline(); });
 
-      fitStage();
-      updateHud();
+        await api.ready();
+
+        if (!renderMode) {
+          document.body.classList.add("review-open");
+          document.getElementById("project-title").textContent = storyboard.title || "Versecut Studio";
+
+          const baseStyleId = storyboard?.style?.styleId || "editorial-paper";
+          const hasPerShotStyles =
+            Array.isArray(storyboard?.shots) &&
+            storyboard.shots.some((sh) => sh?.styleId && styleRegistry.has(sh.styleId));
+          let forcedStyleId =
+            explicitStyleOverride && (!hasPerShotStyles || explicitStyleOverride !== baseStyleId)
+              ? explicitStyleOverride
+              : null;
+          let guidesOn = showSafeGuides;
+          if (guidesOn) guidesBtn.classList.add("active");
+
+          const syncStyleChips = (activeId) => {
+            for (const btn of styleRail.querySelectorAll(".style-chip")) {
+              btn.classList.toggle("active", btn.dataset.styleId === activeId);
+            }
+          };
+
+          for (const s of styleRegistry.catalog) {
+            const opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = `${s.nameZh} (${s.id})`;
+            styleSelect.appendChild(opt);
+
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "style-chip";
+            chip.dataset.styleId = s.id;
+            const swatch = document.createElement("span");
+            swatch.className = "swatch";
+            swatch.style.background = STYLE_SWATCHES[s.id] || "#D97757";
+            chip.appendChild(swatch);
+            chip.appendChild(document.createTextNode(s.nameZh));
+            chip.addEventListener("click", () => switchStyle(s.id));
+            styleRail.appendChild(chip);
+          }
+
+          styleSelect.value = api.getMeta().styleId;
+          syncStyleChips(api.getMeta().styleId);
+          aspectSelect.value = api.getMeta().aspect;
+
+          const fitStage = () => {
+            const meta = api.getMeta();
+            const pad = 26;
+            const availW = Math.max(200, viewport.clientWidth - pad * 2);
+            const availH = Math.max(200, viewport.clientHeight - pad * 2);
+            const scale = Math.min(availW / meta.width, availH / meta.height);
+            stageHost.style.width = `${meta.width}px`;
+            stageHost.style.height = `${meta.height}px`;
+            stageHost.style.transform = `scale(${scale.toFixed(4)})`;
+          };
+
+          let playing = false;
+          let curSec = 0;
+          let lastRaf = 0;
+
+          const fmt = (sec) => {
+            const m = Math.floor(sec / 60);
+            const s = (sec % 60).toFixed(2).padStart(5, "0");
+            return `${String(m).padStart(2, "0")}:${s}`;
+          };
+
+          const drawTimeline = () => {
+            const meta = api.getMeta();
+            const rect = timelineTrack.getBoundingClientRect();
+            timelineCanvas.width = Math.max(200, Math.round(rect.width * devicePixelRatio));
+            timelineCanvas.height = Math.max(24, Math.round(rect.height * devicePixelRatio));
+            const ctx = timelineCanvas.getContext("2d");
+            const w = timelineCanvas.width;
+            const h = timelineCanvas.height;
+            const dur = Math.max(0.1, meta.durationSec);
+            const rangeStart = Number(storyboard?.range?.startSec ?? 0);
+
+            ctx.clearRect(0, 0, w, h);
+
+            for (const l of storyboard.lyrics || []) {
+              const x0 = ((l.startSec - rangeStart) / dur) * w;
+              const x1 = ((l.endSec - rangeStart) / dur) * w;
+              ctx.fillStyle = l.tier === "hero" ? "rgba(217,119,87,0.52)" : "rgba(250,249,245,0.18)";
+              ctx.fillRect(x0, h * 0.56, Math.max(2, x1 - x0), h * 0.34);
+            }
+
+            const obs = loadedBeats?.observed || {};
+            for (const t of obs.downbeats || []) {
+              const x = (t / dur) * w;
+              ctx.fillStyle = "rgba(242,196,107,0.68)";
+              ctx.fillRect(x, h * 0.14, 2, h * 0.34);
+            }
+            for (const t of obs.dropHits || []) {
+              const x = (t / dur) * w;
+              ctx.fillStyle = "#FF6B57";
+              ctx.fillRect(x - 1, 0, 3, h * 0.54);
+            }
+
+            // Review note markers on timeline
+            if (reviewUi) {
+              ctx.fillStyle = "#5AD2A0";
+              for (const nf of reviewUi.getNoteFrames()) {
+                const x = (nf / Math.max(1, meta.fps) / dur) * w;
+                ctx.fillRect(x - 2, h * 0.06, 4, h * 0.88);
+              }
+            }
+
+            const px = (curSec / dur) * w;
+            ctx.fillStyle = "#FAF9F5";
+            ctx.fillRect(px - 1, 0, 2.5, h);
+          };
+
+          const updateHud = () => {
+            const meta = api.getMeta();
+            const rangeStart = Number(storyboard?.range?.startSec ?? 0);
+            const active = resolveActiveLyric(storyboard.lyrics || [], rangeStart + curSec);
+            if (active) {
+              lyricMeaningEl.textContent = `[${active.lyric.tier}] ${active.lyric.text}  —  大白话意图：${active.lyric.plainMeaning || "（未填）"}`;
+            } else {
+              lyricMeaningEl.textContent = "乐句间奏 / 视觉呼吸段";
+            }
+            const f = Math.max(0, Math.min(meta.totalFrames - 1, Math.round(curSec * meta.fps)));
+            timecodeEl.textContent = `${fmt(curSec)} / ${fmt(meta.durationSec)} · F${f}`;
+            if (initialAudioError) {
+              beatSummaryEl.textContent = `音频异常: ${initialAudioError}`;
+            } else {
+              const obs = loadedBeats?.observed || {};
+              beatSummaryEl.textContent = `观测拍点: ${(obs.dropHits || []).length} drop / ${(obs.downbeats || []).length} downbeat · 画风: ${meta.styleId}`;
+            }
+            if (reviewUi) {
+              reviewUi.syncPlayback({
+                frame: f,
+                previewAspect: meta.aspect,
+                forcedStyleId,
+              });
+            }
+            drawTimeline();
+          };
+
+          const seekUi = async (sec) => {
+            const meta = api.getMeta();
+            curSec = Math.max(0, Math.min(meta.durationSec - 1 / meta.fps, sec));
+            await api.seekToTime(curSec);
+            if (audioUrl && Number.isFinite(audioEl.duration)) {
+              const targetAudioTime = Math.max(0, Math.min(audioEl.duration, curSec + audioOffsetSec));
+              if (Math.abs(audioEl.currentTime - targetAudioTime) > 0.08) {
+                audioEl.currentTime = targetAudioTime;
+              }
+            }
+            updateHud();
+          };
+
+          const seekFrameUi = async (frame) => {
+            const meta = api.getMeta();
+            const clamped = Math.max(0, Math.min(meta.totalFrames - 1, Math.round(Number(frame) || 0)));
+            await seekUi(clamped / meta.fps);
+          };
+
+          const switchStyle = async (nextId) => {
+            forcedStyleId = nextId || null;
+            styleSelect.value = nextId;
+            await api.setStyle(nextId);
+            syncStyleChips(api.getMeta().styleId);
+            updateHud();
+          };
+
+          const remountStage = async (nextAspect, nextForcedStyleId) => {
+            forcedStyleId = nextForcedStyleId || null;
+            api = mountMvStage({
+              rootEl: stageHost,
+              storyboard: scaleStoryboardForAspect(storyboard, nextAspect),
+              beats: loadedBeats,
+              styleRegistry,
+              customSceneRenderer,
+              styleId: forcedStyleId,
+              aspect: nextAspect,
+              fps: initialFps,
+              renderMode: false,
+              showSafeGuides: guidesOn,
+            });
+            await api.ready();
+            aspectSelect.value = api.getMeta().aspect;
+            styleSelect.value = api.getMeta().styleId;
+            syncStyleChips(api.getMeta().styleId);
+            fitStage();
+            await seekUi(curSec);
+          };
+
+          const tick = async (now) => {
+            if (!playing) return;
+            const meta = api.getMeta();
+            if (audioUrl && !audioEl.paused && Number.isFinite(audioEl.currentTime)) {
+              curSec = Math.max(0, audioEl.currentTime - audioOffsetSec);
+            } else {
+              const dt = lastRaf ? (now - lastRaf) / 1000 : 0;
+              curSec += dt;
+            }
+            lastRaf = now;
+            if (curSec >= meta.durationSec) {
+              curSec = 0;
+              if (audioUrl && Number.isFinite(audioEl.duration)) {
+                audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioOffsetSec));
+              }
+            }
+            await api.seekToTime(curSec);
+            updateHud();
+            requestAnimationFrame(tick);
+          };
+
+          const togglePlay = () => {
+            playing = !playing;
+            playBtn.textContent = playing ? "暂停" : "播放";
+            playBtn.classList.toggle("active", playing);
+            if (playing) {
+              lastRaf = performance.now();
+              if (audioUrl) {
+                if (Number.isFinite(audioEl.duration)) {
+                  audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, curSec + audioOffsetSec));
+                }
+                audioEl.play().catch((err) => {
+                  reportAudioError(err?.message || String(err));
+                });
+              }
+              requestAnimationFrame(tick);
+            } else if (audioUrl) {
+              audioEl.pause();
+            }
+          };
+
+          if (audioUrl && audioEl.error && !initialAudioError) {
+            const code = audioEl.error.code;
+            const detail = MEDIA_ERROR_LABELS[code] || audioEl.error.message || "未知音频加载错误";
+            initialAudioError = `${detail} (${audioUrl})`;
+          }
+
+          const { mountReviewWorkbench } = await import("./review-ui.mjs");
+          reviewUi = mountReviewWorkbench({
+            containerEl: reviewDrawer,
+            mode: hasExplicitProjectParam && sbUrl ? "project" : "demo",
+            loadErrors,
+            audioError: initialAudioError,
+            context: loadedReviewContext,
+            storyboard,
+            initialPreviewAspect: api.getMeta().aspect,
+            initialForcedStyleId: forcedStyleId,
+            initialFps,
+            initialAudioOffsetSec: audioOffsetSec,
+            onSeekFrame: (frame) => seekFrameUi(frame),
+            onResetView: () => remountStage(baseAspect, null),
+            onNotesChange: (nextNotes) => {
+              reviewToggleBtn.textContent = nextNotes.length ? `审片批注台 (${nextNotes.length})` : "审片批注台";
+              drawTimeline();
+            },
+          });
+
+          reviewToggleBtn.addEventListener("click", () => {
+            const open = document.body.classList.toggle("review-open");
+            reviewToggleBtn.classList.toggle("active", open);
+            fitStage();
+            drawTimeline();
+          });
+
+          playBtn.addEventListener("click", togglePlay);
+          prevBtn.addEventListener("click", () => seekUi(curSec - 1 / api.getMeta().fps));
+          nextBtn.addEventListener("click", () => seekUi(curSec + 1 / api.getMeta().fps));
+          muteBtn.addEventListener("click", () => {
+            audioEl.muted = !audioEl.muted;
+            muteBtn.textContent = audioEl.muted ? "声音: 关" : "声音: 开";
+          });
+          guidesBtn.addEventListener("click", () => {
+            guidesOn = !guidesOn;
+            guidesBtn.classList.toggle("active", guidesOn);
+            api.setSafeGuides(guidesOn);
+          });
+          styleSelect.addEventListener("change", () => switchStyle(styleSelect.value));
+          aspectSelect.addEventListener("change", async () => {
+            await remountStage(aspectSelect.value, forcedStyleId);
+          });
+          timelineTrack.addEventListener("pointerdown", (ev) => {
+            const rect = timelineTrack.getBoundingClientRect();
+            const u = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+            seekUi(u * api.getMeta().durationSec);
+          });
+          window.addEventListener("keydown", (ev) => {
+            if (isEditableTarget(ev.target)) return;
+            if (ev.code === "Space") { ev.preventDefault(); togglePlay(); }
+            if (ev.code === "ArrowLeft") { ev.preventDefault(); seekUi(curSec - 1 / api.getMeta().fps); }
+            if (ev.code === "ArrowRight") { ev.preventDefault(); seekUi(curSec + 1 / api.getMeta().fps); }
+          });
+          window.addEventListener("resize", () => { fitStage(); drawTimeline(); });
+
+          fitStage();
+          updateHud();
+        }
+      }
     }
   </script>
 </body>

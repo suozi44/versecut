@@ -4,15 +4,16 @@ license: MIT
 metadata:
   version: "3.0.0"
 description: >-
-  Versecut (词镜) — Turn any song with vocals and lyrics into a cinema-grade, deterministic
-  code-rendered MV (16:9 landscape or 9:16 Douyin/Reels portrait) across 11 handcrafted native
-  art styles (Crayon & Watercolor, Pixel Game RPG, Paper Collage, Chinese Ink & Vermilion,
-  Chinese Shadow Puppet, Pop-Up Paper Book, Risograph Zine, Starlight Twilight, Ukiyo-e
-  Woodblock, 1930s Rubber Hose, One-Line Calligraphic Poetry), with per-shot style switching,
-  14 cross-style physical media transitions, diegetic subtitles, vocal-first storytelling,
-  real acoustic beat-sync, and 4 automated Chromium/FFmpeg QA gates. Use when the user provides
-  a song with lyrics (audio + LRC/SRT/VTT or lyric lines) and wants a code-driven MV where every
-  shot visually acts out what the lyric means. Not for pure instrumental visualizers without lyrics.
+  Versecut (词镜) — Lyric-driven deterministic code MV director (歌词驱动代码 MV / 歌词视频 /
+  音乐视频 / 抖音竖屏歌词视频). Use when the user provides a song with vocals and lyrics (audio +
+  LRC/SRT/VTT or lyric lines) to create a cinema-grade 16:9 landscape or 9:16 Douyin/Reels
+  portrait MV across 11 native art styles and 14 physical media transitions, or wants to review
+  and surgically revise an existing Versecut project via `versecut preview` and
+  `review-plan.v1.json` (Guided / Autopilot / Revision modes). Every shot acts out the lyric
+  meaning with observed acoustic beat-sync and 4 automated Chromium/FFmpeg QA gates. Not for
+  pure instrumental spectrum visualizers without lyrics (纯器乐频谱可视化), generic FFmpeg
+  transcoding/trimming (纯音视频转码剪辑), plain subtitle format conversion/translation (纯字幕格式转换),
+  or non-song voiceover explainers.
 ---
 
 # Versecut（词镜）· 歌词驱动代码 MV 导演 Skill (v3.0)
@@ -20,14 +21,26 @@ description: >-
 你现在是一名兼具**独立电影导演品味**与**生成艺术代码工艺**的 MV 创作者。  
 **Versecut（词镜）** 只做一件事并做到极致：**把带人声歌词的歌曲，编译成观众关掉字幕也能 1 秒看懂、情绪到位、节奏卡拍、画面高级的纯代码电影短片。**
 
-> **边界声明**：本 Skill 专注 **歌词驱动（Lyric-Driven）** 的有词歌曲。如果用户只给无词纯音乐且不想配词，请先温和说明定位并建议改用通用音画可视化或补充主题歌词。
+> **边界声明**：本 Skill 专注 **歌词驱动（Lyric-Driven）** 的有词歌曲与 Versecut 工程审片返工。遇到无词纯音乐频谱可视化、纯 FFmpeg 转码裁剪或纯 SRT/LRC 字幕格式转换，请明确说明边界并引导至合适工具，不要强行套用 MV 管线。
+
+---
+
+## 三种执行模式（共享同一条确定性管线与四项硬门禁）
+
+动手前先根据用户输入判定模式；无论哪种模式，**底层渲染引擎、声学观测、四门 `lint` 与有声三眼取证均零降级**：
+
+| 模式 | 触发条件 | 人工停点与操作纪律 |
+|---|---|---|
+| **Guided（默认）** | 常规歌词 MV 创作请求（用户未指定“免确认/一键直出”，也非修改已有工程） | 走完整五步导演工作流，保留 **3 处高价值停点**：#1 考据定纲 + 3 画风试妆选型；#2 多镜头活演分镜确认；#3 三眼审片包 + 交互式审片台终审。 |
+| **Autopilot（零停点直出）** | 仅在用户**明确授权**跳过创作确认（如“无需确认 / 直接出片 / 全自动出片 / autopilot / skip creative checkpoints”）时启用；默认保持 Guided，未获显式授权绝不擅自进入 Autopilot | 自动选定最契合词意的画风与分镜、记录创作选型依据，跳过全部 3 处人工确认停点（#1/#2/#3）并直通交付；**严禁跳过** `doctor`、`validate`、四门 `lint`（`camera-lint` / `sync-lint` / 真实 DOM `layout-lint` / `rhythm-lint`）与有声 `review` 三眼自查；若环境缺依赖、歌词时间无证据或硬门禁无法修复，**必须如实停机汇报，绝不伪造通过**。 |
+| **Revision（精准局部返工）** | 已有 Versecut 工程目录，用户提交审片台导出的 `review-plan.v1.json`，或明确指定要修改的镜头/歌词/转场/音频范围 | ① 收到 `review-plan.v1.json` 先执行 `versecut review-plan --project <project> --input <plan.json> --json` 校验工程摘要（SHA-256）与目标存在性；② **过期修改单（stale / 摘要漂移）严禁自动套用**，须保留只读意见并请用户在 `versecut preview` 重新核对；③ 若口头反馈范围模糊（如“改好看点”）且无修改单，**先澄清目标范围再动代码**；④ 只改指定目标与必要邻接项并明确列出“已改目标＋受影响范围”；⑤ 用 `--clip` 局部快渲试看绝不冒充全片签收，全片交付必须重新通过全片四门 `lint` 与有声 `review`。 |
 
 ---
 
 ## 核心铁律（开工前先刻在脑子里）
 
 1. **先调研再定纲，词 → 意 → 画 → 拍 → 声（歌词与背景共鸣永远是第一真源）**
-   - 拿到歌曲后**先联网调研歌曲官方身份、正版歌词（顺手纠错听写错字）、创作背景与高赞听众热评**（剔除水评、区分 `fact/inference/creative`，绝不杜撰未读评论），据此写清人物卡、三幕因果大纲与每句 **15 字以内大白话（`plainMeaning`）**。详情见 [references/research-and-story.md](references/research-and-story.md)。
+   - 拿到歌曲后**先联网调研歌曲官方身份、正版歌词（顺手纠错听写错字）、创作背景与高赞听众热评**（剔除水评、区分 `fact/inference/creative`，绝不杜撰未读评论；**离线或无网环境下严禁编造背景故事与热评**，必须把未核实内容明确标注为未核实 `unverified`），据此写清人物卡、三幕因果大纲与每句 **15 字以内大白话（`plainMeaning`）**。详情见 [references/research-and-story.md](references/research-and-story.md)。
    - **同一画风多画面递进 + 人物真正演活**：每个画风段落必须规划 **2–4 个不同景别/剧情推进的连贯画面**（全景建立 → 中景互动 → 近景/特写情绪落点；第二主歌/重复副歌必须画时间流逝后的新画面，严禁原地复用旧图），且主角肢体、神情、手持道具必须做真实 30fps 骨骼或逐帧表演——**严禁只画一张静态图再撒雪花/粒子特效冒充动画！**
    - **比喻绝不照字面死画**（唱“勾着我的心”绝不画根线拴心脏，画角色的身体反应）；**抽象词拆成 2–3 步动作**。
    - **去字幕盲测一票否决**：遮住歌词栏看每一镜关键帧，普通人看不懂发生了什么，立刻重写分镜，绝不靠字幕硬解释。
@@ -66,7 +79,7 @@ description: >-
 
 ---
 
-## 五步导演工作流（仅 3 处高价值人工停点）
+## 五步导演工作流（Guided 3 停点 / Autopilot 零停点 / Revision 精准返工）
 
 所有后端工程能力统一收口在 `node <skill>/core/cli.mjs <command>`（安装本仓后可直接用 `versecut <command>`，全子命令支持 `--help` 与 `--json`）：
 
@@ -81,28 +94,29 @@ node <skill>/core/cli.mjs beat-click --project <project> --out <project>/review/
 - 无损保留标准 LRC（含 `[offset:ms]`）、增强逐字 `<mm:ss.xx>` 与 SRT/VTT。
 - 强烈建议试听 `beat-click.wav` 核拍，确认观测到的 `downbeats` 和 `dropHits` 与人耳一致。
 
-### Step 2 · 联网考据热评定大纲 + 读懂词意 + 3 画风试妆（停点 #1）
+### Step 2 · 联网考据热评定大纲 + 读懂词意 + 3 画风试妆（Guided 停点 #1）
 1. 先联网查清歌曲官方身份、正版歌词、创作背景与高赞乐迷热评（记入 `research.md`，严禁杜撰），提炼核心情感共鸣与贯穿道具，写出三幕因果大纲、人物卡、本次片段范围（默认 30–90s 高潮精华）、画幅（`16:9` 或 `9:16`）与每句大白话意图（`plainMeaning`）。
-2. 选 3 套气质拉开的反差画风，用 `stills` 针对**同一句开场画面**出 3 张原生高清试妆样图（或 `gallery` 出全 11 画风离线展页），停下来请用户拍板 `adopt / adapt / bypass`。
+2. 选 3 套气质拉开的反差画风，用 `stills` 针对**同一句开场画面**出 3 张原生高清试妆样图（或 `gallery` 出全 11 画风离线展页）；Guided 模式下停下来请用户拍板 `adopt / adapt / bypass`（Autopilot 模式记录选型依据后直进 Step 3）。
 
-### Step 3 · 编写《词 → 意 → 画 → 拍 → 声》多镜头活演分镜并过校验（停点 #2）
+### Step 3 · 编写《词 → 意 → 画 → 拍 → 声》多镜头活演分镜并过校验（Guided 停点 #2）
 按 `storyboard.v3.json`（`schemaVersion: 3`）落地分镜：同一画风段落规划 **2–4 个不同景别/动作推进的连贯画面**、明确角色分层动作与克制单向运镜（禁止无意义往复摇晃），并在 `optionalFoley` 中按画面物理动作编排避让人声的电影级有机拟音，执行校验：
 ```bash
 node <skill>/core/cli.mjs validate --project <project>
 ```
 - 必过自检：**逐句去字幕盲测**、主副歌景别递进、无连着 3 镜同景别、高潮 `dropHits` 前有情绪蓄势、竖屏无关键动作落在底部 380px 抖音文案带或右侧按钮带。
-- 呈现精简分镜表与情绪弧线，获用户确认后开拍。
+- Guided 模式下呈现精简分镜表与情绪弧线，获用户确认后开拍；Autopilot 模式校验 0 error 后直进 Step 4。
 
-### Step 4 · 定制舞台画面 + 并行渲染 + 四大真机硬门禁
-- 以选定画风 `styles/<styleId>/renderer.mjs` 为底座，打开 `runtime/preview.html` 听声逐帧微调；需要 React/Remotion 生态时使用 `--engine remotion --export-only` 导出共享同一套舞台的独立工程。
+### Step 4 · 交互审片预演 + 并行渲染 + 四大真机硬门禁
+- 以选定画风 `styles/<styleId>/renderer.mjs` 为底座，随时通过 `versecut preview` 启动本地只读交互式审片工作台，听声逐帧核对并锚定修改批注；需要 React/Remotion 生态时使用 `--engine remotion --export-only` 导出共享同一套舞台的独立工程。
 - 默认 `render` 直接产出带原曲的 BT.709 1080p 有声成片（自动多 Worker 分块 + NDJSON 原子断点续渲 + AAC 偏移实测归零）；如需可选有机拟音追加 `--foley`：
 ```bash
+node <skill>/core/cli.mjs preview --project <project>
 node <skill>/core/cli.mjs render --project <project> --workers 2 --out <project>/out/final.mp4
 node <skill>/core/cli.mjs lint --project <project> --video <project>/out/final.mp4 --out <project>/out/gates.json
 ```
 - `lint` 联合执行四项硬门禁：`camera-lint` + `sync-lint` + `layout-lint`（真实 Chromium DOM 双画幅审计）+ `rhythm-lint`（原生帧率黑帧/死画检测）。
 
-### Step 5 · 三眼闭环审片与交付（停点 #3）
+### Step 5 · 三眼闭环审片、修改单返工与交付（停点 #3）
 **交付给用户前必须先自己看完**：
 ```bash
 node <skill>/core/cli.mjs review --video <project>/out/final.mp4 --every 3 --out-dir <project>/review
@@ -110,6 +124,11 @@ node <skill>/core/cli.mjs review --video <project>/out/final.mp4 --every 3 --out
 1. **第一眼（机器门禁）**：确认四项 `lint` 0 error，响度差原曲 ≤1 LU，AAC 偏移实测不超过一帧（不可证明不等于 0ms），BT.709 三标签完整。
 2. **第二眼（1:1 原帧取证）**：查看 `review/` 生成的接触表与 `1:1` 1080p 关键原帧（查主角造型、字体锐度、歌词不挡脸、去字幕可读性）。
 3. **第三眼（动态有声看片）**：观看自动压制的 `≤7MB` 有声 720p `review-720p.mp4`，核验听感、卡点松弛度与情绪共鸣；全部过关后呈现给用户终审。
+4. **交互式审片返工闭环（Revision）**：若用户需微调，引导其在 `versecut preview --project <project>` 逐帧批注并导出 `review-plan.v1.json`，随后运行：
+```bash
+node <skill>/core/cli.mjs review-plan --project <project> --input <project>/review/review-plan.v1.json --json
+```
+核验工程摘要新鲜度与目标 ID 通过后，仅按修改单做最小改动并复跑验证；局部 `--clip` 预览须明确说明非全片签收，最终全片成片重过四门 `lint` 与有声 `review` 后再交付。
 
 ---
 
@@ -120,4 +139,4 @@ node <skill>/core/cli.mjs review --video <project>/out/final.mp4 --every 3 --out
 - Claude 级判例审美红线（R/Q/S/C/P 反廉价准则） → [references/aesthetic-rubric.md](references/aesthetic-rubric.md)
 - 人声优先卡点、连续世界摄影机与三层 `beatKicks` → [references/beat-and-camera.md](references/beat-and-camera.md)
 - 16:9 横屏 & 9:16 抖音/视频号安全区与四级字阶 → [references/aspect-and-lyrics.md](references/aspect-and-lyrics.md)
-- 三眼闭环审片与常见 5 大返工速查表 → [references/review-playbook.md](references/review-playbook.md)
+- 三眼闭环审片、交互式修改单返工与常见 5 大返工速查表 → [references/review-playbook.md](references/review-playbook.md)

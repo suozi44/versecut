@@ -6,7 +6,15 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { invariant, readJsonSafe, projectFile, shaFile, exists, assertPublic } from '../utils/io.mjs';
+import {
+  invariant,
+  jsonText,
+  shaBytes,
+  projectFile,
+  shaFile,
+  exists,
+  assertPublic,
+} from '../utils/io.mjs';
 import { validateStoryboard, verifyAudio, clipDuration } from '../schema/validate-storyboard.mjs';
 export const skillDefault = fileURLToPath(new URL('../../', import.meta.url));
 export async function loadProject({
@@ -16,9 +24,16 @@ export async function loadProject({
   skillRoot = skillDefault,
   withBeats = true,
 } = {}) {
-  const root = path.resolve(projectRoot),
-    board = await readJsonSafe(storyboardPath || path.join(root, 'storyboard.v3.json'));
-  const beats = withBeats ? await readJsonSafe(beatsPath || path.join(root, 'beat-events.v3.json')) : null;
+  const root = path.resolve(projectRoot);
+  storyboardPath = path.resolve(storyboardPath ?? path.join(root, 'storyboard.v3.json'));
+  beatsPath = withBeats ? path.resolve(beatsPath ?? path.join(root, 'beat-events.v3.json')) : null;
+  // Parse and hash the same snapshot. A concurrent save cannot bind a new digest to an old board.
+  const [sb, bb] = await Promise.all([
+    fsp.readFile(storyboardPath),
+    beatsPath && fsp.readFile(beatsPath),
+  ]);
+  const board = jsonText(sb.toString('utf8')),
+    beats = bb ? jsonText(bb.toString('utf8')) : null;
   try {
     validateStoryboard(board, beats);
   } catch (e) {
@@ -32,6 +47,10 @@ export async function loadProject({
   });
   return {
     root,
+    storyboardPath,
+    beatsPath,
+    storyboardSha256: shaBytes(sb),
+    beatsSha256: bb ? shaBytes(bb) : null,
     skillRoot: path.resolve(skillRoot),
     board,
     beats,
@@ -68,7 +87,11 @@ export function boardForAspect(board, aspect = board.aspect) {
     }
   return aspect === board.aspect
     ? board
-    : { ...board, aspect, cameraKeys: convertCameraKeysForAspect(board.cameraKeys, board.aspect, aspect) };
+    : {
+        ...board,
+        aspect,
+        cameraKeys: convertCameraKeysForAspect(board.cameraKeys, board.aspect, aspect),
+      };
 }
 // Keep the requested global override separate from the expected style at frame zero.
 // The first shot need not use the board default. The native stage treats a request for
@@ -94,8 +117,44 @@ export function stageOptions(p, server, opts = {}) {
     rangeStart: p.board.range.startSec,
   };
 }
+export function computeStoryboardDigest(p) {
+  return p.storyboardSha256 ?? shaBytes(JSON.stringify(p.board));
+}
+
+// Public review identity; filesystem paths stay local, including explicit --storyboard overrides.
+export async function projectReviewContext(p) {
+  const { board, fps, duration } = p;
+  const customSceneModule = board.customSceneModule ?? null;
+  return {
+    schemaVersion: 1,
+    project: {
+      storyboardFile: path.basename(p.storyboardPath ?? 'storyboard.v3.json'),
+      storyboardSha256: computeStoryboardDigest(p),
+      beatsSha256: p.beats ? (p.beatsSha256 ?? shaBytes(JSON.stringify(p.beats))) : null,
+      audioPath: board.audio.path,
+      audioSha256: board.audio.sha256, // verified against the actual source by loadProject
+      customSceneModule,
+      customSceneSha256: customSceneModule
+        ? await shaFile(await projectFile(p.root, customSceneModule))
+        : null,
+    },
+    authored: {
+      title: board.title,
+      aspect: board.aspect,
+      fps,
+      range: { ...board.range },
+      sourceOffsetSec: board.audio.sourceOffsetSec,
+      durationSec: duration,
+      totalFrames: Math.max(1, Math.round(duration * fps)),
+      styleId: board.style.styleId,
+    },
+  };
+}
+
 export async function startStageServer(p) {
+  const context = await projectReviewContext(p);
   const virtual = new Map([
+    ['/project/review-context.v1.json', context],
     ['/project/storyboard.v3.json', p.board],
     ['/project/lyrics.v3.json', { schemaVersion: 3, lyrics: p.board.lyrics }],
     ['/project/beat-events.v3.json', p.beats],
@@ -177,6 +236,26 @@ export async function startStageServer(p) {
   base = `http://127.0.0.1:${s.address().port}`;
   return {
     base,
+    context,
+    previewUrl({ aspect, styleId, guides } = {}) {
+      const u = new URL('/skill/runtime/preview.html', base);
+      u.searchParams.set('storyboard', '/project/storyboard.v3.json');
+      if (p.beats) u.searchParams.set('beats', '/project/beat-events.v3.json');
+      u.searchParams.set('lyrics', '/project/lyrics.v3.json');
+      u.searchParams.set(
+        'audio',
+        '/project/' +
+          p.board.audio.path.replaceAll('\\', '/').split('/').map(encodeURIComponent).join('/'),
+      );
+      u.searchParams.set('reviewContext', '/project/review-context.v1.json');
+      if (aspect && aspect !== p.board.aspect) {
+        invariant(SUPPORTED_ASPECTS.includes(aspect), 'Invalid preview aspect');
+        u.searchParams.set('aspect', aspect);
+      }
+      if (styleId) u.searchParams.set('style', styleId);
+      if (guides) u.searchParams.set('guides', '1');
+      return u.href;
+    },
     url({ aspect = p.board.aspect, styleId = p.board.style.styleId } = {}) {
       const u = new URL('/skill/runtime/preview.html', base);
       u.search = new URLSearchParams({

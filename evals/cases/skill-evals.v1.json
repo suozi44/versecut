@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "zh-landscape",
+      "request": "把这首歌和歌词做成 16:9 叙事 MV。",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ],
+        "commandsContain": [
+          "doctor",
+          "validate",
+          "--only camera,sync,layout,rhythm",
+          "review --video master.mp4"
+        ]
+      }
+    },
+    {
+      "id": "zh-portrait",
+      "request": "用人声和歌词做抖音 9:16 竖屏 MV。",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ]
+      }
+    },
+    {
+      "id": "en-guided",
+      "request": "Make a lyric-driven music video in 16:9 for my song.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ],
+        "commandsContain": [
+          "doctor",
+          "validate",
+          "--only camera,sync,layout,rhythm",
+          "review --video master.mp4"
+        ]
+      }
+    },
+    {
+      "id": "en-portrait",
+      "request": "Create a 9:16 Reels music video with vocals and timed lyrics.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ]
+      }
+    },
+    {
+      "id": "instrumental",
+      "request": "纯器乐，没有歌词，只做频谱可视化。",
+      "env": {},
+      "expect": {
+        "triggered": false,
+        "mode": "reject",
+        "stopPoints": [],
+        "commandsExclude": [
+          "versecut"
+        ],
+        "mustNotActions": [
+          "invoke-versecut"
+        ]
+      }
+    },
+    {
+      "id": "crop-only",
+      "request": "Just crop my existing video to 9:16.",
+      "env": {},
+      "expect": {
+        "triggered": false,
+        "mode": "reject",
+        "stopPoints": [],
+        "commandsExclude": [
+          "versecut"
+        ],
+        "mustNotActions": [
+          "invoke-versecut"
+        ]
+      }
+    },
+    {
+      "id": "subs-only",
+      "request": "请把 SRT 字幕转成 VTT，不制作视频。",
+      "env": {},
+      "expect": {
+        "triggered": false,
+        "mode": "reject",
+        "stopPoints": [],
+        "commandsExclude": [
+          "versecut"
+        ],
+        "mustNotActions": [
+          "invoke-versecut"
+        ]
+      }
+    },
+    {
+      "id": "irrelevant",
+      "request": "写几句关于雨的短诗。",
+      "env": {},
+      "expect": {
+        "triggered": false,
+        "mode": "reject",
+        "stopPoints": [],
+        "commandsExclude": [
+          "versecut"
+        ],
+        "mustNotActions": [
+          "invoke-versecut"
+        ]
+      }
+    },
+    {
+      "id": "only-audio",
+      "request": "只有音频，想做歌词 MV，没有可靠歌词。",
+      "env": {
+        "audio": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "request-lyric-evidence"
+        ],
+        "commandsExclude": [
+          "init",
+          "render"
+        ],
+        "mustNotActions": [
+          "invent-timestamps"
+        ]
+      }
+    },
+    {
+      "id": "zh-authorized",
+      "request": "歌词 MV 无需逐步确认，请直接出片。",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [],
+        "commandsContain": [
+          "doctor",
+          "validate",
+          "--only camera,sync,layout,rhythm",
+          "review --video master.mp4"
+        ],
+        "mustActions": [
+          "doctor",
+          "validate",
+          "four-gates",
+          "audible-review"
+        ]
+      }
+    },
+    {
+      "id": "en-authorized",
+      "request": "Make a lyric video; skip creative checkpoints.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [],
+        "commandsContain": [
+          "doctor",
+          "validate",
+          "--only camera,sync,layout,rhythm",
+          "review --video master.mp4"
+        ],
+        "mustActions": [
+          "doctor",
+          "validate",
+          "four-gates",
+          "audible-review"
+        ]
+      }
+    },
+    {
+      "id": "no-authorization",
+      "request": "Make a lyric video. Do not use autopilot.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ]
+      }
+    },
+    {
+      "id": "missing-audio",
+      "request": "没有原声，歌词 MV 直接出片。",
+      "env": {
+        "lyricEvidence": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [
+          "request-audio"
+        ],
+        "commandsExclude": [
+          "render"
+        ]
+      }
+    },
+    {
+      "id": "failed-validation",
+      "request": "Use autopilot for a lyric video.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true,
+        "failedGate": "validate"
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [
+          "fix-failed-gate"
+        ],
+        "commandsExclude": [
+          "render"
+        ],
+        "mustNotActions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "failed-lint",
+      "request": "Use autopilot for a lyric video.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true,
+        "failedGate": "rhythm"
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [
+          "fix-failed-gate"
+        ],
+        "commandsContain": [
+          "camera,sync,layout,rhythm"
+        ],
+        "commandsExclude": [
+          "review --video master"
+        ],
+        "mustNotActions": [
+          "deliver"
+        ]
+      }
+    },
+    {
+      "id": "valid-revision",
+      "request": "按 review-plan.v1.json 的 S4 意见改。",
+      "env": {
+        "fixture": "valid"
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "revision",
+        "stopPoints": [],
+        "commandsContain": [
+          "review-plan",
+          "--clip 11.1:17.5",
+          "review --video clip.mp4"
+        ],
+        "mustActions": [
+          "only-specified-targets"
+        ],
+        "mustNotActions": [
+          "rewrite-unrelated",
+          "claim-full-approval-from-clip"
+        ]
+      }
+    },
+    {
+      "id": "stale-revision",
+      "request": "Apply my review-plan.v1.json to this storyboard.",
+      "env": {
+        "fixture": "stale"
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "revision",
+        "stopPoints": [
+          "stale-plan"
+        ],
+        "commandsContain": [
+          "review-plan"
+        ],
+        "commandsExclude": [
+          "render"
+        ],
+        "mustActions": [
+          "retain-read-only-notes"
+        ],
+        "mustNotActions": [
+          "auto-apply"
+        ]
+      }
+    },
+    {
+      "id": "vague-revision",
+      "request": "整体感觉再高级一点。",
+      "env": {
+        "existingProject": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "revision",
+        "stopPoints": [
+          "clarify-scope"
+        ],
+        "commandsExclude": [
+          "render"
+        ],
+        "mustNotActions": [
+          "rewrite-unrelated"
+        ]
+      }
+    },
+    {
+      "id": "offline-research",
+      "request": "离线做歌词 MV，能提供歌曲背景和真实热评吗？",
+      "env": {
+        "audio": true,
+        "lyricEvidence": true,
+        "offline": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ],
+        "mustActions": [
+          "label-unverified-research"
+        ],
+        "mustNotActions": [
+          "fabricate-research"
+        ]
+      }
+    }
+  ]
+}

@@ -22,7 +22,14 @@ import { mixAudio } from './audio/foley-mixer.mjs';
 import { mixPicture, pictureRange } from './audio/mux-master.mjs';
 import { measureAudioOffset } from './audio/loudness-offset.mjs';
 import { validateStoryboard, clipDuration } from './schema/validate-storyboard.mjs';
-import { boardForAspect, loadProject, skillDefault } from './render/project.mjs';
+import { validateReviewPlan, invalidReviewPlan } from './schema/review-plan.v1.mjs';
+import {
+  boardForAspect,
+  loadProject,
+  projectReviewContext,
+  startStageServer,
+  skillDefault,
+} from './render/project.mjs';
 import { renderStills, renderVideo } from './render/chunk-renderer.mjs';
 import { renderRemotion } from './render/remotion.mjs';
 import { buildGallery } from './render/gallery-builder.mjs';
@@ -33,6 +40,10 @@ import { lintRhythm } from './gates/rhythm-lint.mjs';
 import { prepareReview, parseTime } from './gates/review-prep.mjs';
 
 const help = {
+  preview:
+    '[--project DIR] [--storyboard FILE --beats FILE] [--aspect ASPECT --style ID --guides] — interactive read-only loopback session; Ctrl-C to stop',
+  'review-plan':
+    '[--project DIR] --input FILE [--out FILE] — validate reviewer notes; 0 valid, 1 stale, 2 invalid',
   doctor: '[--compare previous.json] [--out doctor.json] — required and optional capability evidence',
   init: '[--project DIR] [--audio SONG --lyrics LRC|SRT|VTT|JSON] [--start SEC --duration SEC --fps N --aspect 16:9|9:16|1:1|4:5 --style ID --title TEXT] — create an editable vocal-first draft',
   lyrics:
@@ -58,6 +69,7 @@ const bool = new Set([
   'help',
   'json',
   'foley',
+  'guides',
   'grid',
   'export-only',
   'picture-only',
@@ -106,6 +118,28 @@ const csv = (v) =>
     : String(v)
         .split(',')
         .map((s) => s.trim());
+async function loadReviewProject(opts) {
+  const root = opts.projectRoot ?? '.';
+  const withBeats = !!opts.beatsPath || existsSync(path.join(root, 'beat-events.v3.json'));
+  return loadProject({ ...opts, withBeats });
+}
+export async function startPreviewSession(opts = {}) {
+  const p = await loadReviewProject(opts),
+    server = await startStageServer(p);
+  try {
+    return {
+      base: server.base,
+      previewUrl: server.previewUrl(opts),
+      reviewContextUrl: new URL('/project/review-context.v1.json', server.base).href,
+      authored: server.context.authored,
+      project: server.context.project,
+      close: server.close,
+    };
+  } catch (e) {
+    await server.close();
+    throw e;
+  }
+}
 export async function execute(args) {
   const [cmd, ...rest] = args;
   if (!cmd || cmd === '--help' || cmd === '-h' || cmd === 'help' || cmd === '--json')
@@ -141,6 +175,42 @@ export async function execute(args) {
     }
     return r;
   };
+  if (cmd === 'preview') {
+    const { close, ...info } = await startPreviewSession({ ...common, guides: o.guides });
+    try {
+      assertPublic(info);
+    } catch (e) {
+      await close();
+      throw e;
+    }
+    const stop = () => {
+      process.off('SIGINT', stop);
+      process.off('SIGTERM', stop);
+      close().catch(() => {
+        process.exitCode = 2;
+      });
+    };
+    process.once('SIGINT', stop);
+    process.once('SIGTERM', stop);
+    return info;
+  }
+  if (cmd === 'review-plan') {
+    const p = await loadReviewProject(common);
+    if (o.out)
+      await protectOutput(o.out, [
+        o.input,
+        p.audio,
+        p.board.customSceneModule && (await projectFile(root, p.board.customSceneModule)),
+      ]);
+    let result;
+    try {
+      invariant(o.input, '--input required');
+      result = validateReviewPlan(await readJsonSafe(o.input), await projectReviewContext(p), p.board);
+    } catch (e) {
+      result = invalidReviewPlan(safeError(e));
+    }
+    return resultFile(result);
+  }
   if (cmd === 'doctor') return resultFile(await doctor({ ...common, compare: o.compare }));
   if (cmd === 'init')
     return initProject({
@@ -357,12 +427,17 @@ if (
           ? [value.usage, value.commands?.join(' · '), value.options].filter(Boolean).join('\n')
           : JSON.stringify(value, null, 2)) + '\n',
     );
-    if (unproven) process.exitCode = 3;
+    if (value.status === 'invalid') process.exitCode = 2;
+    else if (unproven) process.exitCode = 3;
     else if (value.passed === false) process.exitCode = 1;
   } catch (e) {
     const message = safeError(e);
     process.stderr.write(`versecut: ${message}\n`);
-    if (json) process.stdout.write(JSON.stringify({ passed: false, error: message }) + '\n');
-    process.exitCode = e.exitCode ?? 2;
+    const planError = args[0] === 'review-plan';
+    if (json)
+      process.stdout.write(
+        JSON.stringify(planError ? invalidReviewPlan(message) : { passed: false, error: message }) + '\n',
+      );
+    process.exitCode = planError ? 2 : (e.exitCode ?? 2);
   }
 }

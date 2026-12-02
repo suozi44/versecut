@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T12:30:00.000Z",
+  "project": {
+    "storyboardFile": "storyboard.v3.json",
+    "storyboardSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "beatsSha256": "7585912de9f7c097487b1cf604630c4011a5a22b73c9617dab7619a792a4e3c6",
+    "audioPath": "audio/demo-vocals.wav",
+    "audioSha256": "29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8",
+    "customSceneModule": null,
+    "customSceneSha256": null
+  },
+  "authored": {
+    "aspect": "16:9",
+    "fps": 30,
+    "range": {
+      "startSec": 0,
+      "endSec": 46
+    },
+    "sourceOffsetSec": 0,
+    "totalFrames": 1380
+  },
+  "proxy": null,
+  "notes": [
+    {
+      "id": "note-1",
+      "frame": 348,
+      "clipSec": 11.6,
+      "storySec": 11.6,
+      "sourceAudioSec": 11.6,
+      "target": {
+        "kind": "shot",
+        "id": "S4"
+      },
+      "category": "acting",
+      "text": "提前展开折信；只调整 S4 的动作。"
+    }
+  ]
+}
