@@ -144,14 +144,15 @@ async function encode(stage, job, o) {
     });
     finished.catch(() => {});
     try {
+      const captureScale = o.verifyFrames ? 1 : Math.min(1, o.width / stage.meta.width);
       for (let f = job.first; f < job.end; f++) {
         invariant(!Atomics.load(o.abort, 0), 'Peer worker aborted');
         await stage.seek(f);
-        const png = await stage.still(Math.min(1, o.width / stage.meta.width));
+        const png = await stage.still(captureScale);
         if (o.verifyFrames) {
           invariant((await stage.layout()).frame === f, `Stage did not seek to frame ${f}`);
           await stage.seek(f);
-          const eq = await equivalentPng(png, await stage.still(Math.min(1, o.width / stage.meta.width)));
+          const eq = await equivalentPng(png, await stage.still(captureScale));
           invariant(eq.ok, `Non-deterministic frame ${f}${eq.detail}`);
         }
         await writeFrame(proc.stdin, png, finished);

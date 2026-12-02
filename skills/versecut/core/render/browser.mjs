@@ -97,8 +97,10 @@ export async function openBrowser({
     await send('Page.enable');
     await send('Runtime.enable');
     await send('Log.enable').catch(() => {});
-    const resize = (w, h) =>
-      send('Emulation.setDeviceMetricsOverride', {
+    let viewW = width,
+      viewH = height;
+    const resize = async (w, h) => {
+      await send('Emulation.setDeviceMetricsOverride', {
         width: w,
         height: h,
         deviceScaleFactor: 1,
@@ -106,6 +108,9 @@ export async function openBrowser({
         screenWidth: w,
         screenHeight: h,
       });
+      viewW = w;
+      viewH = h;
+    };
     await resize(width, height);
     const evaluate = async (expression) => {
       const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
@@ -128,14 +133,15 @@ export async function openBrowser({
     let supportsBeyond = true,
       fastScreenshot = true;
     const capture = async ({ w = width, h = height, scale = 1 } = {}) => {
+      const withinViewport = scale === 1 && w === viewW && h === viewH;
       for (;;) {
         try {
           const r = await send('Page.captureScreenshot', {
             format: 'png',
             fromSurface: true,
             ...(fastScreenshot ? { optimizeForSpeed: true } : {}),
-            ...(supportsBeyond ? { captureBeyondViewport: true } : {}),
-            clip: { x: 0, y: 0, width: w, height: h, scale },
+            ...(!withinViewport && supportsBeyond ? { captureBeyondViewport: true } : {}),
+            ...(!withinViewport ? { clip: { x: 0, y: 0, width: w, height: h, scale } } : {}),
           });
           return Buffer.from(r.data, 'base64');
         } catch (e) {
@@ -235,7 +241,7 @@ export async function openStageBrowser({
       );
       if (shotStyles || lockedStyle) {
         const actual = await b.evaluate(
-          `(async () => { const api = window.__MV_API__; await api.seekToFrame(${frame}); ${verifyFrames ? 'await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))); ' : ''}return api.getMeta(); })()`,
+          `(async () => { const api = window.__MV_API__; await api.seekToFrame(${frame}); return api.getMeta(); })()`,
         );
         const t = rangeStart + frame / fps;
         const state = resolveShotState(shotStyles ?? [], t);
@@ -247,13 +253,7 @@ export async function openStageBrowser({
           `Frame ${frame}: expected style ${expected}, rendered ${actual.styleId}`,
         );
         meta = actual;
-      } else {
-        await b.evaluate(
-          verifyFrames
-            ? `(async () => { await window.__MV_API__.seekToFrame(${frame}); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))); })()`
-            : `window.__MV_API__.seekToFrame(${frame})`,
-        );
-      }
+      } else await b.evaluate(`window.__MV_API__.seekToFrame(${frame})`);
     };
     return {
       ...b,
