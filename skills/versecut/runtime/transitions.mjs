@@ -494,19 +494,21 @@ function renderShadowCurtain(ctx, prevCanvas, w, h, p, seed) {
   const curtainW = w * 0.28;
   const leadX = lerp(-curtainW * 1.25, w + curtainW * 1.25, u);
 
-  // 1. Cut outgoing frame behind a gracefully curved backlit theater curtain edge
-  const { canvas: sc, ctx: g } = getScratch(w, h);
-  g.save();
-  g.drawImage(prevCanvas, 0, 0, w, h);
-  g.globalCompositeOperation = "destination-out";
-  const mg = g.createLinearGradient(leadX - curtainW * 0.72, -h * 0.1, leadX + curtainW * 0.30, h * 0.15);
-  mg.addColorStop(0, "rgba(0,0,0,1)");
-  mg.addColorStop(0.68, "rgba(0,0,0,0.95)");
-  mg.addColorStop(1, "rgba(0,0,0,0)");
-  g.fillStyle = mg;
-  g.fillRect(0, 0, w, h);
-  g.restore();
-  ctx.drawImage(sc, 0, 0, w, h);
+  // 1. Cut outgoing frame behind a gracefully curved backlit theater curtain edge (skip 8MB copy once fully cleared)
+  if (leadX - curtainW * 0.72 < w) {
+    const { canvas: sc, ctx: g } = getScratch(w, h);
+    g.save();
+    g.drawImage(prevCanvas, 0, 0, w, h);
+    g.globalCompositeOperation = "destination-out";
+    const mg = g.createLinearGradient(leadX - curtainW * 0.72, -h * 0.1, leadX + curtainW * 0.30, h * 0.15);
+    mg.addColorStop(0, "rgba(0,0,0,1)");
+    mg.addColorStop(0.68, "rgba(0,0,0,0.95)");
+    mg.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = mg;
+    g.fillRect(0, 0, w, h);
+    g.restore();
+    ctx.drawImage(sc, 0, 0, w, h);
+  }
 
   if (env > 0.01) {
     ctx.save();
@@ -550,6 +552,7 @@ function renderShadowCurtain(ctx, prevCanvas, w, h, p, seed) {
 
     // 4. Sculpted dyed-oxhide shadow-puppet Ruyi clouds & soaring swallow-wing motif (非遗镂空皮影主景)
     const drawShadowCloud = (cx, cy, s, colRgb, flip = 1) => {
+      if (cx + 220 * s < 0 || cx - 220 * s > w) return;
       ctx.save();
       ctx.translate(cx, cy);
       ctx.scale(flip * s, s);
