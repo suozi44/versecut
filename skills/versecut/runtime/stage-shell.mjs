@@ -606,6 +606,10 @@ export function mountMvStage({
         outgoingWeight: tr.outgoingWeight,
         type: tr.type || "dissolve",
         seed: hashString(`${fromShot.id || "prev"}:${liveShot?.id || "curr"}`),
+        fromStyleId: fromPack.id,
+        toStyleId: activePack.id,
+        fromTokens: fromPack.tokens,
+        toTokens: activePack.tokens,
       });
       transLayer.style.opacity = "1";
 

@@ -518,7 +518,7 @@
       "paletteMood": "warm",
       "beatAnchorSec": 1.23,
       "transitionOut": {
-        "type": "light-leak",
+        "type": "pixel-mosaic",
         "durSec": 0.72,
         "align": "center"
       }
@@ -752,7 +752,7 @@
       "paletteMood": "warm",
       "beatAnchorSec": 38.64,
       "transitionOut": {
-        "type": "snow-gust",
+        "type": "light-leak",
         "durSec": 0.72,
         "align": "center"
       }

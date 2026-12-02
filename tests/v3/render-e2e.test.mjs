@@ -417,7 +417,10 @@ test('shared ink, bloom and woodblock masks give identical pixels on repeated an
           const bytes = ctx.getImageData(0,0,width,height).data;
           return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].join(',');
         };
-        const types = ['ink-sweep','watercolor-bloom','baren-wipe'], result = [];
+        const types = [
+          'pixel-mosaic','paper-tear','ink-sweep','shadow-curtain','popup-fold',
+          'riso-roller','watercolor-bloom','iris-wipe','baren-wipe','light-leak','snow-gust',
+        ], result = [];
         for (const [i, type] of types.entries()) {
           const first = await paint(type), repeated = await paint(type);
           await paint(types[(i+1)%types.length], 0.22);
