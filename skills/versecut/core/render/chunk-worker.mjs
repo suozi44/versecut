@@ -22,8 +22,12 @@ export function equivalentRgb(a, b) {
   return changed / (a.length / 3) < 0.001;
 }
 async function equivalentPng(a, b) {
-  if (a.equals(b)) return true;
-  if (!a.subarray(16, 24).equals(b.subarray(16, 24))) return false;
+  if (a.equals(b)) return { ok: true, detail: '' };
+  if (!a.subarray(16, 24).equals(b.subarray(16, 24))) {
+    return { ok: false, detail: ` (header mismatch: bytes ${a.length} vs ${b.length})` };
+  }
+  const w = a.readUInt32BE(16),
+    h = a.readUInt32BE(20);
   const { stdout } = await ffmpeg(
     [
       '-loglevel',
@@ -46,8 +50,41 @@ async function equivalentPng(a, b) {
     ],
     { input: Buffer.concat([a, b]) },
   );
-  const n = a.readUInt32BE(16) * a.readUInt32BE(20) * 3;
-  return stdout.length === 2 * n && equivalentRgb(stdout.subarray(0, n), stdout.subarray(n));
+  const n = w * h * 3;
+  if (stdout.length !== 2 * n) {
+    return { ok: false, detail: ` (decoded ${stdout.length} bytes != ${2 * n})` };
+  }
+  const rgbA = stdout.subarray(0, n),
+    rgbB = stdout.subarray(n);
+  if (equivalentRgb(rgbA, rgbB)) return { ok: true, detail: '' };
+  let maxDelta = 0,
+    changed = 0,
+    minX = w,
+    minY = h,
+    maxX = -1,
+    maxY = -1;
+  for (let p = 0; p < w * h; p++) {
+    const i = p * 3;
+    const d = Math.max(
+      Math.abs(rgbA[i] - rgbB[i]),
+      Math.abs(rgbA[i + 1] - rgbB[i + 1]),
+      Math.abs(rgbA[i + 2] - rgbB[i + 2]),
+    );
+    if (d) {
+      changed++;
+      if (d > maxDelta) maxDelta = d;
+      const x = p % w,
+        y = (p - x) / w;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+  }
+  return {
+    ok: false,
+    detail: ` (maxDelta=${maxDelta}, changed=${changed}/${w * h} [${((changed / (w * h)) * 100).toFixed(3)}%], bbox=${minX}..${maxX},${minY}..${maxY}, pngBytes=${a.length}/${b.length})`,
+  };
 }
 export async function writeFrame(input, png, finished) {
   try {
@@ -114,10 +151,8 @@ async function encode(stage, job, o) {
         if (o.verifyFrames) {
           invariant((await stage.layout()).frame === f, `Stage did not seek to frame ${f}`);
           await stage.seek(f);
-          invariant(
-            await equivalentPng(png, await stage.still(Math.min(1, o.width / stage.meta.width))),
-            `Non-deterministic frame ${f}`,
-          );
+          const eq = await equivalentPng(png, await stage.still(Math.min(1, o.width / stage.meta.width)));
+          invariant(eq.ok, `Non-deterministic frame ${f}${eq.detail}`);
         }
         await writeFrame(proc.stdin, png, finished);
       }

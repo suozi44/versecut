@@ -48,6 +48,8 @@ function resetCtx2D(g, w, h) {
   g.lineWidth = 1;
   g.lineCap = "butt";
   g.lineJoin = "miter";
+  g.miterLimit = 10;
+  g.lineDashOffset = 0;
   g.setLineDash?.([]);
   g.imageSmoothingEnabled = true;
   g.clearRect(0, 0, w, h);
@@ -494,20 +496,18 @@ function renderShadowCurtain(ctx, prevCanvas, w, h, p, seed) {
   const curtainW = w * 0.28;
   const leadX = lerp(-curtainW * 1.25, w + curtainW * 1.25, u);
 
-  // 1. Cut outgoing frame behind a gracefully curved backlit theater curtain edge (skip 8MB copy once fully cleared)
+  // 1. Cut outgoing frame directly on freshly-cleared ctx (zero 8MB scratchCanvas copy)
   if (leadX - curtainW * 0.72 < w) {
-    const { canvas: sc, ctx: g } = getScratch(w, h);
-    g.save();
-    g.drawImage(prevCanvas, 0, 0, w, h);
-    g.globalCompositeOperation = "destination-out";
-    const mg = g.createLinearGradient(leadX - curtainW * 0.72, -h * 0.1, leadX + curtainW * 0.30, h * 0.15);
+    ctx.save();
+    ctx.drawImage(prevCanvas, 0, 0, w, h);
+    ctx.globalCompositeOperation = "destination-out";
+    const mg = ctx.createLinearGradient(leadX - curtainW * 0.72, -h * 0.1, leadX + curtainW * 0.30, h * 0.15);
     mg.addColorStop(0, "rgba(0,0,0,1)");
     mg.addColorStop(0.68, "rgba(0,0,0,0.95)");
     mg.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = mg;
-    g.fillRect(0, 0, w, h);
-    g.restore();
-    ctx.drawImage(sc, 0, 0, w, h);
+    ctx.fillStyle = mg;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
   }
 
   if (env > 0.01) {

@@ -235,7 +235,7 @@ export async function openStageBrowser({
       );
       if (shotStyles || lockedStyle) {
         const actual = await b.evaluate(
-          `(async () => { const api = window.__MV_API__; await api.seekToFrame(${frame}); ${verifyFrames ? 'await new Promise(r => requestAnimationFrame(() => r(true))); ' : ''}return api.getMeta(); })()`,
+          `(async () => { const api = window.__MV_API__; await api.seekToFrame(${frame}); ${verifyFrames ? 'await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))); ' : ''}return api.getMeta(); })()`,
         );
         const t = rangeStart + frame / fps;
         const state = resolveShotState(shotStyles ?? [], t);
@@ -250,7 +250,7 @@ export async function openStageBrowser({
       } else {
         await b.evaluate(
           verifyFrames
-            ? `(async () => { await window.__MV_API__.seekToFrame(${frame}); await new Promise(r => requestAnimationFrame(() => r(true))); })()`
+            ? `(async () => { await window.__MV_API__.seekToFrame(${frame}); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true)))); })()`
             : `window.__MV_API__.seekToFrame(${frame})`,
         );
       }
