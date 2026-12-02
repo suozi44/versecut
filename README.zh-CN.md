@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml"><img src="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
+  <a href="https://github.com/suozi44/versecut/actions/workflows/ci.yml"><img src="https://github.com/suozi44/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
   <img src="https://img.shields.io/badge/版本-v3.0.0-D97757?style=flat-square" alt="v3.0.0" />
   <img src="https://img.shields.io/badge/开源协议-MIT-6A9BCC?style=flat-square" alt="MIT" />
   <img src="https://img.shields.io/badge/运行时-Node%2018%2B%20%7C%20零%20Python%20%7C%20核心零%20npm-788C5D?style=flat-square" alt="零 Python 零核心 npm" />
@@ -116,8 +116,8 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种�
 
 ```bash
 # 通过 skills CLI 安装（需 Node >= 22.20）
-npx skills add zizhengLI4/versecut --skill versecut -g -a codex
-npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
+npx skills add suozi44/versecut --skill versecut -g -a codex
+npx skills add suozi44/versecut --skill versecut -g -a claude-code
 ```
 
 在对话框中这样发起创作：

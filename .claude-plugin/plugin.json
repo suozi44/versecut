@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "description": "Create lyric-led music videos in eleven native code-art styles, with measured beat sync and four render checks.",
   "author": {
-    "name": "zizhengLI4"
+    "name": "suozi44"
   },
   "license": "MIT",
   "keywords": [
@@ -20,6 +20,6 @@
   "skills": [
     "./skills/versecut"
   ],
-  "homepage": "https://github.com/zizhengLI4/versecut",
-  "repository": "https://github.com/zizhengLI4/versecut"
+  "homepage": "https://github.com/suozi44/versecut",
+  "repository": "https://github.com/suozi44/versecut"
 }

@@ -26,8 +26,8 @@ node skills/versecut/core/cli.mjs doctor
 ### Option A — via `skills` CLI (Node `>= 22.20.0`)
 
 ```bash
-npx skills add zizhengLI4/versecut --skill versecut -g -a codex
-npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
+npx skills add suozi44/versecut --skill versecut -g -a codex
+npx skills add suozi44/versecut --skill versecut -g -a claude-code
 ```
 
 ### Option B — Manual Install (Node `>= 18.0.0`, Works Offline)
@@ -40,7 +40,7 @@ Copy the self-contained `skills/versecut/` folder directly into your agent's ski
 Or install the repo locally as a CLI bin (`versecut`):
 
 ```bash
-git clone https://github.com/zizhengLI4/versecut.git
+git clone https://github.com/suozi44/versecut.git
 cd versecut
 npm link   # optional, exposes `versecut` globally
 ```

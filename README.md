@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml"><img src="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
+  <a href="https://github.com/suozi44/versecut/actions/workflows/ci.yml"><img src="https://github.com/suozi44/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
   <img src="https://img.shields.io/badge/version-3.0.0-D97757?style=flat-square" alt="Version 3.0.0" />
   <img src="https://img.shields.io/badge/license-MIT-6A9BCC?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/runtime-Node%2018%2B%20%7C%20Zero%20Python%20%7C%20Zero%20Core%20npm-788C5D?style=flat-square" alt="Zero Python / Zero Core npm" />
@@ -115,8 +115,8 @@ Built-in mobile-first layout geometry (`x: 108..972`, `y: 288..1540`) guarantees
 
 ```bash
 # Install into Codex / Claude Code via skills CLI (Node >= 22.20)
-npx skills add zizhengLI4/versecut --skill versecut -g -a codex
-npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
+npx skills add suozi44/versecut --skill versecut -g -a codex
+npx skills add suozi44/versecut --skill versecut -g -a claude-code
 ```
 
 Then invoke it in your agent chat:

@@ -227,7 +227,8 @@ test('loopback CDP assembles fragmented logs, keeps the five most recent, echoes
 test('findTool resolves ffmpeg across worker threads even when Windows PATH uses mixed-case Path', async () => {
   const expected = findTool('ffmpeg');
   const mediaUrl = new URL('../../skills/versecut/core/utils/media.mjs', import.meta.url).href;
-  const code = `import { parentPort } from 'node:worker_threads'; import { findTool } from ${JSON.stringify(mediaUrl)}; parentPort.postMessage(findTool('ffmpeg'));`;
+  // Use CJS require + dynamic import() inside eval Worker so Node 18/20/24 all parse identically.
+  const code = `const { parentPort } = require('node:worker_threads'); import(${JSON.stringify(mediaUrl)}).then(({ findTool }) => parentPort.postMessage(findTool('ffmpeg')));`;
   const env = { ...process.env };
   if (process.platform === 'win32') {
     const pathVal = Object.entries(env)
