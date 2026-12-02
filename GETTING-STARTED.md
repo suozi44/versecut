@@ -23,14 +23,22 @@ node skills/versecut/core/cli.mjs doctor
 
 ## 2. Installation
 
-### Option A — via `skills` CLI (Node `>= 22.20.0`)
+### Option A — Ask Your Agent via `llms.txt`
+
+Paste into Codex, Claude Code, Cursor, or any `SKILL.md`-compatible agent:
+
+```text
+Install Versecut for me by reading https://raw.githubusercontent.com/suozi44/versecut/main/llms.txt
+```
+
+### Option B — via `skills` CLI (Node `>= 22.20.0`)
 
 ```bash
 npx skills add suozi44/versecut --skill versecut -g -a codex
 npx skills add suozi44/versecut --skill versecut -g -a claude-code
 ```
 
-### Option B — Manual Install (Node `>= 18.0.0`, Works Offline)
+### Option C — Manual Install (Node `>= 18.0.0`, Works Offline)
 
 Copy the self-contained `skills/versecut/` folder directly into your agent's skill directory:
 

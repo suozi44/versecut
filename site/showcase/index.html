@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Versecut (词镜) — Live Audible Lyric-Cinema Showcase</title>
+  <meta name="description" content="Audible 16:9 and 9:16 code-compiled music video showcase for Versecut: 11 handcrafted art styles, 14 physical media transitions, real acoustic beat-sync, and 4 automated QA gates." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d97757' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23faf9f5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to showcase</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">词镜</span>
+        <div class="brand-copy">
+          <strong>Versecut</strong>
+          <span data-i18n="tagline">Deterministic Lyric-Cinema Agent Skill</span>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Primary">
+        <a class="nav-link" href="#watch" data-i18n="navWatch">Watch</a>
+        <a class="nav-link" href="#styles" data-i18n="navStyles">11 Styles</a>
+        <a class="nav-link" href="#transitions" data-i18n="navTransitions">Transitions</a>
+        <a class="nav-link" href="#reproduce" data-i18n="navReproduce">Run Locally</a>
+        <button id="lang-toggle" class="btn-ghost" type="button" aria-label="Switch language">中文</button>
+        <a class="btn-outline" href="https://github.com/suozi44/versecut" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="watch" class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow-row">
+            <span class="pill pill-accent" data-i18n="pillVocal">Vocal-First · Click to Play with Sound</span>
+            <span class="pill" data-i18n="pillStack">Node 18+ · Zero Core npm · Zero Python</span>
+            <span id="commit-badge" class="pill pill-mono" hidden></span>
+          </div>
+          <h1 id="hero-title">Rainy Window Sill — Live Audible Showcase</h1>
+          <p id="hero-subtitle" class="lead">
+            12.8 seconds of one original Chinese vocal track rendered deterministically in both 16:9 cinema and 9:16 Douyin/Reels safe-zone formats across 3 handcrafted art styles and 3 physical media transitions.
+          </p>
+        </div>
+
+        <div id="status-banner" class="status-banner" role="status" hidden></div>
+
+        <div class="stage-grid">
+          <div class="player-card">
+            <div class="player-toolbar">
+              <div class="aspect-switch" role="tablist" aria-label="Aspect ratio">
+                <button id="tab-16x9" class="aspect-btn is-active" type="button" role="tab" aria-selected="true" data-aspect="16:9">
+                  16:9 Cinema
+                </button>
+                <button id="tab-9x16" class="aspect-btn" type="button" role="tab" aria-selected="false" data-aspect="9:16">
+                  9:16 Douyin / Reels
+                </button>
+              </div>
+              <div id="video-meta" class="video-meta"></div>
+            </div>
+
+            <div id="video-frame" class="video-frame is-landscape">
+              <video
+                id="showcase-video"
+                controls
+                playsinline
+                preload="none"
+                aria-label="Versecut live audible showcase video"
+              ></video>
+            </div>
+
+            <div class="chapters-bar" aria-label="Scene chapters">
+              <span class="chapters-label" data-i18n="chaptersLabel">Jump to transition:</span>
+              <div id="chapters-list" class="chapters-list"></div>
+            </div>
+          </div>
+
+          <aside class="evidence-panel" aria-label="Measured delivery evidence">
+            <h2 class="panel-title" data-i18n="evidenceTitle">Measured Delivery Evidence</h2>
+            <p id="clip-summary" class="panel-copy"></p>
+
+            <dl class="metrics-grid" id="metrics-grid">
+              <div class="metric">
+                <dt data-i18n="mGates">4 QA Gates</dt>
+                <dd id="m-gates">—</dd>
+              </div>
+              <div class="metric">
+                <dt data-i18n="mAudio">AAC Sync / Loudness</dt>
+                <dd id="m-audio">—</dd>
+              </div>
+              <div class="metric">
+                <dt data-i18n="mSize">Clip Size / Frames</dt>
+                <dd id="m-size">—</dd>
+              </div>
+              <div class="metric">
+                <dt data-i18n="mBudget">Site / Pre-Play</dt>
+                <dd id="m-budget">—</dd>
+              </div>
+            </dl>
+
+            <div class="gate-chips" id="gate-chips" aria-label="Automated gate checks"></div>
+
+            <div class="evidence-links">
+              <a id="gate-report-link" class="inline-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="viewGateJson">
+                Inspect measured gates JSON ↗
+              </a>
+              <a id="manifest-link" class="inline-link" href="./demo-manifest.v1.json" target="_blank" rel="noopener noreferrer" data-i18n="viewManifest">
+                Inspect demo-manifest.v1.json ↗
+              </a>
+            </div>
+
+            <div class="director-note">
+              <strong data-i18n="directorCheckTitle">Director Listening Check</strong>
+              <p data-i18n="directorCheckBody">
+                Turn sound on. Watch whether the very first vocal phrase immediately matches the visual action, and whether character &amp; motion stay coherent across every cross-style cut.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="stylesTitle">11 Handcrafted Native Art Styles</h2>
+            <p class="section-sub" data-i18n="stylesSub">
+              Every frame below is rendered from the exact same opening vocal moment — zero recycled stick-figure templates, each with its own diegetic subtitle carrier. Click any card for a full-size preview.
+            </p>
+          </div>
+        </div>
+        <div id="styles-grid" class="styles-grid" role="list"></div>
+      </div>
+    </section>
+
+    <section id="transitions" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="transitionsTitle">14 Deterministic Physical Media Transitions</h2>
+            <p class="section-sub" data-i18n="transitionsSub">
+              Pure Canvas 2D compositors with strict C0 continuity and bit-exact repeatability across Windows, macOS, and Linux — zero stock video overlays.
+            </p>
+          </div>
+        </div>
+        <figure class="strip-figure">
+          <img id="transitions-img" alt="Versecut 11 handcrafted physical media transitions showcase" loading="lazy" decoding="async" />
+          <figcaption id="transitions-caption" data-i18n="transitionsCaption">
+            pixel-mosaic · paper-tear · ink-sweep · shadow-curtain · popup-fold · riso-roller · watercolor-bloom · iris-wipe · baren-wipe · light-leak · snow-gust · dissolve · mist · cut
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="reproduce" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="reproduceTitle">Run Locally or Install into Your Agent</h2>
+            <p class="section-sub" data-i18n="reproduceSub">
+              100% offline local rendering with Node.js 18+, FFmpeg/FFprobe, and Chrome/Edge/Chromium. Copy either block below to verify on your own machine.
+            </p>
+          </div>
+        </div>
+
+        <div class="cmd-grid">
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <strong data-i18n="cmdAgentTitle">Install with any AI Agent (llms.txt)</strong>
+              <button class="btn-copy" type="button" data-copy-target="cmd-agent" data-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code id="cmd-agent">Install Versecut for me by reading https://raw.githubusercontent.com/suozi44/versecut/main/llms.txt</code></pre>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-head">
+              <strong data-i18n="cmdLocalTitle">Reproduce this exact 12.8s showcase clip locally</strong>
+              <button class="btn-copy" type="button" data-copy-target="cmd-local" data-i18n="copyBtn">Copy</button>
+            </div>
+            <pre><code id="cmd-local">git clone https://github.com/suozi44/versecut.git
+cd versecut
+node skills/versecut/core/cli.mjs doctor
+node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --clip 11.0:23.8 --out work/showcase-16x9.mp4
+node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rainy-window-song --frame 78 --out-dir work/gallery</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="attrTitle">Copyright &amp; AI Vocal Transparency</strong>
+        <p id="attr-lyrics"></p>
+        <p id="attr-audio"></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/suozi44/versecut" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Style preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <div>
+          <strong id="lb-title"></strong>
+          <span id="lb-meta" class="lb-meta"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button id="lb-prev" class="btn-ghost" type="button" aria-label="Previous style">←</button>
+          <button id="lb-next" class="btn-ghost" type="button" aria-label="Next style">→</button>
+          <button id="lb-close" class="btn-outline" type="button" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <img id="lb-img" alt="" />
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

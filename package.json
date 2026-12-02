@@ -25,7 +25,9 @@
     "test": "node tests/v3/run-suite.mjs",
     "audit:release": "node tests/v3/audit-release.mjs",
     "verify:showcase": "node tests/v3/verify-showcase.mjs",
-    "doctor": "node skills/versecut/core/cli.mjs doctor"
+    "doctor": "node skills/versecut/core/cli.mjs doctor",
+    "build:showcase-site": "node scripts/build-showcase-site.mjs",
+    "verify:npm-pack": "node scripts/verify-npm-pack.mjs"
   },
   "files": [
     "skills/versecut/",

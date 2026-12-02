@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/versecut-hero-banner.jpg" alt="Versecut（词镜）— 把每一句歌词，编译成电影" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-hero-banner.jpg" alt="Versecut（词镜）— 把每一句歌词，编译成电影" width="100%" />
 </p>
 
 <p align="center">
@@ -7,7 +7,8 @@
   <a href="#11-大手工电影级画风">11 大手工画风</a> &nbsp;·&nbsp;
   <a href="#跨风格物理媒介转场引擎">跨风格物理转场</a> &nbsp;·&nbsp;
   <a href="#极速上手">极速上手</a> &nbsp;·&nbsp;
-  <a href="GETTING-STARTED.md">起步指南</a>
+  <a href="https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md">起步指南</a> &nbsp;·&nbsp;
+  <a href="https://github.com/suozi44/versecut/blob/main/ROADMAP.md">长期路线图</a>
 </p>
 
 <p align="center">
@@ -31,7 +32,7 @@
 ## 代际跨越：v2.0 旧版 → v3.0 Versecut（词镜）
 
 <p align="center">
-  <img src="docs/assets/versecut-before-after.jpg" alt="v2 到 v3 Versecut 视觉与架构进化对比" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-before-after.jpg" alt="v2 到 v3 Versecut 视觉与架构进化对比" width="100%" />
 </p>
 
 | 维度 | v2.0 旧版（已归档于 `archive/v2-legacy-9c2a544`） | **v3.0 Versecut（词镜）** |
@@ -39,7 +40,7 @@
 | **视觉审美与画质** | 384×216 软件像素色块与火柴人 | **1920×1080 & 1080×1920** 6 层电影光学舞台 + **11 大原生生成艺术画风** |
 | **技术栈复杂度** | Python（Pillow/NumPy）+ Node 双栈并存 | **纯 Node.js ESM 单栈**，零 Python，核心运行零 `npm install` |
 | **声学卡点证据** | 理论 BPM 网格混入同步审计，静音也会造假拍点 | **10ms 频谱瞬态与低频抽空实测**，观测层与理论网严格隔离，强制绑定音源 SHA-256 与裁剪偏移 |
-| **原唱与拟音卫生** | 无统一频段保护与实测偏移闭环 | **原唱干声纯净直通**（响度差 `±0.01 LU`、实测 AAC 偏移 `0ms`）；可选 12 半音有机拟音自动避让 **300–3500 Hz** 人声黄金带 |
+| **原唱与拟音卫生** | 无统一频段保护与实测偏移闭环 | **原唱干声独立母带**（通用硬门禁：实测 AAC 偏移 `≤ 1 帧`、响度差 `≤ 1 LU`；内置范例实测 `0ms / ±0.01 LU`）；可选 12 半音有机拟音自动避让 **300–3500 Hz** 人声黄金带 |
 | **布局与安全区** | 像素启发式估算 | **真实 Chromium DOM `getBoundingClientRect()`** 实时审计歌词碰撞与 `16:9 / 9:16` 抖音安全区 |
 | **审片交付机制** | 静态抽帧目测 | **四重真机自动化门禁** + `≤7MB` 720p 有声动态代理 + 接触表 + `1:1` 1080p 原帧回取 |
 
@@ -50,7 +51,7 @@
 彻底告别“同一圆头黑剪影换色换皮”。11 套画风各自拥有独立五官表情角色、真实物理媒介材质工艺与**画风原生字幕容器（Diegetic Subtitles）**：
 
 <p align="center">
-  <img src="docs/assets/versecut-11-styles.jpg" alt="Versecut 11 大手工电影级画风实拍墙" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-11-styles.jpg" alt="Versecut 11 大手工电影级画风实拍墙" width="100%" />
 </p>
 
 | 编号 | Style ID | 中文画风名 | 核心物理工艺与视觉辨识度 | 画风原生字幕容器 |
@@ -74,7 +75,7 @@
 Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种纯代码跨风格物理转场（`transitionOut.type`）**——在同一首真唱歌曲里，画面可随歌词情绪与拍点在不同物理媒介之间无缝穿越：
 
 <p align="center">
-  <img src="docs/assets/versecut-transitions-strip.jpg" alt="Versecut 跨风格物理媒介转场引擎 6 联展板" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-transitions-strip.jpg" alt="Versecut 跨风格物理媒介转场引擎 6 联展板" width="100%" />
 </p>
 
 - `pixel-mosaic`（像素矩阵波纹吞噬）· `paper-tear`（锯齿白芯手撕海报揭幕）· `ink-sweep`（弧形大毛笔浓墨飞白横扫）· `shadow-curtain`（皮影暖灯巨影扫幕）· `popup-fold`（立体书 3D 厚纸折页弹立）· `riso-roller`（孔版蓝/粉/黄三道油墨滚筒错拍刷版）· `watercolor-bloom`（七彩水彩颜料炸开）· `baren-wipe`（浮世绘马连金边横擦）· `iris-wipe`（1930s 复古胶片圆形虹膜）· `light-leak`（暖金胶片漏光过曝）· `snow-gust`（斜向风雪刮幕）· `dissolve`（平滑叠化）· `mist`（电影雾溶）· `cut`（干脆硬切）。
@@ -88,7 +89,7 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种�
 内置移动端安全区几何契约（`x: 108..972`，`y: 288..1540`），强制竖屏主歌词有效字高 **`≥ 96px`**（1920 高的 5%），经真实浏览器逐帧 DOM 实测 **0 碰撞、0 截断、不被右侧点赞栏与底部文案遮挡**：
 
 <p align="center">
-  <img src="docs/assets/versecut-portrait-safezone.jpg" alt="Versecut 9:16 竖屏抖音安全区实拍" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-portrait-safezone.jpg" alt="Versecut 9:16 竖屏抖音安全区实拍" width="100%" />
 </p>
 
 ---
@@ -96,11 +97,11 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种�
 ## 架构与四重真机门禁
 
 <p align="center">
-  <img src="docs/assets/versecut-architecture.svg" alt="Versecut 6 层电影光学舞台与导演管线架构" width="100%" />
+  <img src="https://raw.githubusercontent.com/suozi44/versecut/main/docs/assets/versecut-architecture.svg" alt="Versecut 6 层电影光学舞台与导演管线架构" width="100%" />
 </p>
 
 1. **摄影机预算门禁（`camera-lint`）**：校验 C1 速度连续性，硬禁斜角 `rotZ`，严控 `PUNCH` 次数与幅度（`≤ 3` 次、间隔 `≥ 4s`、`amp ≤ 0.06`），拦截超过 8 秒的死锁静止机位。
-2. **人声同步与音频门禁（`sync-lint` + `loudness-offset`）**：优先校验每句开唱的可见动作呼应，拒绝未观测到的伪拍点或错误音源绑定，并实测成片 AAC 互相关偏移（自动校正归零 `0ms`）与响度差（`±0.01 LU`）。
+2. **人声同步与音频门禁（`sync-lint` + `loudness-offset`）**：优先校验每句开唱的可见动作呼应，拒绝未观测到的伪拍点或错误音源绑定，并实测成片 AAC 互相关偏移（硬门禁 `≤ 1 帧`，内置范例实测 `0ms`）与响度差（硬门禁 `≤ 1 LU`，内置范例实测 `±0.01 LU`）。
 3. **真实 DOM 布局门禁（`layout-lint`）**：在真实无头 Chromium/Edge 中双画幅抽检 `getBoundingClientRect()`，硬性拦截字幕遮挡主角、越出安全区或字高不达标。
 4. **帧差节奏与三眼审片（`rhythm-lint` + `review-prep`）**：按成片原生帧率逐帧解码亮度，拦截意外黑帧和 `> 1.5s` 静止画面，同时输出 `≤ 7MB` 720p 有声动态代理、接触表和 `1:1` 1080p 原帧供人眼终审。
 
@@ -115,7 +116,11 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种�
 > - **`npx skills` CLI 安装器**（`skills@1.9+`）：上游工具要求 **Node.js `>= 22.20.0`**。若本机为 Node 18–20，直接将 `skills/versecut/` 文件夹复制到 `~/.codex/skills/versecut` 或 `~/.claude/skills/versecut` 即可使用。
 
 ```bash
-# 通过 skills CLI 安装（需 Node >= 22.20）
+# 方式一：让任意 AI Agent 读 llms.txt 自动安装并跑 doctor 自检
+# 直接发给你的 Agent：
+# 「请阅读 https://raw.githubusercontent.com/suozi44/versecut/main/llms.txt 帮我安装 Versecut」
+
+# 方式二：通过 skills CLI 安装（需 Node >= 22.20）
 npx skills add suozi44/versecut --skill versecut -g -a codex
 npx skills add suozi44/versecut --skill versecut -g -a claude-code
 ```
@@ -132,7 +137,7 @@ npx skills add suozi44/versecut --skill versecut -g -a claude-code
 
 ### 2. 两条命令开箱体验原创有声示范工程
 
-仓库内置 100% 原创无版权的中文有声示范工程 [`skills/versecut/showcase/rainy-window-song/`](skills/versecut/showcase/rainy-window-song/)（含逐字时间轴歌词、原创中文人声+钢琴示范音轨与 `16:9 / 9:16` 双画幅分镜）：
+仓库内置 100% 原创无版权的中文有声示范工程 [`skills/versecut/showcase/rainy-window-song/`](skills/versecut/showcase/rainy-window-song/README.md)（含逐字时间轴歌词、原创中文人声+钢琴示范音轨与 `16:9 / 9:16` 双画幅分镜）：
 
 ```bash
 # 1. 检测环境（Node、FFmpeg、Chromium/Edge、中文字体）
@@ -162,10 +167,9 @@ node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rain
 npm test
 ```
 
-- [English README](README.md) · [起步指南 (GETTING-STARTED.md)](GETTING-STARTED.md)
-- [导演 Skill 总入口 (skills/versecut/SKILL.md)](skills/versecut/SKILL.md)
-- [后端 CLI 与契约文档 (skills/versecut/core/README.md)](skills/versecut/core/README.md)
-- [维护与开发指南 (MAINTENANCE.md)](MAINTENANCE.md)
+- [English README](README.md) · [Agent 自动安装指南 (llms.txt)](https://github.com/suozi44/versecut/blob/main/llms.txt) · [起步指南 (GETTING-STARTED.md)](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md)
+- [导演 Skill 总入口 (skills/versecut/SKILL.md)](skills/versecut/SKILL.md) · [后端 CLI 与契约文档 (skills/versecut/core/README.md)](skills/versecut/core/README.md)
+- [长期演进路线图 (ROADMAP.md)](https://github.com/suozi44/versecut/blob/main/ROADMAP.md) · [安全与本机影响说明 (SECURITY.md)](https://github.com/suozi44/versecut/blob/main/SECURITY.md) · [更新日志 (CHANGELOG.md)](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) · [参与贡献 (CONTRIBUTING.md)](https://github.com/suozi44/versecut/blob/main/CONTRIBUTING.md) · [维护指南 (MAINTENANCE.md)](https://github.com/suozi44/versecut/blob/main/MAINTENANCE.md)
 
 ---
 

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "title": {
+    "en": "Rainy Window Sill — Live Audible Showcase",
+    "zh": "雨后窗台 · 有声多风格实拍展映"
+  },
+  "subtitle": {
+    "en": "12.8 seconds of one original Chinese vocal track rendered deterministically in both 16:9 cinema and 9:16 Douyin/Reels safe-zone formats across 3 handcrafted art styles and 3 physical media transitions.",
+    "zh": "同一段 12.8 秒原创中文真唱片段，分别以 16:9 电影横屏与 9:16 抖音安全区竖屏确定性实渲，连续呈现 3 套手工物理画风与 3 种纯代码物理媒介转场。"
+  },
+  "project": "skills/versecut/showcase/rainy-window-song",
+  "clip": {
+    "spec": "11.0:23.8",
+    "startSec": 11.0,
+    "endSec": 23.8,
+    "durationSec": 12.8,
+    "fps": 30,
+    "frames": 384
+  },
+  "galleryFrame": 78,
+  "budgets": {
+    "videoMaxBytes": 5242880,
+    "siteMaxBytes": 18874368,
+    "prePlayMaxBytes": 512000
+  },
+  "clips": [
+    {
+      "id": "landscape-16x9",
+      "role": "showcase-video",
+      "aspect": "16:9",
+      "storyboard": "storyboard.v3.json",
+      "label": {
+        "en": "16:9 Cinema Widescreen",
+        "zh": "16:9 电影横屏"
+      },
+      "summary": {
+        "en": "1920×1080 master stage downscaled cleanly for web playback with BT.709 color tags and dry-vocal AAC sync.",
+        "zh": "基于 1920×1080 原生舞台实渲，保持 BT.709 色彩标签与干人声 AAC 实测同步。"
+      }
+    },
+    {
+      "id": "portrait-9x16",
+      "role": "showcase-video",
+      "aspect": "9:16",
+      "storyboard": "storyboard.portrait.v3.json",
+      "label": {
+        "en": "9:16 Douyin / Reels Safe-Zone",
+        "zh": "9:16 抖音 / 视频号竖屏安全区"
+      },
+      "summary": {
+        "en": "Native 1080×1920 portrait framing with ≥96px lyric height and real Chromium DOM zero-collision verification.",
+        "zh": "原生 1080×1920 竖屏构图，主歌词有效字高 ≥96px，经真实浏览器 DOM 安全区零碰撞门禁核验。"
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-ink-sweep",
+      "atSec": 0.0,
+      "shotId": "S4",
+      "styleId": "ink-vermilion",
+      "transition": "ink-sweep",
+      "lyric": "你把折好的纸信，",
+      "label": {
+        "en": "00.0s · Ink Sweep → Chinese Ink & Vermilion",
+        "zh": "00.0s · 狼毫飞白横扫 → 中国水墨写意"
+      }
+    },
+    {
+      "id": "ch-shadow-curtain",
+      "atSec": 4.5,
+      "shotId": "S5",
+      "styleId": "shadow-puppet",
+      "transition": "shadow-curtain",
+      "lyric": "留在月台最后一班车",
+      "label": {
+        "en": "04.5s · Shadow Curtain → Chinese Shadow Puppet",
+        "zh": "04.5s · 暖灯祥云皮影扫幕 → 中国传统皮影戏"
+      }
+    },
+    {
+      "id": "ch-watercolor-bloom",
+      "atSec": 9.0,
+      "shotId": "S6",
+      "styleId": "one-line-kinetic",
+      "transition": "watercolor-bloom",
+      "lyric": "别怕黑夜太漫长，",
+      "label": {
+        "en": "09.0s · Watercolor Bloom → One-Line Kinetic Poetry",
+        "zh": "09.0s · 湿纸水彩晕开 → 一笔画与动态手书"
+      }
+    }
+  ],
+  "styleOrder": [
+    "editorial-paper",
+    "pixel-cinema",
+    "collage-stopmotion",
+    "ink-vermilion",
+    "shadow-puppet",
+    "papercraft-diorama",
+    "risograph-zine",
+    "starlight-noir",
+    "ukiyoe-woodblock",
+    "rubber-hose-film",
+    "one-line-kinetic"
+  ],
+  "attribution": {
+    "lyricsAndStoryboard": {
+      "en": "Original Chinese lyrics and multi-style storyboards authored for Versecut (MIT / CC0, free to redistribute).",
+      "zh": "本示范工程中文歌词与多风格分镜均为 Versecut 原创编写（MIT / CC0，可自由再分发）。"
+    },
+    "audioTrack": {
+      "en": "Demo vocal & piano track (`demo-vocals.wav`) synthesized from the original lyrics using the open-source DiffRhythm 2 model (Apache-2.0 model license) and mastered to 48 kHz stereo -14 LUFS. Disclosed transparently as AI-synthesized vocals.",
+      "zh": "示范演唱与钢琴音轨（`demo-vocals.wav`）使用开源模型 DiffRhythm 2（模型许可为 Apache-2.0）依据原创歌词生成，并经 48 kHz 立体声 -14 LUFS 母带处理；在此透明披露其 AI 演唱来源。"
+    },
+    "repoUrl": "https://github.com/suozi44/versecut",
+    "license": "MIT"
+  }
+}

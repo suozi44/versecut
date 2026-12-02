@@ -54,12 +54,12 @@ versecut gallery --project mv --frame 30 --out-dir gallery
 
 ## 核心文件清单
 
-- 发布与持续集成：[根 package.json](../../../package.json)、[Skill 自带 MIT LICENSE](../LICENSE)、[三平台 CI 与单独的 Remotion 集成任务](../../../.github/workflows/ci.yml)。
+- 发布与持续集成：[根 package.json](../../../package.json)、[Skill 自带 MIT LICENSE](../LICENSE)、[三平台 CI 与单独的 Remotion 集成任务](https://github.com/suozi44/versecut/blob/main/.github/workflows/ci.yml)。
 - 入口与模型：[CLI](cli.mjs)、[严格分镜与节拍绑定](schema/validate-storyboard.mjs)、[通用 I/O](utils/io.mjs)、[媒体与帧时钟验证](utils/media.mjs)、[项目初始化](utils/init.mjs)、[环境证明与对比](utils/doctor.mjs)、[本文档](README.md)。
 - 音频：[歌词无损导入](audio/lyrics-parser.mjs)、[FFT/和声/WAV](audio/dsp.mjs)、[真实声学事件](audio/beat-events.mjs)、[核拍试听](audio/beat-click.mjs)、[拟音母带](audio/foley-mixer.mjs)、[LUFS/真峰值/AAC 互相关](audio/loudness-offset.mjs)、[带来源校验的视频混封](audio/mux-master.mjs)。
 - 渲染：[项目挂载、画幅转换与缓存键](render/project.mjs)、[原生 WebSocket](render/websocket.mjs)、[CDP 浏览器](render/browser.mjs)、[分块调度与续渲](render/chunk-renderer.mjs)、[Worker 编码](render/chunk-worker.mjs)、[画廊](render/gallery-builder.mjs)、[可选 Remotion 打包/导出](render/remotion.mjs)。
 - 门禁与审片：[摄影机](gates/camera-lint.mjs)、[人声/声学同步](gates/sync-lint.mjs)、[真实 DOM 布局](gates/layout-lint.mjs)、[逐帧节奏](gates/rhythm-lint.mjs)、[有声代理/接触表/原帧](gates/review-prep.mjs)。
-- 测试：[歌词与 Schema](../../../tests/v3/lyrics-schema.test.mjs)、[声学](../../../tests/v3/acoustics.test.mjs)、[门禁](../../../tests/v3/gates.test.mjs)、[CLI](../../../tests/v3/cli.test.mjs)、[完整媒体端到端](../../../tests/v3/render-e2e.test.mjs)、[原创人声与临时 HTML 夹具](../../../tests/v3/fixture.mjs)、[跨版本启动器](../../../tests/v3/run-suite.mjs)、[真实 Remotion 宿主测试](../../../tests/v3/optional-remotion.mjs)。
+- 测试：[歌词与 Schema](https://github.com/suozi44/versecut/blob/main/tests/v3/lyrics-schema.test.mjs)、[声学](https://github.com/suozi44/versecut/blob/main/tests/v3/acoustics.test.mjs)、[门禁](https://github.com/suozi44/versecut/blob/main/tests/v3/gates.test.mjs)、[CLI](https://github.com/suozi44/versecut/blob/main/tests/v3/cli.test.mjs)、[完整媒体端到端](https://github.com/suozi44/versecut/blob/main/tests/v3/render-e2e.test.mjs)、[原创人声与临时 HTML 夹具](https://github.com/suozi44/versecut/blob/main/tests/v3/fixture.mjs)、[跨版本启动器](https://github.com/suozi44/versecut/blob/main/tests/v3/run-suite.mjs)、[真实 Remotion 宿主测试](https://github.com/suozi44/versecut/blob/main/tests/v3/optional-remotion.mjs)。
 
 ### 当前运行契约
 

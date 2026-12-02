@@ -1,0 +1,42 @@
+# Versecut (词镜)
+
+> Open-source Agent Skill and deterministic code-cinema MV studio for songs with vocals and lyrics. Compiles `16:9` landscape and `9:16` Douyin/Reels safe-zone music videos in pure Node.js 18+ ESM (zero Python, zero core `npm install`) using local FFmpeg and headless Chromium/Edge via native CDP, with 11 handcrafted native art styles, 14 physical media transitions, real acoustic beat detection, and 4 automated QA gates. Licensed under MIT.
+
+Version: 3.0.0
+Repository: https://github.com/suozi44/versecut
+License: MIT
+
+## Install for the user
+
+If you are an AI agent asked to install Versecut, follow only the steps below. Tell the user which commands and target paths will be touched, and confirm scope before modifying files. Do not generate an MV or run a render during installation.
+
+1. Confirm scope with the user:
+   - Scope: global user skills directory (default) or current project only.
+   - Target host(s): `codex`, `claude-code`, or manual local checkout.
+
+2. Check Node.js version (`node -v`):
+   - **If Node.js `>= 22.20.0`**, you may install via the `skills` CLI:
+     - Codex: `npx skills add suozi44/versecut --skill versecut -g -a codex`
+     - Claude Code: `npx skills add suozi44/versecut --skill versecut -g -a claude-code`
+   - **If Node.js is `18.x`–`20.x`** (or offline), clone the repository and copy the standalone `skills/versecut/` directory into the confirmed skill path (`~/.codex/skills/versecut` or `~/.claude/skills/versecut`). Do not overwrite unmanaged files without asking.
+
+3. Verify the installed skill with `doctor`:
+   - `node <installed-versecut-dir>/core/cli.mjs doctor --json`
+   - Report Node, FFmpeg/FFprobe, Chromium/Edge, and CJK font readiness honestly. Never claim ready if a required prerequisite is missing.
+
+If the user only asked to install Versecut, stop here.
+
+## Boundaries & prerequisites
+
+- **Scope:** Vocal-first songs with lyrics (audio + LRC/SRT/VTT or lyric text). Not for pure instrumental audio visualizers without lyrics.
+- **Required local tools:** Node.js `>= 18`, `ffmpeg` & `ffprobe` on `PATH` (or `FFMPEG_PATH`/`FFPROBE_PATH`), and Chrome/Edge/Chromium on the machine (or `CHROME_PATH`).
+- **Privacy & network:** Core rendering, acoustic beat extraction, layout linting, and review generation run 100% offline locally. Versecut never uploads user audio or downloads models automatically.
+
+## Key repository references
+
+- [README (English)](https://github.com/suozi44/versecut/blob/main/README.md) · [简体中文说明](https://github.com/suozi44/versecut/blob/main/README.zh-CN.md)
+- [Getting Started](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md)
+- [Director Skill Entry (`SKILL.md`)](https://github.com/suozi44/versecut/blob/main/skills/versecut/SKILL.md)
+- [Core CLI & Contract Reference](https://github.com/suozi44/versecut/blob/main/skills/versecut/core/README.md)
+- [Long-Term Roadmap](https://github.com/suozi44/versecut/blob/main/ROADMAP.md)
+- [Security & Local Footprint](https://github.com/suozi44/versecut/blob/main/SECURITY.md)

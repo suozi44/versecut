@@ -7,7 +7,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
+import {
+  caps,
+  shellFiles,
+  manifestName,
+  sha,
+  relative,
+  inventory,
+  totals,
+  validateSelection,
+  meanVolume,
+} from '../../scripts/build-showcase-site.mjs';
 import { probe } from '../../skills/versecut/core/utils/media.mjs';
 
 const cwd = fileURLToPath(new URL('../../', import.meta.url));
@@ -17,11 +29,29 @@ const list = (...args) =>
     .toString('utf8')
     .split('\0')
     .filter(Boolean);
-const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const media = /\.(?:jpe?g|png|webp|gif|avif|wav|mp3|mp4|m4a|ogg|mov|flac)$/i;
-const candidates = [...new Set(list('ls-files', '-coz', '--exclude-standard'))]
-  .sort()
-  .filter((p) => !/(?:^|\/)(?:node_modules|work|\.git)\//.test(p) && fs.existsSync(path.join(cwd, p)));
+const { values, positionals } = parseArgs({
+  options: Object.fromEntries(
+    ['archive', 'artifact-dir', 'receipt', 'selection'].map((k) => [k, { type: 'string' }]),
+  ),
+  allowPositionals: true,
+});
+assert.ok(
+  positionals.length <= 1 && !(values.archive !== undefined && positionals.length),
+  'Specify one archive ref',
+);
+const archive = values.archive ?? positionals[0];
+const artifact = values['artifact-dir'] === undefined ? null : fs.realpathSync(values['artifact-dir']);
+assert.ok(
+  values.receipt === undefined || (values.receipt && artifact),
+  '--receipt requires a file and --artifact-dir',
+);
+const media = /\.(?:jpe?g|png|webp|gif|avif|wav|mp3|mp4|m4a|ogg|mov|webm|flac)$/i;
+const files = artifact ? await inventory(artifact) : null;
+const candidates = artifact
+  ? [...files.keys()]
+  : [...new Set(list('ls-files', '-coz', '--exclude-standard'))]
+      .sort()
+      .filter((p) => fs.existsSync(path.join(cwd, p)));
 const paths = new Set(),
   signatures = new Set(),
   oldMedia = new Set(),
@@ -53,9 +83,9 @@ for (const [name, ok] of [
   ],
 ])
   if (!ok) issues.push({ name, kind: 'documentation drift' });
-const archive = process.argv[2];
-if (archive) {
-  if (archive.startsWith('-')) throw new Error('Expected a local git ref');
+
+if (archive !== undefined) {
+  if (!archive || archive.startsWith('-')) throw new Error('Expected a local git ref');
   const commit = git('rev-parse', '--verify', `${archive}^{commit}`).toString().trim();
   const tree = list('ls-tree', '-rz', '--name-only', commit);
   const blobs = (p) => git('cat-file', 'blob', `${commit}:${p}`);
@@ -82,12 +112,106 @@ if (archive) {
   }
   for (const p of tree.filter((p) => media.test(p))) oldMedia.add(sha(blobs(p)));
 }
+const sumBytes = candidates.reduce((sum, p) => sum + fs.statSync(path.join(artifact ?? cwd, p)).size, 0);
+if (artifact) {
+  const selectionBytes = fs.readFileSync(
+    values.selection ?? path.join(cwd, 'site/showcase/selection.v1.json'),
+  );
+  const s = JSON.parse(selectionBytes);
+  validateSelection(s);
+  const m = JSON.parse(fs.readFileSync(path.join(artifact, manifestName), 'utf8'));
+  assert.equal(m.schemaVersion, 1);
+  assert.equal(m.sourceCommit, git('rev-parse', 'HEAD').toString().trim(), 'Source commit mismatch');
+  assert.equal(m.selectionSha256, sha(selectionBytes), 'Selection SHA-256 mismatch');
+  assert.ok(Number.isFinite(Date.parse(m.generatedAt)), 'Invalid generation date');
+  for (const k of ['clip', 'chapters', 'title', 'subtitle', 'attribution'])
+    assert.deepEqual(m[k], s[k], `Selection differs: ${k}`);
+  assert.deepEqual(
+    m.videos.map((v) => v.id),
+    s.clips.map((v) => v.id),
+  );
+  assert.deepEqual(
+    m.styles.map((v) => v.id),
+    s.styleOrder,
+  );
+  assert.ok(sumBytes <= s.budgets.siteMaxBytes, 'Site exceeds total budget');
+  const expected = new Set([...shellFiles, manifestName]);
+  function check(p, digest, limit) {
+    relative(p);
+    assert.ok(files.has(p), `Missing file: ${p}`);
+    assert.ok(!expected.has(p), `Reused file: ${p}`);
+    expected.add(p);
+    assert.ok(files.get(p) <= limit, `File exceeds byte budget: ${p}`);
+    const data = fs.readFileSync(path.join(artifact, p));
+    assert.equal(sha(data), digest, `SHA-256 mismatch: ${p}`);
+    return data;
+  }
+  for (const [i, v] of m.videos.entries()) {
+    for (const k of ['role', 'aspect', 'label', 'summary']) assert.deepEqual(v[k], s.clips[i][k]);
+    check(v.path, v.sha256, Math.min(caps.videoMaxBytes, s.budgets.videoMaxBytes));
+    assert.equal(v.bytes, files.get(v.path));
+    check(v.posterPath, v.posterSha256, 120 * 1024);
+    const report = JSON.parse(check(v.gates.reportPath, v.gates.reportSha256, s.budgets.siteMaxBytes));
+    assert.ok(v.gates.passed === true && report.passed === true, 'Video gates did not pass');
+    for (const k of ['camera', 'sync', 'layout', 'rhythm'])
+      assert.ok(v.gates.summary[k] === true && report.checks[k].passed === true, `Failed ${k} gate`);
+    assert.equal(report.id, v.id);
+    assert.deepEqual(report.clip, m.clip);
+    assert.deepEqual(report.audio, v.audio);
+    const file = path.join(artifact, v.path),
+      info = await probe(file);
+    assert.equal(info.audio?.codec_name, 'aac', 'Missing AAC');
+    assert.equal(info.video?.codec_name, 'h264');
+    const db = await meanVolume(file);
+    assert.ok(
+      Math.abs(db - v.audio.meanVolumeDb) < 0.11 && v.audio.codec === 'aac',
+      'Audio metadata mismatch',
+    );
+    assert.equal(info.video.width, v.width);
+    assert.equal(info.video.height, v.height);
+    const [w, h] = v.aspect.split(':').map(Number);
+    assert.ok(Math.abs(v.width - (v.height * w) / h) <= 2, 'Aspect mismatch');
+    assert.equal(Number(info.video.nb_frames), m.clip.frames);
+    assert.equal(v.clipFrames, m.clip.frames);
+    assert.equal(v.durationSec, m.clip.durationSec);
+    assert.ok(Math.abs(info.durationSec - v.durationSec) <= 1 / m.clip.fps, 'Duration mismatch');
+    assert.ok(
+      Number.isFinite(v.audio.measuredOffsetSec) &&
+        Math.abs(v.audio.measuredOffsetSec) <= 1 / m.clip.fps &&
+        Number.isFinite(v.audio.deltaLu) &&
+        Math.abs(v.audio.deltaLu) <= 1,
+      'Unverified offset/loudness',
+    );
+  }
+  for (const item of [...m.styles, m.transitionsStrip]) {
+    check(item.path, item.sha256, s.budgets.siteMaxBytes);
+    assert.equal(item.bytes, files.get(item.path));
+  }
+  const sizes = totals(files, m.videos);
+  assert.ok(sizes.prePlayBytes <= s.budgets.prePlayMaxBytes, 'Pre-play budget exceeded');
+  assert.deepEqual(sizes, m.totals, 'Declared totals differ from disk');
+  assert.deepEqual([...files.keys()].sort(), [...expected].sort(), 'Unexpected artifact file');
+  if (values.receipt) {
+    const receipt = JSON.parse(fs.readFileSync(values.receipt, 'utf8'));
+    assert.equal(receipt.passed, true, 'Release receipt did not pass');
+    assert.equal(receipt.sourceCommit, m.sourceCommit, 'Receipt commit mismatch');
+    assert.equal(
+      receipt.manifestSha256,
+      sha(fs.readFileSync(path.join(artifact, manifestName))),
+      'Receipt manifest SHA-256 mismatch',
+    );
+  }
+} else {
+  assert.ok(sumBytes <= 13000000, 'Worktree byte budget exceeded');
+  for (const p of list('ls-files', '-z'))
+    assert.ok(!/\.(?:mp4|mov|webm|gif)$/i.test(p), `Tracked generated video/GIF: ${p}`);
+}
 const localPath =
   /(?:^|[^a-z\d+])(?:[a-z]:[\\/]+[\p{L}_][\p{L}\d_. -]{2,}|\/(?:Users|home)\/[\w.-]+|file:\/{2,3}(?:[a-z]:|localhost\/))/iu;
 let mediaFiles = 0,
   textFiles = 0;
 for (const name of candidates) {
-  const file = path.join(cwd, name),
+  const file = path.join(artifact ?? cwd, name),
     bytes = fs.readFileSync(file);
   let text;
   const isMedia = media.test(name);
@@ -103,13 +227,17 @@ for (const name of candidates) {
       : bytes.toString('utf8');
   }
   const body = `${name}\n${text}`;
-  if (localPath.test(body)) issues.push({ name, kind: 'local absolute path' });
+  const unixPrivate =
+    /(?:^|[\s"'=(])(?:~\/|\/(?:tmp|root|var\/tmp|private\/var\/folders|mnt\/[a-z])\/)[^\s"'<>]+/i;
+  if (localPath.test(body) || (artifact && unixPrivate.test(body)))
+    issues.push({ name, kind: 'local absolute path' });
   const folded = body.toLowerCase();
   const normalized = folded.replaceAll('\\', '/');
   // FFprobe exposes container tags, but an EXIF/XMP/RIFF field may not be mapped.
   const inside = (value) =>
     isMedia && ['utf8', 'utf16le'].some((encoding) => bytes.includes(Buffer.from(value, encoding)));
-  const rawHome = /(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|\/(?:users|home)\/[a-z][\w.-]{2,})/i;
+  const rawHome =
+    /(?:[a-z]:[\\/]+(?:users|documents and settings)[\\/]+|\/(?:users|home)\/[a-z][\w.-]{2,})/i;
   if (isMedia && ['latin1', 'utf16le'].some((enc) => rawHome.test(bytes.toString(enc))))
     issues.push({ name, kind: 'embedded home directory' });
   if (
@@ -123,6 +251,7 @@ for (const name of candidates) {
 }
 const result = {
   passed: !issues.length,
+  scannedBytes: sumBytes,
   candidates: candidates.length,
   textFiles,
   mediaFiles,

@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to **Versecut (词镜)** are documented in this file.
+
+## [Unreleased]
+
+### Added
+- Joint long-term roadmap ([ROADMAP.md](ROADMAP.md)) covering Milestones M1–M4 and dual-agent engineering invariants.
+- Agent-friendly installation guide ([llms.txt](llms.txt)) and repository governance docs ([SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md)).
+- M1 live showcase site contract (`site/showcase/selection.v1.json`), bilingual web showcase (`site/showcase/`), reproducible showcase builder, artifact-aware release auditing, npm pack preflight, and GitHub Pages workflow.
+
+## [3.0.0] - 2026-12-02
+
+### Added
+- **Pure Node.js 18+ ESM single stack:** Zero Python and zero core `npm install` dependencies across the full `versecut` CLI (`doctor`, `init`, `lyrics`, `analyze`, `beat-click`, `validate`, `stills`, `render`, `mix`, `lint`, `review`, `gallery`).
+- **6-layer cinema optical stage & 11 handcrafted native art styles:** `editorial-paper`, `pixel-cinema`, `collage-stopmotion`, `ink-vermilion`, `shadow-puppet`, `papercraft-diorama`, `risograph-zine`, `starlight-noir`, `ukiyoe-woodblock`, `rubber-hose-film`, and `one-line-kinetic`, each with bespoke character animation and diegetic subtitle carriers.
+- **14 deterministic cross-style physical media transitions:** Hand-crafted canvas compositors (`pixel-mosaic`, `paper-tear`, `ink-sweep`, `shadow-curtain`, `popup-fold`, `riso-roller`, `watercolor-bloom`, `iris-wipe`, `baren-wipe`, `light-leak`, `snow-gust`, `dissolve`, `mist`, `cut`) with strict C0 continuity and bit-exact determinism tests.
+- **Observed acoustic beat & dry-vocal audio hygiene:** 10ms spectral onset/dropout extraction bound to audio SHA-256 and offsets; opt-in 12-semitone harmonic organic foley ducking 300–3500 Hz; measured AAC offset compensation and loudness alignment.
+- **4 automated QA gates & Three-Eye Review:** `camera-lint`, `sync-lint`, real Chromium DOM `layout-lint` (`16:9` & `9:16` Douyin/Reels safe-zone), native-rate `rhythm-lint`, plus `≤7 MB` audible 720p review proxy and `1:1` evidence stills.
+- **Original bundled showcase:** 46-second copyright-free Chinese vocal showcase (`skills/versecut/showcase/rainy-window-song/`) with both `16:9` and `9:16` multi-style storyboards.
+- **Optional editable Remotion export:** `--engine remotion --export-only` sharing the exact same 6-layer stage.
+
+### Fixed
+- Stabilized headless Chromium 161 startup `Page.navigate` race (`net::ERR_ABORTED`), Windows Node 18 worker mixed-case `PATH` tool lookup, and native 1:1 viewport capture determinism in `verifyFrames` mode across Windows, macOS, and Linux CI.
