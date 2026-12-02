@@ -5,6 +5,22 @@ import path from 'node:path';
 import { invariant } from './io.mjs';
 
 const win = process.platform === 'win32';
+const envValue = (name) => {
+  if (process.env[name]) return process.env[name];
+  if (!win) return undefined;
+  const target = name.toLowerCase();
+  for (const [k, v] of Object.entries(process.env)) if (k.toLowerCase() === target && v) return v;
+  return undefined;
+};
+const envPathDirs = () => {
+  const raw = win
+    ? Object.entries(process.env)
+        .filter(([k, v]) => k.toLowerCase() === 'path' && v)
+        .map(([, v]) => v)
+        .join(path.delimiter)
+    : process.env.PATH || '';
+  return [...new Set(raw.split(path.delimiter).map((d) => d.trim().replace(/^"|"$/g, '')).filter(Boolean))];
+};
 export function findTool(kind) {
   const names =
     kind === 'browser'
@@ -19,15 +35,15 @@ export function findTool(kind) {
         ]
       : [kind];
   const override =
-    process.env[{ ffmpeg: 'FFMPEG_PATH', ffprobe: 'FFPROBE_PATH', browser: 'CHROME_PATH' }[kind]] ||
-    (kind === 'browser' && process.env.BROWSER_PATH);
+    envValue({ ffmpeg: 'FFMPEG_PATH', ffprobe: 'FFPROBE_PATH', browser: 'CHROME_PATH' }[kind]) ||
+    (kind === 'browser' && envValue('BROWSER_PATH'));
   const candidates = override ? [override] : [];
   if (!override && kind === 'browser') {
     if (win)
       for (const base of [
-        process.env.ProgramFiles,
-        process.env['ProgramFiles(x86)'],
-        process.env.LOCALAPPDATA,
+        envValue('ProgramFiles'),
+        envValue('ProgramFiles(x86)'),
+        envValue('LOCALAPPDATA'),
       ].filter(Boolean)) {
         for (const app of [
           'Google/Chrome/Application/chrome.exe',
@@ -42,8 +58,8 @@ export function findTool(kind) {
   }
   if (!override || (override && path.basename(override) === override))
     for (const n of override ? [override] : names)
-      for (const dir of (process.env.PATH || '').split(path.delimiter).filter(Boolean))
-        candidates.push(path.join(dir.replace(/^"|"$/g, ''), n + (win && !/\.exe$/i.test(n) ? '.exe' : '')));
+      for (const dir of envPathDirs())
+        candidates.push(path.join(dir, n + (win && !/\.exe$/i.test(n) ? '.exe' : '')));
   for (const p of candidates) {
     try {
       fs.accessSync(p, win ? fs.constants.F_OK : fs.constants.X_OK);

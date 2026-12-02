@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml"><img src="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
   <img src="https://img.shields.io/badge/version-3.0.0-D97757?style=flat-square" alt="Version 3.0.0" />
   <img src="https://img.shields.io/badge/license-MIT-6A9BCC?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/runtime-Node%2018%2B%20%7C%20Zero%20Python%20%7C%20Zero%20Core%20npm-788C5D?style=flat-square" alt="Zero Python / Zero Core npm" />
@@ -48,7 +49,7 @@
 Zero recycled stick-figure silhouettes. Every style renders bespoke expressive characters, authentic physical media texture, and its own **diegetic subtitle container**:
 
 <p align="center">
-  <img src="docs/assets/versecut-10-styles.jpg" alt="Versecut 11 Handcrafted Native Art Styles" width="100%" />
+  <img src="docs/assets/versecut-11-styles.jpg" alt="Versecut 11 Handcrafted Native Art Styles" width="100%" />
 </p>
 
 | # | Style ID | Aesthetic Direction | Authentic Physical Craft | Diegetic Lyric Carrier |
@@ -75,7 +76,7 @@ Assign `shot.styleId` per shot and connect different styles with **14 determinis
   <img src="docs/assets/versecut-transitions-strip.jpg" alt="Versecut Cross-Style Physical Transitions Showcase" width="100%" />
 </p>
 
-- `pixel-mosaic` (diagonal Bayer pixel tile flip) · `paper-tear` (deckled white-pulp rip & peel) · `ink-sweep` (curved dry-brush wet ink sweep) · `shadow-curtain` (lamp flare & expanding puppet shadow) · `popup-fold` (3D cardstock page fold) · `riso-roller` (staggered Indigo/Pink/Yellow drum wipe) · `watercolor-bloom` (wet pigment burst) · `baren-wipe` (woodblock baren sweep) · `iris-wipe` (1930s circular iris) · `dissolve / mist`.
+- `pixel-mosaic` (diagonal Bayer pixel tile flip) · `paper-tear` (deckled white-pulp rip & peel) · `ink-sweep` (curved dry-brush wet ink sweep) · `shadow-curtain` (lamp flare & expanding puppet shadow) · `popup-fold` (3D cardstock page fold) · `riso-roller` (staggered Indigo/Pink/Yellow drum wipe) · `watercolor-bloom` (wet pigment burst) · `baren-wipe` (woodblock baren sweep) · `iris-wipe` (1930s circular iris) · `light-leak` (warm film exposure burn) · `snow-gust` (diagonal blizzard sweep) · `dissolve` · `mist` · `cut`.
 
 > Before rendering a full song, Versecut auditions **3 real stills** and locks an explicit `adopt / adapt / bypass` style decision with the user.
 
@@ -135,7 +136,7 @@ This repository ships with a 100% original, copyright-free 46-second Chinese voc
 # 1. Verify environment (Node, FFmpeg, Chromium/Edge, CJK fonts)
 node skills/versecut/core/cli.mjs doctor
 
-# 2. Analyze real acoustic beats, render 1080p master, run all 4 QA gates, and open 10-style gallery
+# 2. Analyze real acoustic beats, render 1080p master, run all 4 QA gates, and open 11-style gallery
 node skills/versecut/core/cli.mjs analyze --project skills/versecut/showcase/rainy-window-song
 node skills/versecut/core/cli.mjs render  --project skills/versecut/showcase/rainy-window-song --workers 2 --out work/versecut-demo.mp4
 node skills/versecut/core/cli.mjs lint    --project skills/versecut/showcase/rainy-window-song --video work/versecut-demo.mp4
@@ -144,7 +145,7 @@ node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rai
 
 ### 3. Optional Editable Remotion Export
 
-Prefer editing the timeline in Remotion Studio? Export a self-contained React/Remotion project sharing the exact same 6-layer stage and 10 native styles — without forcing npm dependencies on the core runtime:
+Prefer editing the timeline in Remotion Studio? Export a self-contained React/Remotion project sharing the exact same 6-layer stage and 11 native styles — without forcing npm dependencies on the core runtime:
 
 ```bash
 node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --engine remotion --export-only --out-dir work/remotion-studio

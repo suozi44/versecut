@@ -74,14 +74,14 @@ Listen to `beat-check.wav` to verify observed hits align with the music (`--grid
 
 ### Step 3: Fill Plain-Language Lyric Intent & Audition Styles
 
-Edit `work/my-mv/storyboard.v3.json` so every lyric line states its plain meaning (`plainMeaning`), concrete protagonist action (`hero.action`), and scene type (`rainy-window`, `station-train`, `paper-letter`, `rooftop-dawn`, `alley-lantern`, or `starlight-horizon`). Then audition all 10 styles or 3 stills:
+Edit `work/my-mv/storyboard.v3.json` so every lyric line states its plain meaning (`plainMeaning`), concrete protagonist action (`hero.action`), and scene type (`rainy-window`, `station-train`, `paper-letter`, `rooftop-dawn`, `alley-lantern`, or `starlight-horizon`). Then audition all 11 styles or 3 stills:
 
 ```bash
 node skills/versecut/core/cli.mjs validate --project work/my-mv
 node skills/versecut/core/cli.mjs gallery  --project work/my-mv --frame 60 --out-dir work/my-mv/gallery
 ```
 
-Open `work/my-mv/gallery/index.html` in any browser to compare all 10 native styles side by side, or open `skills/versecut/runtime/preview.html` via a local server for live interactive scrubbing.
+Open `work/my-mv/gallery/index.html` in any browser to compare all 11 native styles side by side, or open `skills/versecut/runtime/preview.html` via a local server for live interactive scrubbing.
 
 ### Step 4: Render 1080p Master & Run All 4 QA Gates
 

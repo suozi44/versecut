@@ -14,8 +14,9 @@ import { getLock, pruneCache } from '../../skills/versecut/core/render/chunk-ren
 import { renameWithRetry, safeError, withTempOutput } from '../../skills/versecut/core/utils/io.mjs';
 import { equivalentRgb, writeFrame } from '../../skills/versecut/core/render/chunk-worker.mjs';
 import { fontFingerprint } from '../../skills/versecut/core/utils/fonts.mjs';
-import { mediaTimeout, sliceArgs, ffmpeg } from '../../skills/versecut/core/utils/media.mjs';
+import { mediaTimeout, sliceArgs, ffmpeg, findTool } from '../../skills/versecut/core/utils/media.mjs';
 import { lintRhythm } from '../../skills/versecut/core/gates/rhythm-lint.mjs';
+import { Worker } from 'node:worker_threads';
 async function temp(t) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'versecut-regression-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true, maxRetries: 3, retryDelay: 75 }));
@@ -221,4 +222,23 @@ test('loopback CDP assembles fragmented logs, keeps the five most recent, echoes
     upgraded?.destroy();
     await new Promise((r) => server.close(r));
   }
+});
+
+test('findTool resolves ffmpeg across worker threads even when Windows PATH uses mixed-case Path', async () => {
+  const expected = findTool('ffmpeg');
+  const mediaUrl = new URL('../../skills/versecut/core/utils/media.mjs', import.meta.url).href;
+  const code = `import { parentPort } from 'node:worker_threads'; import { findTool } from ${JSON.stringify(mediaUrl)}; parentPort.postMessage(findTool('ffmpeg'));`;
+  const env = { ...process.env };
+  if (process.platform === 'win32') {
+    const pathVal = Object.entries(env)
+      .filter(([k, v]) => k.toLowerCase() === 'path' && v)
+      .map(([, v]) => v)
+      .join(path.delimiter);
+    for (const k of Object.keys(env)) if (k.toLowerCase() === 'path') delete env[k];
+    env.Path = pathVal;
+  }
+  const w = new Worker(code, { eval: true, env });
+  const [found] = await once(w, 'message');
+  await once(w, 'exit');
+  assert.equal(found, expected);
 });

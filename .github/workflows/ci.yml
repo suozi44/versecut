@@ -54,3 +54,4 @@ jobs:
       - run: node tests/v3/optional-remotion.mjs "$RUNNER_TEMP/mv-host"
         env:
           CHROME_PATH: ${{ steps.chromium.outputs.chrome-path }}
+          MV_BROWSER_NO_SANDBOX: '1'

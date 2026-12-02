@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml"><img src="https://github.com/zizhengLI4/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
   <img src="https://img.shields.io/badge/版本-v3.0.0-D97757?style=flat-square" alt="v3.0.0" />
   <img src="https://img.shields.io/badge/开源协议-MIT-6A9BCC?style=flat-square" alt="MIT" />
   <img src="https://img.shields.io/badge/运行时-Node%2018%2B%20%7C%20零%20Python%20%7C%20核心零%20npm-788C5D?style=flat-square" alt="零 Python 零核心 npm" />
@@ -49,7 +50,7 @@
 彻底告别“同一圆头黑剪影换色换皮”。11 套画风各自拥有独立五官表情角色、真实物理媒介材质工艺与**画风原生字幕容器（Diegetic Subtitles）**：
 
 <p align="center">
-  <img src="docs/assets/versecut-10-styles.jpg" alt="Versecut 11 大手工电影级画风实拍墙" width="100%" />
+  <img src="docs/assets/versecut-11-styles.jpg" alt="Versecut 11 大手工电影级画风实拍墙" width="100%" />
 </p>
 
 | 编号 | Style ID | 中文画风名 | 核心物理工艺与视觉辨识度 | 画风原生字幕容器 |
@@ -76,7 +77,7 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种�
   <img src="docs/assets/versecut-transitions-strip.jpg" alt="Versecut 跨风格物理媒介转场引擎 6 联展板" width="100%" />
 </p>
 
-- `pixel-mosaic`（像素矩阵波纹吞噬）· `paper-tear`（锯齿白芯手撕海报揭幕）· `ink-sweep`（弧形大毛笔浓墨飞白横扫）· `shadow-curtain`（皮影暖灯巨影扫幕）· `popup-fold`（立体书 3D 厚纸折页弹立）· `riso-roller`（孔版蓝/粉/黄三道油墨滚筒错拍刷版）· `watercolor-bloom`（七彩水彩颜料炸开）· `baren-wipe`（浮世绘马连金边横擦）· `iris-wipe`（1930s 复古胶片圆形虹膜）· `dissolve / mist`（电影雾溶）。
+- `pixel-mosaic`（像素矩阵波纹吞噬）· `paper-tear`（锯齿白芯手撕海报揭幕）· `ink-sweep`（弧形大毛笔浓墨飞白横扫）· `shadow-curtain`（皮影暖灯巨影扫幕）· `popup-fold`（立体书 3D 厚纸折页弹立）· `riso-roller`（孔版蓝/粉/黄三道油墨滚筒错拍刷版）· `watercolor-bloom`（七彩水彩颜料炸开）· `baren-wipe`（浮世绘马连金边横擦）· `iris-wipe`（1930s 复古胶片圆形虹膜）· `light-leak`（暖金胶片漏光过曝）· `snow-gust`（斜向风雪刮幕）· `dissolve`（平滑叠化）· `mist`（电影雾溶）· `cut`（干脆硬切）。
 
 > 开拍整曲前，Versecut 会先渲染 **3 张试妆样帧**，由你明确裁决 `adopt（采用）/ adapt（微调）/ bypass（自定义）`，绝不盲拍一整首。
 
@@ -137,7 +138,7 @@ npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
 # 1. 检测环境（Node、FFmpeg、Chromium/Edge、中文字体）
 node skills/versecut/core/cli.mjs doctor
 
-# 2. 声学析拍 → 实渲 1080p 有声成片 → 跑通四重门禁 → 生成 10 画风离线对比画廊
+# 2. 声学析拍 → 实渲 1080p 有声成片 → 跑通四重门禁 → 生成 11 画风离线对比画廊
 node skills/versecut/core/cli.mjs analyze --project skills/versecut/showcase/rainy-window-song
 node skills/versecut/core/cli.mjs render  --project skills/versecut/showcase/rainy-window-song --workers 2 --out work/versecut-demo.mp4
 node skills/versecut/core/cli.mjs lint    --project skills/versecut/showcase/rainy-window-song --video work/versecut-demo.mp4
@@ -146,7 +147,7 @@ node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rai
 
 ### 3. 可选：导出独立可编辑 Remotion 工程
 
-如果你想在 Remotion Studio 里继续拖拽精修时间轴，一条命令即可导出复用同一套 6 层舞台与 10 大画风的独立工程：
+如果你想在 Remotion Studio 里继续拖拽精修时间轴，一条命令即可导出复用同一套 6 层舞台与 11 大画风的独立工程：
 
 ```bash
 node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --engine remotion --export-only --out-dir work/remotion-studio

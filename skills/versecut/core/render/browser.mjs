@@ -82,11 +82,13 @@ export async function openBrowser({
     invariant(port, 'Browser did not publish a DevTools port');
     const base = `http://127.0.0.1:${port}`;
     let page;
+    const settleUntil = Math.min(until, Date.now() + 1500);
     while (!page && Date.now() < until) {
       const list = await fetch(base + '/json/list', { signal: AbortSignal.timeout(5000) })
         .then((r) => r.json())
         .catch(() => []);
-      page = list.find((t) => t.type === 'page');
+      const candidate = list.find((t) => t.type === 'page');
+      if (candidate && (candidate.url === 'about:blank' || Date.now() >= settleUntil)) page = candidate;
       if (!page) await sleep(40);
     }
     invariant(page, 'No Chromium page target');
@@ -112,8 +114,16 @@ export async function openBrowser({
       return r.result.value;
     };
     const navigate = async (url) => {
-      const r = await send('Page.navigate', { url });
-      invariant(!r.errorText, `Stage navigation failed: ${r.errorText}`);
+      // Fresh headless Chromium on Windows can still commit its initial startup about:blank
+      // navigation right as CDP issues the first Page.navigate, aborting it transiently.
+      let last;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        last = await send('Page.navigate', { url });
+        if (!last.errorText) return;
+        if (last.errorText !== 'net::ERR_ABORTED' || attempt === 4) break;
+        await sleep(120 * (attempt + 1));
+      }
+      invariant(!last.errorText, `Stage navigation failed: ${last.errorText}`);
     };
     let supportsBeyond = true,
       fastScreenshot = true;
@@ -177,14 +187,24 @@ export async function openStageBrowser({
   try {
     await b.navigate(url);
     const until = Date.now() + 20000;
-    let ready = false;
+    let ready = false,
+      renavigateAt = Date.now() + 1000,
+      renavigations = 0;
     while (Date.now() < until) {
       try {
-        ready = await b.evaluate(
-          `location.href===${JSON.stringify(url)} && typeof window.__MV_API__?.ready==='function'`,
+        const state = await b.evaluate(
+          `({ href: location.href, ready: typeof window.__MV_API__?.ready === 'function' })`,
         );
+        if (state.href === url && state.ready) {
+          ready = true;
+          break;
+        }
+        if (state.href === 'about:blank' && Date.now() >= renavigateAt && renavigations < 2) {
+          renavigations++;
+          renavigateAt = Date.now() + 1500;
+          await b.navigate(url);
+        }
       } catch {}
-      if (ready) break;
       await sleep(30);
     }
     invariant(ready, `Stage never exposed window.__MV_API__.ready(): ${b.diagnostics.join('; ')}`);

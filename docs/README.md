@@ -6,7 +6,8 @@ This directory holds the brand identity system and showcase visuals for **Versec
 
 - [versecut-hero-banner.jpg](assets/versecut-hero-banner.jpg) — Primary GitHub Hero Banner featuring the Versecut emblem and 4 generative art stage captures.
 - [versecut-logo.svg](assets/versecut-logo.svg) — Light-mode Versecut SVG wordmark & cinema-cut emblem.
-- [versecut-10-styles.jpg](assets/versecut-10-styles.jpg) — Full 10-style native generative art gallery wall (`1920×1080` captures).
+- [versecut-11-styles.jpg](assets/versecut-11-styles.jpg) — Full 11-style native generative art gallery wall (`1920×1080` captures).
+- [versecut-transitions-strip.jpg](assets/versecut-transitions-strip.jpg) — Cross-style physical media transitions showcase strip.
 - [versecut-before-after.jpg](assets/versecut-before-after.jpg) — Generational comparison from archived `v2.0` (`archive/v2-legacy-9c2a544`) to `v3.0 Versecut`.
 - [versecut-portrait-safezone.jpg](assets/versecut-portrait-safezone.jpg) — `9:16` Douyin / Reels portrait safe-zone showcase (`>= 96px` verified lyric typography).
 - [versecut-architecture.svg](assets/versecut-architecture.svg) — Vocal-first pipeline & 6-layer deterministic optical stage diagram.

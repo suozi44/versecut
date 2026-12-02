@@ -10,7 +10,7 @@ This guide documents repository layout, testing guarantees, aesthetic contracts,
 .
 ├── .claude-plugin/plugin.json         # Claude Code plugin metadata
 ├── .codex-plugin/plugin.json          # Codex plugin metadata
-├── .github/workflows/ci.yml           # Linux (Node 18) · macOS (Node 20) · Windows (Node 24) + Remotion CI
+├── .github/workflows/ci.yml           # Linux (Node 18) · macOS (Node 20) · Windows (Node 18 / 20 / 24) + Remotion CI
 ├── docs/assets/                       # Brand SVG logo, architecture diagram, gallery & showcase posters
 ├── skills/versecut/                   # Self-contained installable Agent Skill (MIT LICENSE included)
 │   ├── SKILL.md                       # Director workflow entry (vocal-first, 3 human checkpoints)
@@ -24,13 +24,13 @@ This guide documents repository layout, testing guarantees, aesthetic contracts,
 │   │   ├── schema/                    # Strict storyboard + SHA-256 + interval validation
 │   │   └── utils/                     # Environment doctor, project init, path confinement, media probe
 │   ├── runtime/                       # 6-layer deterministic browser stage (`window.__MV_API__`)
-│   │   ├── stage-shell.mjs            # L1 BG -> L2 Ghost -> L3 World -> L4 Fore -> L5 FX -> L6 Subtitles
+│   │   ├── stage-shell.mjs            # L1 BG -> L2 World -> L3 Fore -> L4 Transition -> L5 FX -> L6 Subtitles
 │   │   ├── motion.mjs                 # C1 world camera, Disney arcs, beat kicks, 16:9 & 9:16 safe zones
 │   │   ├── lyrics-layer.mjs           # Word-timed lyrics enforcing >=5% height floor (54px / 96px)
 │   │   ├── preview.html               # Interactive Versecut Studio preview workbench
 │   │   └── remotion-bridge.jsx        # Shared 1080p/portrait Remotion composition
-│   ├── styles/                        # 10 native generative art engines + shared craft algorithms
-│   ├── references/                    # 5 concise director playbooks
+│   ├── styles/                        # 11 native generative art engines + shared craft algorithms
+│   ├── references/                    # 6 concise director playbooks
 │   └── showcase/rainy-window-song/    # 100% original copyright-free Chinese vocal showcase (16:9 & 9:16)
 └── tests/v3/                          # Real-browser & real-FFmpeg regression suite
 ```

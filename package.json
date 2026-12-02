@@ -4,6 +4,14 @@
   "description": "Versecut turns lyrics and audio into frame-accurate, code-rendered music videos.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://github.com/zizhengLI4/versecut#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zizhengLI4/versecut.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zizhengLI4/versecut/issues"
+  },
   "engines": {
     "node": ">=18"
   },

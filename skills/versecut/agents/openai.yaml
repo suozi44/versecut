@@ -1,4 +1,4 @@
 interface:
   display_name: "Versecut（词镜）"
-  short_description: "Create and check lyric-led music videos in ten code-art styles"
+  short_description: "Create and check lyric-led music videos in eleven code-art styles"
   default_prompt: "Use $versecut to turn my song and lyrics into a code-rendered music video. Analyze the real beats, preview three styles, storyboard the lyrics, and check camera, sync, layout, and rhythm before delivery."
