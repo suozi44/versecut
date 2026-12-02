@@ -1,6 +1,6 @@
 {
   "name": "versecut",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Create lyric-led music videos in eleven native code-art styles, with measured beat sync and four render checks.",
   "license": "MIT",
   "skills": [

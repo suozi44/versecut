@@ -2,7 +2,7 @@
 name: versecut
 license: MIT
 metadata:
-  version: "3.0.0"
+  version: "3.0.1"
 description: >-
   Versecut (词镜) — Lyric-driven deterministic code MV director (歌词驱动代码 MV / 歌词视频 /
   音乐视频 / 抖音竖屏歌词视频). Use when the user provides a song with vocals and lyrics (audio +

@@ -4,6 +4,18 @@ All notable changes to **Versecut (词镜)** are documented in this file.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-02
+
+### Changed
+- **84% smaller npm package (`8.5 MB → 1.31 MB`):** Transcoded the bundled demo track from 8.83 MB WAV to 1.05 MB zero-offset 48 kHz Vorbis OGG (`demo-vocals.ogg`), refreshed observed `beat-events.v3.json`, and trimmed worktree footprint to 4.31 MB.
+- **Streamlined repository root (`8 → 3` Markdown files):** Consolidated root documentation to `README.md`, `README.zh-CN.md`, and `CHANGELOG.md`, relocating community files to `.github/` and engineering guides to `docs/`.
+- **Dark-cinema showcase site redesign (`site/showcase/`):** Upgraded to a 27-second natural-ending cut of *Rainy Window Song* with 6 clickable physical-media transition chapters, 6-second muted highlight teaser, Side A/B contrast player adding *Midnight Express* (EN, 16s), single-stage A24-style 11-style index, Chinese-first SSR, and zero mobile overflow (`390px`).
+- **Rendering & art direction upgrades:**
+  - Sampled native lyric-mid frames per style with a `>= 0.4s` transition-window guard in `gallery-builder.mjs` (eliminating yellow mosaic-tile artifacts and missing subtitles across all 11 gallery stills and `docs/assets/versecut-11-styles.jpg`).
+  - Added CJK line-break rules and orphan-character penalty in `lyrics-layer.mjs`.
+  - Added unified subtle dark vignette and 15 Hz deterministic film grain in `stage-shell.mjs`.
+  - Re-illustrated the `rubber-hose-film` protagonist as an original 1930s lantern traveler, softened the `one-line-kinetic` watermark, cleaned the `pixel-cinema` HUD, and diversified camera choreography (`PUSH`/`TRACK`/`PULL_BACK`) across Chinese and English storyboards.
+
 ### Added
 - Public engineering roadmap ([docs/roadmap.md](https://github.com/suozi44/versecut/blob/main/docs/roadmap.md)) covering Milestones M1–M4.
 - Agent-friendly installation guide ([llms.txt](https://github.com/suozi44/versecut/blob/main/llms.txt)) and repository governance docs ([.github/SECURITY.md](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md), [.github/CONTRIBUTING.md](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md)).
@@ -13,7 +25,7 @@ All notable changes to **Versecut (词镜)** are documented in this file.
 - M3 line-level lyric graceful degradation in `SKILL.md`, external alignment contract (`core/audio/alignment/`, `versecut align`, explicit `--confirm` application, optional local adapter contract, and `evals/alignment/` fixed synthetic offline contract benchmark with P90 ≤ 120 ms on matched words; independent human-audited corpus still pending maintainer sign-off).
 - M3 cross-style directing recipes (`skills/versecut/references/recipes/`) mapped directly to existing `storyboard.v3.json` fields with zero new DSL, plus a second heterogeneous fast-paced English starter showcase (`examples/midnight-express-en/`, kept outside the npm tarball).
 - M4 npm distribution hardening (`scripts/verify-npm-pack.mjs --install-check` with real tarball install across spaces/CJK paths and `≤ 9 MB` budget, plus maintainer-gated OIDC `.github/workflows/publish-npm.yml`).
-- M4 universal NLE handoff kit (`versecut export --format edit-kit` + explicit `--no-subtitles` clean video plate switch separate from `--picture-only`, lossless dry-vocal WAV, optional isolated foley stem, synchronized SRT, shot sheet, portable SHA-256 manifest, and [docs/nle-handoff.md](docs/nle-handoff.md)).
+- M4 universal NLE handoff kit (`versecut export --format edit-kit` + explicit `--no-subtitles` clean video plate switch separate from `--picture-only`, lossless dry-vocal WAV, optional isolated foley stem, synchronized SRT, shot sheet, portable SHA-256 manifest, and [docs/nle-handoff.md](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md)).
 - M4 zero-dependency thin local stdio MCP adapter (`adapters/mcp/`) derived from the single CLI command descriptor with workspace path confinement, plus static multi-host manifests (`.cursor-plugin/plugin.json`, `gemini-extension.json`).
 
 ### Fixed

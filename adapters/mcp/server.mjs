@@ -42,7 +42,7 @@ try {
         result: {
           protocolVersion: versions.includes(params.protocolVersion) ? params.protocolVersion : versions[0],
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'versecut', version: '3.0.0' },
+          serverInfo: { name: 'versecut', version: '3.0.1' },
         },
       });
     } else if (method === 'ping') reply(id, { result: {} });

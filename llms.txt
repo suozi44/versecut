@@ -2,7 +2,7 @@
 
 > Open-source Agent Skill and deterministic code-cinema MV studio for songs with vocals and lyrics. Compiles `16:9` landscape and `9:16` Douyin/Reels safe-zone music videos in pure Node.js 18+ ESM (zero Python, zero core `npm install`) using local FFmpeg and headless Chromium/Edge via native CDP, with 11 handcrafted native art styles, 14 physical media transitions, real acoustic beat detection, and 4 automated QA gates. Licensed under MIT.
 
-Version: 3.0.0
+Version: 3.0.1
 Repository: https://github.com/suozi44/versecut
 License: MIT
 

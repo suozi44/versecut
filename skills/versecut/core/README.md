@@ -63,7 +63,7 @@ versecut gallery --project mv --frame 30 --out-dir gallery
 
 ### 当前运行契约
 
-艺术版本 v5.0；npm 包版本 3.0.0；分镜 schemaVersion 3。11 画风共用六层（由底向顶）：
+艺术版本 v5.0；npm 包版本 3.0.1；分镜 schemaVersion 3。11 画风共用六层（由底向顶）：
 `#bg-layer -> #world-mount -> #fore-layer -> #transition-layer -> #fx-layer -> #subtitle-layer`。
 `actions` 是创作注释，不能证明可见动作；开唱只认转场 50% 揭示时刻；drop 还可由实际输出帧上与零振幅反事实相差至少 1px 的相机 PUNCH 覆盖。锚点只对齐实测强拍。
 分段缓存使用心跳锁；核实所有者后才使用 `--force-unlock`。`--cache-max-gb` 清理非活跃的旧缓存（保留当前分块）；`--verify-frames` 复核帧号与同帧 PNG。Windows 替换失败保留临时成片。

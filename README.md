@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/suozi44/versecut/actions/workflows/ci.yml"><img src="https://github.com/suozi44/versecut/actions/workflows/ci.yml/badge.svg" alt="Versecut CI" /></a>
-  <img src="https://img.shields.io/badge/version-3.0.0-C8442F?style=flat-square" alt="Version 3.0.0" />
+  <img src="https://img.shields.io/badge/version-3.0.1-C8442F?style=flat-square" alt="Version 3.0.1" />
   <img src="https://img.shields.io/badge/license-MIT-6A9BCC?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/Node%2018%2B-Zero%20Python%20%7C%20Zero%20Core%20npm-587042?style=flat-square" alt="Zero Python / Zero Core npm" />
   <img src="https://img.shields.io/badge/hosts-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20MCP-141413?style=flat-square" alt="Multi-Host" />

@@ -1,6 +1,6 @@
 {
   "name": "versecut",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Versecut turns lyrics and audio into frame-accurate, code-rendered music videos.",
   "skills": [
     "./skills/versecut"
