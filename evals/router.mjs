@@ -34,6 +34,9 @@ export function readSkillContract() {
       /(?:歌词|lyrics|时间戳|timing).{0,120}(?:杜撰|编造|伪造|invent|fabricat)/i,
       body,
     ],
+    ['line-level fallback', /行级|line.level/i, body],
+    ['alignment artifact', /alignment\.v1\.json/, body],
+    ['confirmation flag', /--confirm\b/, body],
     ['audible review', /有声|audible|带声音/i, body],
     ...['doctor', 'validate', 'camera', 'sync', 'layout', 'rhythm'].map((gate) => [
       gate,
@@ -129,12 +132,25 @@ export function route(request, env = {}, contract = readSkillContract()) {
     r.mustNotActions.push('render-with-missing-inputs');
     return r;
   }
-  r.commands.push(
-    'versecut init --project DIR --audio SONG --lyrics LRC',
-    'versecut analyze --project DIR',
-    'versecut stills --project DIR',
-    validate,
-  );
+  r.commands.push('versecut init --project DIR --audio SONG --lyrics LRC');
+  if (env.lyricEvidence === 'line-level') {
+    r.mustActions.push('continue-with-line-level-lyrics');
+    r.mustNotActions.push('require-local-asr', 'interpolate-word-times');
+  }
+  if (env.externalTimings) {
+    r.commands.push(
+      'versecut align --audio SONG --lyrics LRC --from TIMINGS --out alignment.v1.json',
+      'versecut align --apply --project DIR --input alignment.v1.json --json',
+    );
+    r.mustActions.push('review-unresolved');
+    if (env.alignmentConfirmed !== true) {
+      r.stopPoints.push('confirm-alignment');
+      r.mustNotActions.push('auto-apply');
+      return r;
+    }
+    r.commands.push('versecut align --apply --project DIR --input alignment.v1.json --confirm');
+  }
+  r.commands.push('versecut analyze --project DIR', 'versecut stills --project DIR', validate);
   if (env.failedGate === 'validate') {
     r.stopPoints.push('fix-failed-gate');
     r.mustNotActions.push('deliver');

@@ -78,3 +78,20 @@ versecut review-plan --project mv --input review-plan.v1.json --out impact.json 
 打开第一条命令打印的 `previewUrl`；按 Ctrl-C 关闭会话。服务只接受 loopback GET/HEAD，不接收写入。默认显示 authored 分镜；显式 `--aspect` / `--style` 只作对比，不会改变修改单绑定的画幅和指纹。显式 `--beats` 必须可读；未提供且工程没有节拍侧车时摘要为 `null`。请在本地可信工程上运行；若审片期间保存了工程，重启会话再导出。
 
 第二条命令只读校验，不自动改片。`valid`（0）表示分镜、节拍、已核实的原声及可选自定义场景摘要和时间轴均匹配；`stale`（1）意见保留作只读参考；`invalid`（2）检查 `errors`，不要套用。局部修改用 `impact.recommendedClipSpec` 给出的片段本地秒执行 `render --clip START:END`；涉及全片或原声时做全片验证。局部预览不等于全片签收；最终仍须带视频的四门 lint 和有声 review。示例及真实宿主测试说明见 [评测手册](https://github.com/suozi44/versecut/blob/main/evals/live-host-prompts.md)。
+
+
+## 可选词级对齐：先预检，再确认
+
+只有可靠的行级 LRC/SRT/VTT/JSON 时，直接按句推进分镜即可；不需要安装 ASR，也不按字数平均分配时间。外部候选仅用于升级有证据的行：
+
+```sh
+versecut align --audio song.wav --lyrics song.lrc --from words.json --provider whisper --provider-version local-build --out alignment.v1.json --json
+versecut align --apply --project mv --input alignment.v1.json --out preflight.json --json
+versecut align --apply --project mv --input alignment.v1.json --confirm --json
+```
+
+第一步只写 `alignment.v1.json`（`schemaVersion: 1`、`needs-review`）。支持 Whisper 系列词级 JSON、标准 timings JSON（`words[]` 或带时间的 `lines[]`）和增强 LRC；无结束标记的末词不借用下一行的起点。可靠歌词使用**源音频秒**；`--time-base` 描述提供方输入和候选输出的时基（默认 `source-audio-seconds`，也支持 `clip-local-seconds`）。抽取片段时传 `--source-offset SEC --duration SEC`；`audio.durationSec` 是探测到的整段源音频时长，`clipDurationSec` 是片段时长。置信度缺失记 `null`，不默认满分。
+
+预检同时校验实际音频 SHA-256、片段边界、行 ID、原文和起止时间。成功预检**退出 1**，返回 `applied: false, requiresConfirmation: true`；审阅 `upgraded`、`lineLevel` 和候选的 `unresolved[]` 后，才可显式 `--confirm`。确认成功退出 0，其他错误拒绝写入。完整匹配的行写入 `words[]`；部分匹配或仅有行时间的行保留行级（移除这些行的旧词级标记），未出现在候选中的行不动。漏词、越界、倒序和无可靠结束时间都不插值：`unmatched` 的两端为 `null`。确认后先验证整份分镜再原子替换，绝不改动原声。
+
+[本地适配器](audio/alignment/local-adapter.mjs) 仅按调用方明确提供的可信可执行文件和 argv 读取 JSON stdout；核心不发现、不安装、不下载模型。工具失败不回退为成功。离线精度门禁与固定参考时间见[对齐基准](https://github.com/suozi44/versecut/blob/main/evals/alignment/benchmark.v1.json)。

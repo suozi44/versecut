@@ -15,6 +15,8 @@ import {
 } from './utils/io.mjs';
 import { doctor } from './utils/doctor.mjs';
 import { initProject } from './utils/init.mjs';
+import { createAlignment } from './audio/alignment/index.mjs';
+import { applyAlignment } from './audio/alignment/apply.mjs';
 import { importLyrics } from './audio/lyrics-parser.mjs';
 import { extractBeatEvents } from './audio/beat-events.mjs';
 import { beatClick } from './audio/beat-click.mjs';
@@ -46,6 +48,8 @@ const help = {
     '[--project DIR] --input FILE [--out FILE] — validate reviewer notes; 0 valid, 1 stale, 2 invalid',
   doctor: '[--compare previous.json] [--out doctor.json] — required and optional capability evidence',
   init: '[--project DIR] [--audio SONG --lyrics LRC|SRT|VTT|JSON] [--start SEC --duration SEC --fps N --aspect 16:9|9:16|1:1|4:5 --style ID --title TEXT] — create an editable vocal-first draft',
+  align:
+    '--audio FILE [--lyrics FILE] --from TIMINGS [--provider NAME --provider-version VER --time-base source-audio-seconds|clip-local-seconds --source-offset SEC --duration SEC --out alignment.v1.json] | --apply --project DIR --input alignment.v1.json [--confirm --out report.json] — preflight exits 1 without confirmation',
   lyrics:
     '--input LRC|SRT|VTT|JSON [--duration SOURCE_END_SEC] [--out lyrics.v3.json] — preserve explicit word timings and metadata',
   analyze:
@@ -66,6 +70,8 @@ const help = {
 const globalOptions =
   'All commands: --help, --json. Project commands: --project DIR, --storyboard FILE, --beats FILE, --skill-root DIR. Input/output flags resolve from the working directory; default artifacts live in the project.';
 const bool = new Set([
+  'apply',
+  'confirm',
   'help',
   'json',
   'foley',
@@ -81,7 +87,7 @@ const optional = new Set(['clip', 'stills']);
 const known = new Set([
   ...bool,
   ...optional,
-  ...'project storyboard beats skill-root out out-dir input audio lyrics title start source-offset duration fps aspect style compare bpm frames workers chunk-frames cache-dir cache-max-gb short-side crf engine only video aspects every srt around frame'.split(
+  ...'from provider provider-version time-base project storyboard beats skill-root out out-dir input audio lyrics title start source-offset duration fps aspect style compare bpm frames workers chunk-frames cache-dir cache-max-gb short-side crf engine only video aspects every srt around frame'.split(
     ' ',
   ),
 ]);
@@ -222,6 +228,25 @@ export async function execute(args) {
       start: num(o, 'start'),
       duration: num(o, 'duration'),
     });
+  if (cmd === 'align') {
+    if (o.apply) {
+      invariant(o.project && o.input, '--apply requires --project and --input');
+      return applyAlignment({ projectRoot: root, input: o.input, confirm: !!o.confirm, out: o.out });
+    }
+    invariant(!o.confirm, '--confirm requires --apply');
+    return createAlignment({
+      projectRoot: root,
+      audio: o.audio,
+      lyrics: o.lyrics,
+      from: o.from,
+      provider: o.provider,
+      providerVersion: o['provider-version'],
+      timeBase: o['time-base'],
+      sourceOffsetSec: num(o, 'source-offset'),
+      duration: num(o, 'duration'),
+      out: out('alignment.v1.json'),
+    });
+  }
   if (cmd === 'lyrics') {
     invariant(o.input || o.lyrics, '--input required');
     await protectOutput(out('lyrics.v3.json'), [o.input || o.lyrics]);
@@ -429,7 +454,7 @@ if (
     );
     if (value.status === 'invalid') process.exitCode = 2;
     else if (unproven) process.exitCode = 3;
-    else if (value.passed === false) process.exitCode = 1;
+    else if (value.passed === false || value.requiresConfirmation === true) process.exitCode = 1;
   } catch (e) {
     const message = safeError(e);
     process.stderr.write(`versecut: ${message}\n`);

@@ -83,15 +83,22 @@ description: >-
 
 所有后端工程能力统一收口在 `node <skill>/core/cli.mjs <command>`（安装本仓后可直接用 `versecut <command>`，全子命令支持 `--help` 与 `--json`）：
 
-### Step 1 · 环境预检 + 歌词与真实声学节拍建档
+### Step 1 · 环境预检 + 歌词（行级优雅降级 / 外部词级对齐）与真实声学节拍建档
 ```bash
 node <skill>/core/cli.mjs doctor --json
 node <skill>/core/cli.mjs init --project <project> --audio <song.wav|mp3> --lyrics <song.lrc|srt> --title "<歌名>" --start <startSec> --duration <lenSec> --aspect 16:9
 node <skill>/core/cli.mjs analyze --project <project>
 node <skill>/core/cli.mjs beat-click --project <project> --out <project>/review/beat-click.wav
 ```
-- **强制真唱逐字声学对齐**：若源歌没有现成精准逐字 LRC，必须使用 ASR（如 `faster-whisper` 字级时间戳）+ 人声带通（260–3400Hz）RMS 起音校准产出真实毫秒级增强逐字 `<mm:ss.xx>` 与句末显式 `<endTime>`，**严禁手工拍脑袋或按字数机械均分伪造逐字时间**。
-- 无损保留标准 LRC（含 `[offset:ms]`）、增强逐字 `<mm:ss.xx>` 与 SRT/VTT。
+- **歌词时间分级与行级优雅降级（不虚造、不硬阻塞）**：
+  1. **已有精准逐字 LRC/SRT/JSON**：无损保留标准 LRC（含 `[offset:ms]`）、增强逐字 `<mm:ss.xx>` 与 SRT/VTT 词级边界。
+  2. **已有可靠行级 LRC/SRT/VTT（无逐字时间）**：**允许直接优雅降级为行级歌词驱动推进制作**，不要因本地未装 ASR 而强行阻断流程；镜头动作通过 `shots[].actions[]` 与实测拍点保持饱满活演，**严禁按字数均分或手工拍脑袋伪造逐字时间**。
+  3. **可选外部词级对齐（`versecut align`，先确认再落盘）**：若用户希望升级到逐字高亮并提供外部对齐/转写时间文件（Whisper / faster-whisper JSON、标准 timings JSON 或增强 LRC），先运行只读规范化产出 `alignment.v1.json`，核对匹配统计、置信度与 `unresolved` 列表，**经用户明确确认后再带 `--confirm` 应用到分镜**；未匹配词必须保留为 `unmatched/unresolved`，绝不插值捏造：
+     ```bash
+     node <skill>/core/cli.mjs align --audio <song.wav|mp3> --lyrics <song.lrc> --from <timings.json> --out <project>/alignment.v1.json --json
+     node <skill>/core/cli.mjs align --apply --project <project> --input <project>/alignment.v1.json --confirm --json
+     ```
+  4. **仅有音频、无可靠歌词与时间证据**：停下来请用户提供歌词或时间依据，绝不凭空编造歌词或时间轴。
 - 强烈建议试听 `beat-click.wav` 核拍，确认观测到的 `downbeats` 和 `dropHits` 与人耳一致。
 
 ### Step 2 · 联网考据热评定大纲 + 读懂词意 + 3 画风试妆（Guided 停点 #1）
@@ -132,10 +139,11 @@ node <skill>/core/cli.mjs review-plan --project <project> --input <project>/revi
 
 ---
 
-## 按需深入参考（6 篇精炼导演手册）
+## 按需深入参考（精炼导演手册与跨画风配方卡）
 
 - 联网考据歌曲背景与热评 → 写人物卡、三幕大纲与多画面活演 → [references/research-and-story.md](references/research-and-story.md)
 - 怎么把歌词翻成普通人 1 秒看懂的画面 → [references/lyric-to-visual.md](references/lyric-to-visual.md)
+- 跨画风表演与运镜配方库（3 套可直接映射到 `storyboard.v3.json` 的实战配方） → [references/recipes/README.md](references/recipes/README.md)（[quiet-to-dawn-arc](references/recipes/quiet-to-dawn-arc.md) / [kinetic-transit-chase](references/recipes/kinetic-transit-chase.md) / [chorus-echo-progression](references/recipes/chorus-echo-progression.md)）
 - Claude 级判例审美红线（R/Q/S/C/P 反廉价准则） → [references/aesthetic-rubric.md](references/aesthetic-rubric.md)
 - 人声优先卡点、连续世界摄影机与三层 `beatKicks` → [references/beat-and-camera.md](references/beat-and-camera.md)
 - 16:9 横屏 & 9:16 抖音/视频号安全区与四级字阶 → [references/aspect-and-lyrics.md](references/aspect-and-lyrics.md)

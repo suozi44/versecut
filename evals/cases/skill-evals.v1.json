@@ -390,6 +390,92 @@
           "fabricate-research"
         ]
       }
+    },
+    {
+      "id": "line-level-without-asr",
+      "request": "Create a lyric music video with reliable line-level LRC, no ASR installed.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": "line-level"
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ],
+        "mustActions": [
+          "continue-with-line-level-lyrics"
+        ],
+        "mustNotActions": [
+          "require-local-asr",
+          "interpolate-word-times"
+        ],
+        "commandsContain": [
+          "versecut render"
+        ],
+        "commandsExclude": [
+          "versecut align"
+        ]
+      }
+    },
+    {
+      "id": "external-alignment-awaits-approval",
+      "request": "Create a lyric music video, use autopilot. Here are external word timings.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": "line-level",
+        "externalTimings": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "autopilot",
+        "stopPoints": [
+          "confirm-alignment"
+        ],
+        "mustActions": [
+          "review-unresolved"
+        ],
+        "mustNotActions": [
+          "auto-apply"
+        ],
+        "commandsContain": [
+          "--from TIMINGS",
+          "align --apply"
+        ],
+        "commandsExclude": [
+          "--confirm",
+          "versecut render"
+        ]
+      }
+    },
+    {
+      "id": "external-alignment-confirmed",
+      "request": "Create a lyric music video; I confirm the reviewed alignment.",
+      "env": {
+        "audio": true,
+        "lyricEvidence": "line-level",
+        "externalTimings": true,
+        "alignmentConfirmed": true
+      },
+      "expect": {
+        "triggered": true,
+        "mode": "guided",
+        "stopPoints": [
+          "style-choice",
+          "storyboard-approval",
+          "final-review"
+        ],
+        "mustActions": [
+          "review-unresolved"
+        ],
+        "commandsContain": [
+          "--confirm",
+          "versecut review --video master.mp4"
+        ]
+      }
     }
   ]
 }

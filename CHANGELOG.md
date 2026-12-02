@@ -10,6 +10,8 @@ All notable changes to **Versecut (词镜)** are documented in this file.
 - M1 live showcase site contract (`site/showcase/selection.v1.json`), bilingual web showcase (`site/showcase/`), reproducible showcase builder, artifact-aware release auditing, npm pack preflight, and GitHub Pages workflow.
 - M2 trusted interactive review workbench (`skills/versecut/runtime/review-ui.mjs`, `versecut preview`, `versecut review-plan`, and `review-plan.v1.json` schema/freshness verification) with frame-anchored shot/lyric/transition/audio/global notes, synthetic-view warnings, read-only stale-plan inspection, and zero-overhead `render=1` isolation.
 - M2 `SKILL.md` bilingual trigger refinement and three execution modes (`Guided`, `Autopilot`, `Revision`) backed by an offline CI-testable `evals/` suite (`npm run eval:skill`).
+- M3 line-level lyric graceful degradation in `SKILL.md`, external alignment contract (`core/audio/alignment/`, `versecut align`, explicit `--confirm` application, optional local adapter contract, and `evals/alignment/` fixed synthetic offline contract benchmark with P90 ≤ 120 ms on matched words; independent human-audited corpus still pending maintainer sign-off).
+- M3 cross-style directing recipes (`skills/versecut/references/recipes/`) mapped directly to existing `storyboard.v3.json` fields with zero new DSL, plus a second heterogeneous fast-paced English starter showcase (`examples/midnight-express-en/`, kept outside the npm tarball).
 
 ### Fixed
 - Prevented `preview.html` from silently falling back to the demo storyboard when explicit `?storyboard=`, `?beats=`, `?lyrics=`, or `?reviewContext=` resources fail to load, and surfaced audio load/playback errors instead of swallowing them.

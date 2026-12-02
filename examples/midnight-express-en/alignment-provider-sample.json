@@ -1,0 +1,61 @@
+{
+  "provider": {
+    "name": "faster-whisper",
+    "version": "1.0.3"
+  },
+  "language": "en",
+  "segments": [
+    {
+      "id": 0,
+      "start": 0.15,
+      "end": 3.4,
+      "text": "Last train sparks on wet steel",
+      "words": [
+        { "word": " Last", "start": 0.15, "end": 0.66, "probability": 0.95 },
+        { "word": " train", "start": 0.68, "end": 1.2, "probability": 0.93 },
+        { "word": " sparks", "start": 1.22, "end": 1.78, "probability": 0.91 },
+        { "word": " on", "start": 1.8, "end": 2.22, "probability": 0.96 },
+        { "word": " wet", "start": 2.24, "end": 2.78, "probability": 0.89 },
+        { "word": " steel", "start": 2.8, "end": 3.4, "probability": 0.94 }
+      ]
+    },
+    {
+      "id": 1,
+      "start": 3.85,
+      "end": 7.1,
+      "text": "Lanterns blur down neon lanes",
+      "words": [
+        { "word": " Lanterns", "start": 3.85, "end": 4.52, "probability": 0.92 },
+        { "word": " blur", "start": 4.54, "end": 5.08, "probability": 0.54 },
+        { "word": " down", "start": 5.1, "end": 5.64, "probability": 0.91 },
+        { "word": " neon", "start": 5.66, "end": 6.38, "probability": 0.94 },
+        { "word": " lanes", "start": 6.4, "end": 7.1, "probability": 0.93 }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 7.6,
+      "end": 10.85,
+      "text": "Break the chase dawn",
+      "words": [
+        { "word": " Break", "start": 7.6, "end": 8.15, "probability": 0.95 },
+        { "word": " the", "start": 8.18, "end": 8.62, "probability": 0.9 },
+        { "word": " chase", "start": 9.55, "end": 10.18, "probability": 0.93 },
+        { "word": " dawn", "start": 10.2, "end": 10.85, "probability": 0.96 }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 11.35,
+      "end": 14.65,
+      "text": "First light waits beyond rail",
+      "words": [
+        { "word": " First", "start": 11.35, "end": 11.96, "probability": 0.94 },
+        { "word": " light", "start": 11.98, "end": 12.6, "probability": 0.95 },
+        { "word": " waits", "start": 12.62, "end": 13.26, "probability": 0.91 },
+        { "word": " beyond", "start": 13.28, "end": 13.96, "probability": 0.9 },
+        { "word": " rail", "start": 13.98, "end": 14.65, "probability": 0.94 }
+      ]
+    }
+  ]
+}

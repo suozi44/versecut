@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "method": "Fixed synthetic reference cue sheets (source-audio seconds), not independently human-listening-verified, live ASR, or a population accuracy claim. Candidates are separate, deliberately imperfect provider transcripts. Gold tuples: authored token, reference onset or null, optional exact held end. Test absolute matched onset errors only after checking every gold status.",
+  "cases": [
+    { "id": "non-zero-start", "offset": 4, "duration": 2, "timeBase": "clip-local-seconds",
+      "rows": [["c1",4.2,5.8,"North-bound train!"]], "candidates": [[" NORTH",0.23,0.56],["bound",0.57,0.93],["TRAIN",1.02,1.7]],
+      "gold": [[["North-bound",4.21],["train!",4.97]]] },
+    { "id": "repeated-chorus", "duration": 8, "rows": [["r1",0.5,2.4,"Ride on"],["r2",5.2,7.5,"Ride on"]],
+      "candidates": [["Ride",0.61,1.12],["on",1.31,2.28],["Ride",5.26,6.1],["on",6.32,7.38]],
+      "gold": [[["Ride",0.56],["on",1.28]],[["Ride",5.29],["on",6.24]]] },
+    { "id": "held-vocal-notes", "duration": 5, "rows": [["h",0.25,4.6,"Stay here"]],
+      "candidates": [["stay",0.32,3.68],["here",3.77,4.52]], "gold": [[["Stay",0.30,3.68],["here",3.8]]] },
+    { "id": "instrumental-gap", "duration": 8, "rows": [["g1",0.2,1.4,"Wake"],["g2",6.15,7.7,"Again"]],
+      "candidates": [["Wake",0.27,1.3],["Again",3.6,4.3],["crowd",5.3,5.7],["Again",6.24,7.53]],
+      "gold": [[["Wake",0.24]],[["Again",6.19]]] },
+    { "id": "missing-words", "duration": 5, "rows": [["m",0.3,2.8,"Run past the lights"],["m2",3,4.5,"Fly"]],
+      "candidates": [["Run",0.36,0.72],["the",1.42,1.76],["lights",2.01,2.67],["Fly",3.09,null]],
+      "gold": [[["Run",0.34],["past",null],["the",1.39],["lights",1.93]],[["Fly",null]]] },
+    { "id": "provider-failure", "input": {"segments":[{"text":"No word evidence"}]}, "error": "no word timestamps" }
+  ]
+}

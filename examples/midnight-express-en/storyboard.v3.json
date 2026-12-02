@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "title": "Midnight Express · Fast English Narrative (16:9)",
+  "aspect": "16:9",
+  "fps": 30,
+  "range": {
+    "startSec": 0,
+    "endSec": 16
+  },
+  "audio": {
+    "path": "audio/midnight-express.ogg",
+    "sha256": "48b1e4b69f624bcd0589eff49a7208445e4708da7765c80e665e5724a181c4db",
+    "durationSec": 16,
+    "sourceOffsetSec": 0,
+    "license": "Original English lyrics and 128 BPM synthesized vocal/rhythm master created for Versecut (MIT / CC0)."
+  },
+  "style": {
+    "decision": "adopt",
+    "styleId": "risograph-zine",
+    "overrides": {}
+  },
+  "lyrics": [
+    {
+      "id": "L001",
+      "startSec": 0.15,
+      "endSec": 3.4,
+      "text": "Last train sparks on wet steel",
+      "plainMeaning": "Traveler sprints along the rain-slick platform toward the night train.",
+      "emotion": "urgency",
+      "tier": "l1"
+    },
+    {
+      "id": "L002",
+      "startSec": 3.85,
+      "endSec": 7.1,
+      "text": "Lanterns blur down neon lanes",
+      "plainMeaning": "Striding faster down glowing side streets as the pulse tightens.",
+      "emotion": "momentum",
+      "tier": "turn"
+    },
+    {
+      "id": "L003",
+      "startSec": 7.6,
+      "endSec": 10.85,
+      "text": "Break the night, chase dawn",
+      "plainMeaning": "Bursting onto the rooftop as golden morning wind tears open the dark.",
+      "emotion": "breakthrough",
+      "tier": "hero"
+    },
+    {
+      "id": "L004",
+      "startSec": 11.35,
+      "endSec": 14.65,
+      "text": "First light waits beyond rail",
+      "plainMeaning": "Arriving in calm morning light at the edge of the open horizon.",
+      "emotion": "arrival",
+      "tier": "poem"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "startSec": 0,
+      "endSec": 3.75,
+      "styleId": "risograph-zine",
+      "lyricIds": ["L001"],
+      "framing": "wide",
+      "sceneType": "station-train",
+      "hero": {
+        "subject": "night courier",
+        "action": "sprints across the rain-slick station platform holding a ticket",
+        "props": ["train", "ticket", "rail"]
+      },
+      "actions": [
+        { "atSec": 0.15, "lyricId": "L001", "kind": "stride", "durSec": 0.65 }
+      ],
+      "paletteMood": "cold",
+      "beatAnchorSec": 0.01,
+      "transitionOut": {
+        "type": "paper-tear",
+        "durSec": 0.18,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S2",
+      "startSec": 3.75,
+      "endSec": 7.5,
+      "styleId": "collage-stopmotion",
+      "lyricIds": ["L002"],
+      "framing": "medium",
+      "sceneType": "alley-lantern",
+      "hero": {
+        "subject": "night courier",
+        "action": "swings a warm lantern while accelerating down glowing neon alleys",
+        "props": ["lantern", "streetlamp", "neon"]
+      },
+      "actions": [
+        { "atSec": 3.85, "lyricId": "L002", "kind": "turn", "durSec": 0.65 }
+      ],
+      "paletteMood": "dusk",
+      "beatAnchorSec": 3.75,
+      "transitionOut": {
+        "type": "watercolor-bloom",
+        "durSec": 0.18,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S3",
+      "startSec": 7.5,
+      "endSec": 11.25,
+      "styleId": "one-line-kinetic",
+      "lyricIds": ["L003"],
+      "framing": "closeup",
+      "sceneType": "rooftop-dawn",
+      "hero": {
+        "subject": "night courier",
+        "action": "leaps onto the rooftop and raises both arms as dawn light surges",
+        "props": ["dawn", "wind", "spark"]
+      },
+      "actions": [
+        { "atSec": 7.6, "lyricId": "L003", "kind": "leap", "durSec": 0.7 }
+      ],
+      "paletteMood": "climax",
+      "beatAnchorSec": 7.5,
+      "transitionOut": {
+        "type": "light-leak",
+        "durSec": 0.18,
+        "align": "center"
+      }
+    },
+    {
+      "id": "S4",
+      "startSec": 11.25,
+      "endSec": 16,
+      "styleId": "starlight-noir",
+      "lyricIds": ["L004"],
+      "framing": "wide",
+      "sceneType": "starlight-horizon",
+      "hero": {
+        "subject": "night courier",
+        "action": "pauses overlooking the open horizon as first light settles",
+        "props": ["horizon", "stars"]
+      },
+      "actions": [
+        { "atSec": 11.35, "lyricId": "L004", "kind": "breathe", "durSec": 0.8 }
+      ],
+      "paletteMood": "warm",
+      "beatAnchorSec": 11.25,
+      "transitionOut": {
+        "type": "cut",
+        "durSec": 0
+      }
+    }
+  ],
+  "cameraKeys": [
+    { "t": 0, "x": 946, "y": 534, "z": 1.06, "type": "PUSH" },
+    { "t": 3.75, "x": 976, "y": 530, "z": 1.11, "type": "TRACK" },
+    { "t": 7.5, "x": 960, "y": 524, "z": 1.16, "type": "PUNCH", "punchAmp": 0.024, "punchDur": 0.36 },
+    { "t": 11.25, "x": 952, "y": 532, "z": 1.1, "type": "PULL_BACK" },
+    { "t": 16, "x": 960, "y": 540, "z": 1.04, "type": "PULL_BACK" }
+  ],
+  "optionalFoley": []
+}
