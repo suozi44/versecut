@@ -150,13 +150,19 @@ node skills/versecut/core/cli.mjs lint    --project skills/versecut/showcase/rai
 node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rainy-window-song --frame 78 --out-dir work/gallery
 ```
 
-### 3. 可选：导出独立可编辑 Remotion 工程
+### 3. 可选：导出独立可编辑 Remotion 工程或通用 NLE 剪辑交接套件
 
-如果你想在 Remotion Studio 里继续拖拽精修时间轴，一条命令即可导出复用同一套 6 层舞台与 11 大画风的独立工程：
+如果你想在 Remotion Studio 精修，或在 **Premiere Pro / 达芬奇 / Final Cut Pro / 剪映** 中继续调色混音，一条命令即可导出独立工程或便携校验的 `edit-kit`（无字幕纯画面 + 无损干声原唱 WAV + 可选独立拟音轨 + 同步 SRT + 镜头表 + SHA-256 清单）：
 
 ```bash
+# 导出可编辑 Remotion 工程
 node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --engine remotion --export-only --out-dir work/remotion-studio
+
+# 导出通用 NLE 交接套件（无字幕纯画面 + 干声 WAV + 同步 SRT + 镜头表）
+node skills/versecut/core/cli.mjs export --project skills/versecut/showcase/rainy-window-song --format edit-kit --out-dir work/nle-edit-kit --json
 ```
+
+如需在支持 MCP 的宿主中以安全工具方式调用，可使用零依赖薄本地 stdio MCP 适配层 [`adapters/mcp/`](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md)。
 
 ---
 
@@ -168,6 +174,7 @@ npm test
 ```
 
 - [English README](README.md) · [Agent 自动安装指南 (llms.txt)](https://github.com/suozi44/versecut/blob/main/llms.txt) · [起步指南 (GETTING-STARTED.md)](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md)
+- [通用 NLE 剪辑交接指南 (nle-handoff.md)](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md) · [薄本地 MCP 适配层 (adapters/mcp/)](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md)
 - [导演 Skill 总入口 (skills/versecut/SKILL.md)](skills/versecut/SKILL.md) · [后端 CLI 与契约文档 (skills/versecut/core/README.md)](skills/versecut/core/README.md)
 - [长期演进路线图 (ROADMAP.md)](https://github.com/suozi44/versecut/blob/main/ROADMAP.md) · [安全与本机影响说明 (SECURITY.md)](https://github.com/suozi44/versecut/blob/main/SECURITY.md) · [更新日志 (CHANGELOG.md)](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) · [参与贡献 (CONTRIBUTING.md)](https://github.com/suozi44/versecut/blob/main/CONTRIBUTING.md) · [维护指南 (MAINTENANCE.md)](https://github.com/suozi44/versecut/blob/main/MAINTENANCE.md)
 

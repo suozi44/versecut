@@ -33,6 +33,7 @@ import {
   skillDefault,
 } from './render/project.mjs';
 import { renderStills, renderVideo } from './render/chunk-renderer.mjs';
+import { exportEditKit } from './export/edit-kit.mjs';
 import { renderRemotion } from './render/remotion.mjs';
 import { buildGallery } from './render/gallery-builder.mjs';
 import { lintCamera } from './gates/camera-lint.mjs';
@@ -59,7 +60,9 @@ const help = {
   validate: '[--project DIR] [--storyboard FILE --beats FILE] — verify schema, actual audio and binding',
   stills: '[--frames 0,15,30] [--out-dir DIR] [--aspect 9:16 --style ID] — native stage PNGs',
   render:
-    '[--out FILE] [--workers N --chunk-frames N --cache-dir DIR --cache-max-gb GB --force-unlock --verify-frames --short-side PX --crf N] [--clip [START:END]] [--stills [0,15]] [--foley | --picture-only] [--engine cdp|remotion --export-only --out-dir DIR] — checked, resumable movie; preview 540p',
+    '[--out FILE] [--workers N --chunk-frames N --cache-dir DIR --cache-max-gb GB --force-unlock --verify-frames --short-side PX --crf N] [--clip [START:END]] [--stills [0,15]] [--foley | --picture-only] [--no-subtitles] [--engine cdp|remotion --export-only --out-dir DIR] — checked, resumable movie; preview 540p',
+  export:
+    '--project DIR --format edit-kit --out-dir DIR [--clip START:END --aspect ASPECT --foley --workers N --short-side PX --cache-dir DIR] — clean picture, dry WAV, optional stem, SRT and shot sheet',
   mix: '[--foley] [--out master.wav | --video picture.mp4 --out final.mp4] — original clip, opt-in organic foley with vocal-band protection',
   lint: '[--only camera,sync,layout,rhythm] [--video FILE] [--aspects 16:9,9:16 --every SEC] [--strict] [--out report.json] — no video: camera/sync/layout only; AAC not proven',
   review:
@@ -67,6 +70,66 @@ const help = {
   gallery:
     '[--frame N] [--out-dir DIR] — 11 full-resolution stills, square crops, comparison PNG and offline HTML',
 };
+// The safe, machine-callable subset of CLI modes. Adapters may narrow path access,
+// but do not own command names, flags, fixed modes or argument schemas.
+const str = { type: 'string', minLength: 1 },
+  numArg = { type: 'number' };
+const local = (access) => ({ ...str, access });
+const project = local('directory'),
+  file = local('file');
+function descriptor(mode, command, description, properties, required = [], fixed = {}) {
+  return { name: 'versecut_' + mode, command, description, properties, required, fixed };
+}
+export const commandDescriptors = [
+  descriptor('doctor', 'doctor', 'Inspect local Node, media tools, browser and fonts.', { project }),
+  descriptor('validate', 'validate', 'Verify the storyboard, beats and actual source audio.', { project }),
+  descriptor(
+    'review_plan_check',
+    'review-plan',
+    'Check review notes and their source identities.',
+    { project, input: file },
+    ['input'],
+  ),
+  descriptor(
+    'align_normalize',
+    'align',
+    'Write a new alignment.v1.json without applying it to the storyboard.',
+    {
+      project,
+      audio: file,
+      from: file,
+      lyrics: file,
+      provider: str,
+      'provider-version': str,
+      'time-base': { ...str, enum: ['source-audio-seconds', 'clip-local-seconds'] },
+      'source-offset': numArg,
+      duration: numArg,
+    },
+    ['audio', 'from'],
+  ),
+  descriptor(
+    'lint_preflight',
+    'lint',
+    'Run camera, sync and layout gates; include encoded-video checks when video is supplied.',
+    { project, video: file },
+  ),
+  descriptor(
+    'export_edit_kit',
+    'export',
+    'Export a clean edit-kit to a new workspace directory.',
+    {
+      project,
+      'out-dir': local('new-directory'),
+      clip: str,
+      aspect: { ...str, enum: ['16:9', '9:16', '1:1', '4:5'] },
+      foley: { type: 'boolean' },
+      workers: { type: 'integer', minimum: 1, maximum: 16 },
+      'short-side': { type: 'integer', minimum: 2, maximum: 4320 },
+    },
+    ['out-dir'],
+    { format: 'edit-kit' },
+  ),
+];
 const globalOptions =
   'All commands: --help, --json. Project commands: --project DIR, --storyboard FILE, --beats FILE, --skill-root DIR. Input/output flags resolve from the working directory; default artifacts live in the project.';
 const bool = new Set([
@@ -79,6 +142,7 @@ const bool = new Set([
   'grid',
   'export-only',
   'picture-only',
+  'no-subtitles',
   'force-unlock',
   'verify-frames',
   'strict',
@@ -87,7 +151,7 @@ const optional = new Set(['clip', 'stills']);
 const known = new Set([
   ...bool,
   ...optional,
-  ...'from provider provider-version time-base project storyboard beats skill-root out out-dir input audio lyrics title start source-offset duration fps aspect style compare bpm frames workers chunk-frames cache-dir cache-max-gb short-side crf engine only video aspects every srt around frame'.split(
+  ...'format from provider provider-version time-base project storyboard beats skill-root out out-dir input audio lyrics title start source-offset duration fps aspect style compare bpm frames workers chunk-frames cache-dir cache-max-gb short-side crf engine only video aspects every srt around frame'.split(
     ' ',
   ),
 ]);
@@ -304,6 +368,16 @@ export async function execute(args) {
       around: csv(o.around) ?? [],
     });
   }
+  if (cmd === 'export') {
+    invariant(o.format === 'edit-kit' && common.outDir, '--format edit-kit and --out-dir required');
+    invariant(o.clip !== true, 'Use --clip START:END');
+    return exportEditKit({
+      ...common,
+      clip: o.clip,
+      shortSide: num(o, 'short-side'),
+      cacheDir: o['cache-dir'],
+    });
+  }
   if (cmd === 'render' && !o.stills) {
     const engine = o.engine ?? 'cdp';
     invariant(['remotion', 'cdp'].includes(engine), 'Unknown render engine');
@@ -311,6 +385,7 @@ export async function execute(args) {
       for (const k of [
         'clip',
         'picture-only',
+        'no-subtitles',
         'short-side',
         'cache-dir',
         'chunk-frames',
@@ -326,6 +401,7 @@ export async function execute(args) {
     return renderVideo({
       ...common,
       pictureOnly: o['picture-only'],
+      noSubtitles: o['no-subtitles'],
       clip: o.clip,
       shortSide: num(o, 'short-side'),
       crf: num(o, 'crf'),
@@ -339,6 +415,7 @@ export async function execute(args) {
   if (cmd === 'stills' || (cmd === 'render' && o.stills))
     return renderStills({
       ...common,
+      noSubtitles: o['no-subtitles'],
       frames: csv(o.frames ?? (o.stills === true ? undefined : o.stills))?.map(Number),
     });
   if (cmd === 'gallery') return buildGallery({ ...common, frame: num(o, 'frame') });

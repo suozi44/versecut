@@ -332,7 +332,9 @@ export async function renderVideo(opts = {}) {
       return [k, st.size, st.mtimeMs];
     }),
   );
+  const noSubtitles = Boolean(opts.noSubtitles);
   const key = await cacheKey(p, {
+    noSubtitles,
     aspect,
     styleId: opts.styleId ?? p.board.style.styleId,
     fps,
@@ -389,7 +391,7 @@ export async function renderVideo(opts = {}) {
     await append({ event: 'start', first, end, resumed });
     if (pending.length) {
       server = await startStageServer(p);
-      const base = stageOptions(p, server, { ...opts, aspect }),
+      const base = stageOptions(p, server, { ...opts, aspect, noSubtitles }),
         n = Math.min(workers, pending.length);
       // Constant-size, per-chunk atomic checkpoints; append-only journal never rewrites earlier frames.
       const onDone = async ({ job, bytes }) => {

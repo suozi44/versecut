@@ -764,6 +764,7 @@
     const qs = new URLSearchParams(location.search);
     const renderMode = qs.has("render") && qs.get("render") !== "0";
     const showSafeGuides = qs.get("guides") === "1";
+    const showSubtitles = qs.get("subtitles") !== "0";
 
     const sbUrl = qs.get("storyboard");
     const beatsUrl = qs.get("beats");
@@ -947,6 +948,7 @@
           fps: initialFps,
           renderMode,
           showSafeGuides,
+          showSubtitles,
         });
 
         await api.ready();
@@ -1129,6 +1131,7 @@
               fps: initialFps,
               renderMode: false,
               showSafeGuides: guidesOn,
+              showSubtitles,
             });
             await api.ready();
             aspectSelect.value = api.getMeta().aspect;

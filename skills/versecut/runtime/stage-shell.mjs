@@ -179,6 +179,7 @@ export function mountMvStage({
   fps = null,
   renderMode = false,
   showSafeGuides = false,
+  showSubtitles = true,
 } = {}) {
   const resolvedAspect = aspect || storyboard?.aspect || "16:9";
   const resolvedFps = Math.max(12, Math.min(60, Number(fps || storyboard?.fps || 30)));
@@ -640,13 +641,17 @@ export function mountMvStage({
 
     const lyricPack = chromePack;
     const lyricShot = isTransitionActive && tr.outgoingWeight > 0.5 ? tr.fromShot : liveShot;
-    renderLyricsLayer(subLayer, {
-      lyrics: storyboard?.lyrics || [],
-      tSec: storySec,
-      shot: lyricShot,
-      stylePack: lyricPack,
-      geometry,
-    });
+    if (showSubtitles) {
+      renderLyricsLayer(subLayer, {
+        lyrics: storyboard?.lyrics || [],
+        tSec: storySec,
+        shot: lyricShot,
+        stylePack: lyricPack,
+        geometry,
+      });
+    } else if (subLayer.childNodes.length) {
+      subLayer.textContent = "";
+    }
     // Force deterministic synchronous style/layout flush before screenshot capture
     void stageEl.offsetWidth;
   }

@@ -1,0 +1,39 @@
+name: Publish npm
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type publish to release the checked-out package
+        type: string
+        required: true
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'release' || inputs.confirm == 'publish'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - run: |
+          npm test
+          npm run verify:npm-pack -- --install-check
+          npm run audit:release
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          MV_BROWSER_NO_SANDBOX: '1'
+      - run: npm publish --provenance --access public

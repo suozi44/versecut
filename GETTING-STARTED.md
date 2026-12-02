@@ -119,4 +119,32 @@ node skills/versecut/core/cli.mjs render \
   --out-dir work/my-mv-remotion
 ```
 
+---
+
+## 5. Exporting a Universal NLE Edit Kit (`--format edit-kit`)
+
+Need to continue editing in **Premiere Pro**, **DaVinci Resolve**, **Final Cut Pro**, or **Jianying / CapCut**? Export a portable, checksummed handoff folder with a clean subtitle-free video plate, lossless dry vocal WAV, optional isolated foley stem, synchronized SRT, and shot sheet:
+
+```bash
+node skills/versecut/core/cli.mjs export \
+  --project work/my-mv \
+  --format edit-kit \
+  --out-dir work/my-mv-edit-kit \
+  --json
+```
+
+See [docs/nle-handoff.md](docs/nle-handoff.md) for track import steps and portability guarantees.
+
+---
+
+## 6. Optional Thin Local MCP Adapter
+
+To expose Versecut's safe verification and export commands over standard **stdio JSON-RPC 2.0 MCP** (zero extra npm dependencies, workspace-confined paths):
+
+```bash
+node adapters/mcp/server.mjs --workspace /path/to/your/workspace
+```
+
+See [adapters/mcp/README.md](adapters/mcp/README.md) for host configuration snippets and tool boundaries.
+
 Inside `work/my-mv-remotion/`, install the optional React/Remotion packages and run `npm run studio` or `npm run render`.

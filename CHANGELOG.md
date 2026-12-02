@@ -12,6 +12,9 @@ All notable changes to **Versecut (词镜)** are documented in this file.
 - M2 `SKILL.md` bilingual trigger refinement and three execution modes (`Guided`, `Autopilot`, `Revision`) backed by an offline CI-testable `evals/` suite (`npm run eval:skill`).
 - M3 line-level lyric graceful degradation in `SKILL.md`, external alignment contract (`core/audio/alignment/`, `versecut align`, explicit `--confirm` application, optional local adapter contract, and `evals/alignment/` fixed synthetic offline contract benchmark with P90 ≤ 120 ms on matched words; independent human-audited corpus still pending maintainer sign-off).
 - M3 cross-style directing recipes (`skills/versecut/references/recipes/`) mapped directly to existing `storyboard.v3.json` fields with zero new DSL, plus a second heterogeneous fast-paced English starter showcase (`examples/midnight-express-en/`, kept outside the npm tarball).
+- M4 npm distribution hardening (`scripts/verify-npm-pack.mjs --install-check` with real tarball install across spaces/CJK paths and `≤ 9 MB` budget, plus maintainer-gated OIDC `.github/workflows/publish-npm.yml`).
+- M4 universal NLE handoff kit (`versecut export --format edit-kit` + explicit `--no-subtitles` clean video plate switch separate from `--picture-only`, lossless dry-vocal WAV, optional isolated foley stem, synchronized SRT, shot sheet, portable SHA-256 manifest, and [docs/nle-handoff.md](docs/nle-handoff.md)).
+- M4 zero-dependency thin local stdio MCP adapter (`adapters/mcp/`) derived from the single CLI command descriptor with workspace path confinement, plus static multi-host manifests (`.cursor-plugin/plugin.json`, `gemini-extension.json`).
 
 ### Fixed
 - Prevented `preview.html` from silently falling back to the demo storyboard when explicit `?storyboard=`, `?beats=`, `?lyrics=`, or `?reviewContext=` resources fail to load, and surfaced audio load/playback errors instead of swallowing them.

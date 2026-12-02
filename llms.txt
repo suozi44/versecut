@@ -12,17 +12,22 @@ If you are an AI agent asked to install Versecut, follow only the steps below. T
 
 1. Confirm scope with the user:
    - Scope: global user skills directory (default) or current project only.
-   - Target host(s): `codex`, `claude-code`, or manual local checkout.
+   - Target host(s): `codex`, `claude-code`, `cursor`, `gemini-cli`, or manual local checkout.
+   - Note: `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` are the primary manifests; `.cursor-plugin/plugin.json` and `gemini-extension.json` are schema-checked static manifests pointing to `./skills/versecut` (verify live host import behavior on the target machine).
 
 2. Check Node.js version (`node -v`):
    - **If Node.js `>= 22.20.0`**, you may install via the `skills` CLI:
      - Codex: `npx skills add suozi44/versecut --skill versecut -g -a codex`
      - Claude Code: `npx skills add suozi44/versecut --skill versecut -g -a claude-code`
-   - **If Node.js is `18.x`–`20.x`** (or offline), clone the repository and copy the standalone `skills/versecut/` directory into the confirmed skill path (`~/.codex/skills/versecut` or `~/.claude/skills/versecut`). Do not overwrite unmanaged files without asking.
+   - **If Node.js is `18.x`–`20.x`** (or offline), clone the repository and copy the standalone `skills/versecut/` directory into the confirmed skill path (`~/.codex/skills/versecut` or `~/.claude/skills/versecut`), or install the zero-dependency package locally (`npm pack` / `npm install`). Do not overwrite unmanaged files without asking.
 
 3. Verify the installed skill with `doctor`:
    - `node <installed-versecut-dir>/core/cli.mjs doctor --json`
    - Report Node, FFmpeg/FFprobe, Chromium/Edge, and CJK font readiness honestly. Never claim ready if a required prerequisite is missing.
+
+4. Optional thin local stdio MCP adapter (only when the user explicitly requests MCP tools):
+   - Command: `node <repo>/adapters/mcp/server.mjs --workspace <confirmed-workspace-dir>`
+   - Exposes a minimal safe, workspace-confined toolset derived from the single CLI contract (`stdout` strictly JSON-RPC 2.0, logs on `stderr`).
 
 If the user only asked to install Versecut, stop here.
 
@@ -38,5 +43,7 @@ If the user only asked to install Versecut, stop here.
 - [Getting Started](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md)
 - [Director Skill Entry (`SKILL.md`)](https://github.com/suozi44/versecut/blob/main/skills/versecut/SKILL.md)
 - [Core CLI & Contract Reference](https://github.com/suozi44/versecut/blob/main/skills/versecut/core/README.md)
+- [Universal NLE Handoff Guide (`edit-kit`)](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md)
+- [Optional Local MCP Adapter (`adapters/mcp/`)](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md)
 - [Long-Term Roadmap](https://github.com/suozi44/versecut/blob/main/ROADMAP.md)
 - [Security & Local Footprint](https://github.com/suozi44/versecut/blob/main/SECURITY.md)

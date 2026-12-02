@@ -29,11 +29,14 @@
     "verify:showcase": "node tests/v3/verify-showcase.mjs",
     "doctor": "node skills/versecut/core/cli.mjs doctor",
     "build:showcase-site": "node scripts/build-showcase-site.mjs",
-    "verify:npm-pack": "node scripts/verify-npm-pack.mjs"
+    "verify:npm-pack": "node scripts/verify-npm-pack.mjs",
+    "verify:npm-install": "node scripts/verify-npm-pack.mjs --install-check"
   },
   "files": [
     "skills/versecut/",
     ".claude-plugin/",
-    ".codex-plugin/"
+    ".codex-plugin/",
+    ".cursor-plugin/",
+    "gemini-extension.json"
   ]
 }

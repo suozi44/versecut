@@ -256,7 +256,7 @@ export async function startStageServer(p) {
       if (guides) u.searchParams.set('guides', '1');
       return u.href;
     },
-    url({ aspect = p.board.aspect, styleId = p.board.style.styleId } = {}) {
+    url({ aspect = p.board.aspect, styleId = p.board.style.styleId, noSubtitles = false } = {}) {
       const u = new URL('/skill/runtime/preview.html', base);
       u.search = new URLSearchParams({
         render: '1',
@@ -267,6 +267,7 @@ export async function startStageServer(p) {
         beats: '/project/beat-events.v3.json',
         lyrics: '/project/lyrics.v3.json',
       }).toString();
+      if (noSubtitles === true) u.searchParams.set('subtitles', '0');
       return u.href;
     },
     async close() {

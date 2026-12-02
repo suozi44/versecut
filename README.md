@@ -148,13 +148,19 @@ node skills/versecut/core/cli.mjs lint    --project skills/versecut/showcase/rai
 node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rainy-window-song --frame 78 --out-dir work/gallery
 ```
 
-### 3. Optional Editable Remotion Export
+### 3. Optional Editable Remotion & Universal NLE Handoff
 
-Prefer editing the timeline in Remotion Studio? Export a self-contained React/Remotion project sharing the exact same 6-layer stage and 11 native styles — without forcing npm dependencies on the core runtime:
+Prefer editing the timeline in Remotion Studio or finishing inside Premiere Pro / DaVinci Resolve / Final Cut Pro / Jianying? Export either a self-contained React/Remotion project or a portable, checksummed NLE `edit-kit` (clean subtitle-free video plate + lossless dry vocal WAV + optional isolated foley stem + synchronized SRT + shot sheet):
 
 ```bash
+# Editable Remotion Studio project
 node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --engine remotion --export-only --out-dir work/remotion-studio
+
+# Portable NLE edit kit (clean video + dry vocal WAV + SRT + shot sheet + SHA-256 manifest)
+node skills/versecut/core/cli.mjs export --project skills/versecut/showcase/rainy-window-song --format edit-kit --out-dir work/nle-edit-kit --json
 ```
+
+For MCP-capable hosts, an optional zero-dependency local stdio MCP adapter lives in [`adapters/mcp/`](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md).
 
 ---
 
@@ -165,7 +171,7 @@ node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rain
   npm test
   ```
 - [简体中文完整文档 (README.zh-CN.md)](https://github.com/suozi44/versecut/blob/main/README.zh-CN.md) · [Agent Install (`llms.txt`)](https://github.com/suozi44/versecut/blob/main/llms.txt)
-- [Getting Started Guide](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md) · [Core CLI & Contract Reference](skills/versecut/core/README.md) · [Director Skill Entry](skills/versecut/SKILL.md)
+- [Getting Started Guide](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md) · [Universal NLE Handoff (`edit-kit`)](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md) · [Local MCP Adapter](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md) · [Core CLI & Contract Reference](skills/versecut/core/README.md) · [Director Skill Entry](skills/versecut/SKILL.md)
 - [Long-Term Roadmap (ROADMAP.md)](https://github.com/suozi44/versecut/blob/main/ROADMAP.md) · [Security & Local Footprint](https://github.com/suozi44/versecut/blob/main/SECURITY.md) · [Changelog](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) · [Contributing](https://github.com/suozi44/versecut/blob/main/CONTRIBUTING.md) · [Maintenance Guide](https://github.com/suozi44/versecut/blob/main/MAINTENANCE.md)
 
 ---

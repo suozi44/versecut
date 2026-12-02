@@ -95,3 +95,17 @@ versecut align --apply --project mv --input alignment.v1.json --confirm --json
 预检同时校验实际音频 SHA-256、片段边界、行 ID、原文和起止时间。成功预检**退出 1**，返回 `applied: false, requiresConfirmation: true`；审阅 `upgraded`、`lineLevel` 和候选的 `unresolved[]` 后，才可显式 `--confirm`。确认成功退出 0，其他错误拒绝写入。完整匹配的行写入 `words[]`；部分匹配或仅有行时间的行保留行级（移除这些行的旧词级标记），未出现在候选中的行不动。漏词、越界、倒序和无可靠结束时间都不插值：`unmatched` 的两端为 `null`。确认后先验证整份分镜再原子替换，绝不改动原声。
 
 [本地适配器](audio/alignment/local-adapter.mjs) 仅按调用方明确提供的可信可执行文件和 argv 读取 JSON stdout；核心不发现、不安装、不下载模型。工具失败不回退为成功。离线精度门禁与固定参考时间见[对齐基准](https://github.com/suozi44/versecut/blob/main/evals/alignment/benchmark.v1.json)。
+
+
+### 剪辑交接、npm 预检与本地 MCP
+
+```sh
+versecut export --project mv --format edit-kit --out-dir handoff --clip 0:2 --foley --json
+versecut render --project mv --no-subtitles --out clean-with-audio.mp4
+```
+
+原生 CDP 渲染默认保留字幕；`--no-subtitles` 只隐藏字幕，`--picture-only` 只去音轨。交接套件同时使用两者，导出 BT.709 H.264、无损干声、可选独立拟音、片段本地时钟的 SRT 和镜头表。拟音仅在显式 `--foley` 且片段内有事件时写入，不制造空轨。目标目录须新建或为空，不覆盖工程。移动后用 `manifest.v1.json` 的相对文件名和 SHA-256 验证完整性。参见[通用剪辑交接](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md)。
+
+在源码仓库运行 `npm run verify:npm-pack` 快速预检；追加 `-- --install-check` 则在含空格与中文的临时目录离线安装真实 tarball 并实跑双 bin 和 `doctor --json`。发布需配置 npm Trusted Publisher 以及 GitHub `npm-release` 环境的 required reviewers，工作流不会替维护者设置审批规则。
+
+[薄本地 MCP 适配层](https://github.com/suozi44/versecut/tree/main/adapters/mcp) 位于源码仓库、独立于技能包；无外部依赖，stdio 工具清单取自 CLI 描述符，只允许工作区内校验和受控产物写入。
