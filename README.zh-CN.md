@@ -35,7 +35,7 @@
 
 | 维度 | v2.0 旧版（已归档于 `archive/v2-legacy-9c2a544`） | **v3.0 Versecut（词镜）** |
 | :--- | :--- | :--- |
-| **视觉审美与画质** | 384×216 软件像素色块与火柴人 | **1920×1080 & 1080×1920** 6 层电影光学舞台 + **10 大原生生成艺术画风** |
+| **视觉审美与画质** | 384×216 软件像素色块与火柴人 | **1920×1080 & 1080×1920** 6 层电影光学舞台 + **11 大原生生成艺术画风** |
 | **技术栈复杂度** | Python（Pillow/NumPy）+ Node 双栈并存 | **纯 Node.js ESM 单栈**，零 Python，核心运行零 `npm install` |
 | **声学卡点证据** | 理论 BPM 网格混入同步审计，静音也会造假拍点 | **10ms 频谱瞬态与低频抽空实测**，观测层与理论网严格隔离，强制绑定音源 SHA-256 与裁剪偏移 |
 | **原唱与拟音卫生** | 无统一频段保护与实测偏移闭环 | **原唱干声纯净直通**（响度差 `±0.01 LU`、实测 AAC 偏移 `0ms`）；可选 12 半音有机拟音自动避让 **300–3500 Hz** 人声黄金带 |
@@ -70,7 +70,7 @@
 
 ## 跨风格物理媒介转场引擎
 
-Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **10 种纯代码跨风格物理转场（`transitionOut.type`）**——在同一首真唱歌曲里，画面可随歌词情绪与拍点在不同物理媒介之间无缝穿越：
+Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **14 种纯代码跨风格物理转场（`transitionOut.type`）**——在同一首真唱歌曲里，画面可随歌词情绪与拍点在不同物理媒介之间无缝穿越：
 
 <p align="center">
   <img src="docs/assets/versecut-transitions-strip.jpg" alt="Versecut 跨风格物理媒介转场引擎 6 联展板" width="100%" />
@@ -115,8 +115,8 @@ Versecut 原生支持**分镜级风格切换（`shot.styleId`）**与 **10 种�
 
 ```bash
 # 通过 skills CLI 安装（需 Node >= 22.20）
-npx skills add zizhengLI4/lyric-driven-code-mv-skill --skill versecut -g -a codex
-npx skills add zizhengLI4/lyric-driven-code-mv-skill --skill versecut -g -a claude-code
+npx skills add zizhengLI4/versecut --skill versecut -g -a codex
+npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
 ```
 
 在对话框中这样发起创作：

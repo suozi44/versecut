@@ -34,7 +34,7 @@
 
 | Dimension | v2.0 Legacy (`archive/v2-legacy-9c2a544`) | **v3.0 Versecut (词镜)** |
 | :--- | :--- | :--- |
-| **Visual Craft** | 384×216 software pixel blocks & basic sprites | **1920×1080 & 1080×1920** 6-layer cinema optical stage + **10 generative art styles** |
+| **Visual Craft** | 384×216 software pixel blocks & basic sprites | **1920×1080 & 1080×1920** 6-layer cinema optical stage + **11 generative art styles** |
 | **Runtime Stack** | Python (Pillow/NumPy) + Node dual stack | **Pure Node.js ESM single stack** — zero Python, zero core `npm install` |
 | **Beat Evidence** | Theoretical BPM grid mixed into sync audit | **Observed 10ms spectral onsets & dropouts** strictly separated from theoretical grids; **SHA-256 + offset bound** |
 | **Audio Hygiene** | Basic mix without vocal-band isolation | **Byte-faithful dry-vocal master** (`±0.01 LU`, `0ms` measured AAC offset); opt-in 12-semitone harmonic foley ducks **300–3500 Hz** |
@@ -69,7 +69,7 @@ Zero recycled stick-figure silhouettes. Every style renders bespoke expressive c
 
 ## Cross-Style Physical Transitions
 
-Assign `shot.styleId` per shot and connect different styles with **10 deterministic physical-medium transitions (`transitionOut.type`)** — all composited in pure code with zero stock video overlays:
+Assign `shot.styleId` per shot and connect different styles with **14 deterministic physical-medium transitions (`transitionOut.type`)** — all composited in pure code with zero stock video overlays:
 
 <p align="center">
   <img src="docs/assets/versecut-transitions-strip.jpg" alt="Versecut Cross-Style Physical Transitions Showcase" width="100%" />
@@ -114,8 +114,8 @@ Built-in mobile-first layout geometry (`x: 108..972`, `y: 288..1540`) guarantees
 
 ```bash
 # Install into Codex / Claude Code via skills CLI (Node >= 22.20)
-npx skills add zizhengLI4/lyric-driven-code-mv-skill --skill versecut -g -a codex
-npx skills add zizhengLI4/lyric-driven-code-mv-skill --skill versecut -g -a claude-code
+npx skills add zizhengLI4/versecut --skill versecut -g -a codex
+npx skills add zizhengLI4/versecut --skill versecut -g -a claude-code
 ```
 
 Then invoke it in your agent chat:
