@@ -16,7 +16,7 @@ export async function sourceStamp() {
     }
   }
   for (const rel of ['skills/versecut/core', 'skills/versecut/runtime', 'skills/versecut/styles']) await walk(rel);
-  for (const f of ['storyboard.v3.json', 'storyboard.portrait.v3.json', 'beat-events.v3.json', 'lyrics.lrc', 'audio/demo-vocals.wav']) files.push(`skills/versecut/showcase/rainy-window-song/${f}`);
+  for (const f of ['storyboard.v3.json', 'storyboard.portrait.v3.json', 'beat-events.v3.json', 'lyrics.lrc', 'audio/demo-vocals.ogg']) files.push(`skills/versecut/showcase/rainy-window-song/${f}`);
   for (const f of await fs.readdir(path.join(root, 'tests/v3'))) {
     if (f.endsWith('.test.mjs') || ['fixture.mjs', 'run-suite.mjs', 'showcase-pixels.mjs', 'optional-remotion.mjs'].includes(f)) files.push(`tests/v3/${f}`);
   }

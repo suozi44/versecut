@@ -5,8 +5,8 @@ All notable changes to **Versecut (词镜)** are documented in this file.
 ## [Unreleased]
 
 ### Added
-- Joint long-term roadmap ([ROADMAP.md](ROADMAP.md)) covering Milestones M1–M4 and dual-agent engineering invariants.
-- Agent-friendly installation guide ([llms.txt](llms.txt)) and repository governance docs ([SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md)).
+- Public engineering roadmap ([docs/roadmap.md](https://github.com/suozi44/versecut/blob/main/docs/roadmap.md)) covering Milestones M1–M4.
+- Agent-friendly installation guide ([llms.txt](https://github.com/suozi44/versecut/blob/main/llms.txt)) and repository governance docs ([.github/SECURITY.md](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md), [.github/CONTRIBUTING.md](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md)).
 - M1 live showcase site contract (`site/showcase/selection.v1.json`), bilingual web showcase (`site/showcase/`), reproducible showcase builder, artifact-aware release auditing, npm pack preflight, and GitHub Pages workflow.
 - M2 trusted interactive review workbench (`skills/versecut/runtime/review-ui.mjs`, `versecut preview`, `versecut review-plan`, and `review-plan.v1.json` schema/freshness verification) with frame-anchored shot/lyric/transition/audio/global notes, synthetic-view warnings, read-only stale-plan inspection, and zero-overhead `render=1` isolation.
 - M2 `SKILL.md` bilingual trigger refinement and three execution modes (`Guided`, `Autopilot`, `Revision`) backed by an offline CI-testable `evals/` suite (`npm run eval:skill`).

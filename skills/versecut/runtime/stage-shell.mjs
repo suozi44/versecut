@@ -349,9 +349,9 @@ export function mountMvStage({
     bgLayer.style.filter = opt.bgBlurPx ? `blur(${opt.bgBlurPx}px)` : "";
     foreLayer.style.filter = opt.foreBlurPx ? `blur(${opt.foreBlurPx}px)` : "";
 
-    const vig = clamp(Number(opt.vignetteOpacity ?? 0.24), 0, 0.48);
+    const vig = clamp(Number(opt.vignetteOpacity ?? 0.24), 0.14, 0.48);
     if (vig > 0.01) {
-      shadeLayer.style.background = "radial-gradient(ellipse 80% 74% at 50% 46%, transparent 52%, rgba(12,10,18,0.86) 100%)";
+      shadeLayer.style.background = "radial-gradient(ellipse 82% 76% at 50% 45%, rgba(255,244,226,0.03) 0%, transparent 50%, rgba(15,11,14,0.86) 100%)";
       shadeLayer.style.opacity = vig.toFixed(3);
     } else {
       shadeLayer.style.opacity = "0";
@@ -376,9 +376,9 @@ export function mountMvStage({
       flashLayer.style.opacity = "0";
     }
 
-    const grainOp = clamp(Number(opt.grainOpacity ?? 0.035), 0, 0.10);
+    const grainOp = clamp(Math.max(Number(opt.grainOpacity ?? 0.035), 0.018), 0, 0.10);
     if (grainOp > 0.002) {
-      const step = Math.floor(tSec * 24);
+      const step = Math.floor(tSec * 15);
       const gx = Math.floor(rand(step * 13 + 5) * 128);
       const gy = Math.floor(rand(step * 29 + 11) * 128);
       grainLayer.style.backgroundPosition = `${gx}px ${gy}px`;

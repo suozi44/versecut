@@ -29,8 +29,10 @@ test('build a short real showcase and independently audit mutations', async (t) 
   const good = path.join(tmp, 'good'),
     selection = path.join(tmp, 'selection.json');
   const s = JSON.parse(await fs.readFile(path.join(root, 'site/showcase/selection.v1.json'), 'utf8'));
-  s.clip = { spec: '11.0:13.0', startSec: 11, endSec: 13, durationSec: 2, fps: 30, frames: 60 };
-  s.chapters = s.chapters.slice(0, 1);
+  s.clip = { spec: '19.0:21.0', startSec: 19, endSec: 21, durationSec: 2, fps: 30, frames: 60 };
+  s.chapters = [{ ...s.chapters[0], atSec: 1.3 }];
+  s.teaser = { startSec: 0, durationSec: 1.5, maxBytes: 500000 };
+  delete s.contrast;
   await fs.writeFile(selection, json(s));
   green(run(build, '--out-dir', good, '--selection', selection, '--short-side', '180', '--workers', '1'));
   const scan = (dir, ...args) => run(audit, '--artifact-dir', dir, '--selection', selection, ...args);

@@ -86,74 +86,122 @@ function drawRubberHoseCharacter(ctx, cx, groundY, { scale = 1, tSec = 0, beat =
     ctx.beginPath(); ctx.ellipse(sx + dir * 10, -13, 10, 4, dir * 0.1, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Curved Rubber-Hose Arms waving joyfully + Classic 4-Finger White Gloves
-  const armWave = Math.sin(tSec * 4.2) * 28;
+  // Curved Rubber-Hose Arms: left arm waves joyfully, right arm holds a glowing vintage brass lantern
+  const armWave = Math.sin(tSec * 4.2) * 24;
   ctx.strokeStyle = "#1B1815";
-  ctx.lineWidth = 16;
+  ctx.lineWidth = 15;
   ctx.beginPath();
-  ctx.moveTo(-36, -182); ctx.quadraticCurveTo(-104, -162 + armWave, -118, -214 - armWave * 0.5);
-  ctx.moveTo(36, -182); ctx.quadraticCurveTo(106, -162 - armWave, 118, -208 + armWave * 0.5);
+  ctx.moveTo(-38, -182); ctx.quadraticCurveTo(-102, -162 + armWave, -116, -210 - armWave * 0.45);
+  ctx.moveTo(38, -182); ctx.quadraticCurveTo(92, -172, 114, -192 - beat * 10);
   ctx.stroke();
-  for (const [gx, gy] of [[-120, -218 - armWave * 0.5], [120, -212 + armWave * 0.5]]) {
+  for (const [gx, gy] of [[-118, -214 - armWave * 0.45], [116, -194 - beat * 10]]) {
     ctx.fillStyle = "#FAF4E4";
     ctx.strokeStyle = "#1B1815";
     ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(gx, gy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    // Classic 3 black glove stitch lines on back of hand
-    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(gx, gy, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.moveTo(gx - 6, gy - 6); ctx.lineTo(gx - 4, gy + 5);
-    ctx.moveTo(gx, gy - 8); ctx.lineTo(gx, gy + 5);
-    ctx.moveTo(gx + 6, gy - 6); ctx.lineTo(gx + 4, gy + 5);
+    ctx.moveTo(gx - 5, gy - 5); ctx.lineTo(gx - 4, gy + 5);
+    ctx.moveTo(gx, gy - 7); ctx.lineTo(gx, gy + 5);
+    ctx.moveTo(gx + 5, gy - 5); ctx.lineTo(gx + 4, gy + 5);
     ctx.stroke();
   }
 
-  // Round Pear-Shaped Cartoon Body + Vintage Bowtie & Two Big Buttons
-  ctx.fillStyle = "#1B1815";
-  ctx.beginPath(); ctx.ellipse(0, -148, 52, 62, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#FAF4E4";
-  ctx.beginPath(); ctx.ellipse(0, -144, 34, 42, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = "#1B1815";
-  ctx.beginPath(); ctx.arc(-10, -136, 5.5, 0, Math.PI * 2); ctx.arc(10, -136, 5.5, 0, Math.PI * 2); ctx.fill();
-  // Cute Bowtie
-  ctx.fillStyle = "#FAF4E4";
+  // Glowing 1930s Brass Street Lantern hanging from right gloved hand
+  const lx = 118;
+  const ly = -168 - beat * 10;
+  const lSway = Math.sin(tSec * 4.2) * 0.14;
+  ctx.save();
+  ctx.translate(lx, ly - 16);
+  ctx.rotate(lSway);
+  ctx.fillStyle = "rgba(246, 212, 120, 0.30)";
+  ctx.beginPath(); ctx.arc(0, 34, 48 + beat * 8, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "#1B1815";
   ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(0, 4, 10, Math.PI, 0); ctx.stroke();
+  ctx.fillStyle = "#C8A054";
+  ctx.beginPath(); ctx.moveTo(-18, 14); ctx.lineTo(18, 14); ctx.lineTo(11, 6); ctx.lineTo(-11, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#FFF4C2";
+  ctx.fillRect(-13, 14, 26, 32);
+  ctx.strokeRect(-13, 14, 26, 32);
+  ctx.fillStyle = "#E89B42";
+  ctx.beginPath(); ctx.ellipse(0, 32, 6, 10 + beat * 3, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#C8A054";
+  ctx.fillRect(-16, 46, 32, 8);
+  ctx.strokeRect(-16, 46, 32, 8);
+  ctx.restore();
+
+  // Original Vintage Tailored Trench Coat & Scarf (zero Mickey/Bimbo oval-button body!)
+  ctx.fillStyle = "#3E342B";
+  ctx.strokeStyle = "#1B1815";
+  ctx.lineWidth = 4.5;
   ctx.beginPath();
-  ctx.moveTo(0, -196); ctx.lineTo(-24, -208); ctx.lineTo(-24, -184); ctx.closePath();
-  ctx.moveTo(0, -196); ctx.lineTo(24, -208); ctx.lineTo(24, -184); ctx.closePath();
+  ctx.moveTo(-40, -198);
+  ctx.lineTo(40, -198);
+  ctx.quadraticCurveTo(56, -142, 62, -96);
+  ctx.lineTo(-62, -96);
+  ctx.quadraticCurveTo(-56, -142, -40, -198);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  // Coat lapel & brass belt
+  ctx.fillStyle = "#FAF4E4";
+  ctx.beginPath();
+  ctx.moveTo(-26, -198); ctx.lineTo(0, -156); ctx.lineTo(26, -198); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#C8A054";
+  ctx.fillRect(-52, -138, 104, 12);
+  ctx.strokeRect(-52, -138, 104, 12);
+  // Fluttering vintage striped scarf
+  ctx.fillStyle = "#B84E3E";
+  ctx.beginPath();
+  ctx.roundRect?.(-44, -206, 88, 18, 8);
+  if (!ctx.roundRect) ctx.rect(-44, -206, 88, 18);
+  ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-32, -190);
+  ctx.quadraticCurveTo(-54 + sway * 0.4, -154, -46 + sway * 0.6, -124);
+  ctx.lineTo(-28 + sway * 0.5, -128);
+  ctx.quadraticCurveTo(-34 + sway * 0.3, -154, -18, -190);
+  ctx.closePath();
   ctx.fill(); ctx.stroke();
 
-  // Expressive Cartoon Head + Cream Face Mask + Pie-Cut Eyes + Joyful Grin
+  // Original Warm Paper-Tone Hand-Inked Head (distinct silhouette, no heart-shaped mask!)
   ctx.save();
-  ctx.translate(sway * 0.3, -252);
-  ctx.rotate(Math.sin(tSec * 4.2) * 0.08);
-  ctx.fillStyle = "#1B1815";
-  ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.fill();
-  // Iconic heart-shaped cream cartoon face mask
+  ctx.translate(sway * 0.28, -254);
+  ctx.rotate(Math.sin(tSec * 4.2) * 0.07);
   ctx.fillStyle = "#FAF4E4";
+  ctx.strokeStyle = "#1B1815";
+  ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.ellipse(0, 0, 48, 52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  // Soft vintage ink side-swept hair cap
+  ctx.fillStyle = "#2A2420";
   ctx.beginPath();
-  ctx.arc(-16, -8, 28, 0, Math.PI * 2);
-  ctx.arc(16, -8, 28, 0, Math.PI * 2);
-  ctx.ellipse(0, 14, 44, 30, 0, 0, Math.PI * 2);
+  ctx.arc(0, -14, 46, Math.PI * 1.05, Math.PI * 1.95);
+  ctx.quadraticCurveTo(22, -26, 0, -34);
+  ctx.quadraticCurveTo(-24, -22, -45, -18);
+  ctx.closePath();
   ctx.fill();
-  drawPieCutEyes(ctx, -16, 16, -12, 13);
-  // Button nose & cheerful open grin
-  ctx.fillStyle = "#1B1815";
-  ctx.beginPath(); ctx.ellipse(0, 4, 8, 6, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, 14, 22, 0.1 * Math.PI, 0.9 * Math.PI); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#D8B89C";
-  ctx.beginPath(); ctx.ellipse(0, 29, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
+  drawPieCutEyes(ctx, -16, 16, -6, 12);
+  // Warm rosy cheeks, playful nose & cheerful vintage smile
+  ctx.fillStyle = "rgba(200, 118, 92, 0.35)";
+  ctx.beginPath(); ctx.ellipse(-28, 10, 9, 5, 0, 0, Math.PI * 2); ctx.ellipse(28, 10, 9, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#1B1815";
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(0, 6, 6, -0.3 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 14, 18, 0.14 * Math.PI, 0.86 * Math.PI); ctx.stroke();
 
-  // Jaunty Tilted 1930s Bowler Hat bouncing slightly above head!
+  // Jaunty Tilted 1930s Newsboy / Bowler Hat bouncing slightly on the beat
   ctx.save();
-  ctx.translate(4, -52 - beat * 12);
-  ctx.rotate(0.14);
-  ctx.fillStyle = "#1B1815";
-  ctx.beginPath(); ctx.ellipse(0, 4, 52, 12, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(0, 0, 32, Math.PI, 0); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#FAF4E4";
-  ctx.fillRect(-30, -8, 60, 8);
+  ctx.translate(4, -48 - beat * 11);
+  ctx.rotate(0.12);
+  ctx.fillStyle = "#2B241E";
+  ctx.strokeStyle = "#1B1815";
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(0, 4, 54, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 2, 34, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#C8A054";
+  ctx.fillRect(-33, -7, 66, 8);
+  ctx.strokeRect(-33, -7, 66, 8);
   ctx.restore();
   ctx.restore();
   ctx.restore();

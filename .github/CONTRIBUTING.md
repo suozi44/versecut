@@ -1,6 +1,6 @@
 # Contributing to Versecut (词镜)
 
-Thank you for helping improve Versecut! Please review the architectural invariants in [ROADMAP.md](ROADMAP.md) and [MAINTENANCE.md](MAINTENANCE.md) before opening a pull request.
+Thank you for helping improve Versecut! Please review the architecture and invariants in [docs/development.md](../docs/development.md) and [docs/roadmap.md](../docs/roadmap.md) before opening a pull request.
 
 ## Ground Rules
 
@@ -18,13 +18,14 @@ node skills/versecut/core/cli.mjs doctor
 # 2. Run the full real-browser & FFmpeg test suite
 npm test
 
-# 3. Run release hygiene & documentation drift audit
+# 3. Run release hygiene & npm pack preflight
 npm run audit:release
+npm run verify:npm-pack
 ```
 
 ## Areas Where Contributions Help Most
 
-- **New acting & camera recipe cards** under `skills/versecut/references/` (verified against existing schema fields).
+- **New acting & camera recipe cards** under `skills/versecut/references/recipes/` (mapped directly to existing schema fields).
 - **Cross-platform edge cases** (font fallback, Windows/macOS/Linux Chromium/FFmpeg quirks, CJK/RTL lyric wrapping).
 - **Original copyright-free starter showcases** (diverse tempos and languages, with explicit license provenance).
-- **Offline Skill trigger & routing evals** covering realistic bilingual user requests and negative boundaries.
+- **Offline Skill trigger & alignment evals** under `evals/`.

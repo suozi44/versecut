@@ -1,230 +1,361 @@
 <!doctype html>
-<html lang="en" data-lang="en">
+<html lang="zh-CN" data-lang="zh">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Versecut (词镜) — Live Audible Lyric-Cinema Showcase</title>
-  <meta name="description" content="Audible 16:9 and 9:16 code-compiled music video showcase for Versecut: 11 handcrafted art styles, 14 physical media transitions, real acoustic beat-sync, and 4 automated QA gates." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d97757' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23faf9f5'/%3E%3C/svg%3E" />
+  <title>Versecut (词镜) — 把每一句歌词，编译成电影</title>
+  <meta name="description" content="11 种纯代码原生艺术画风、11 种物理媒介转场、10ms 实测声学踩点与通用剪辑交接——纯 Node.js 本地离线歌词 MV 导演 Skill。" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Versecut (词镜) — Deterministic Code-Cinema MV Engine" />
+  <meta property="og:description" content="11 handcrafted Canvas art styles, 11 physical transitions, 10ms acoustic beat-sync & NLE edit-kit in pure Node.js." />
+  <meta property="og:url" content="https://suozi44.github.io/versecut/" />
+  <meta property="og:image" content="https://repository-images.githubusercontent.com/1460840496/0be7d2f0-16e2-4ef5-afd6-7a1aaff7b21f" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="zh-CN" href="https://suozi44.github.io/versecut/?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://suozi44.github.io/versecut/?lang=en" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23c8442f' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ece8df'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to showcase</a>
+  <a class="skip-link" href="#main" data-i18n="skipLink">跳至正片银幕</a>
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <div class="brand">
+      <a class="brand" href="#cinema">
         <span class="brand-mark" aria-hidden="true">词镜</span>
-        <div class="brand-copy">
-          <strong>Versecut</strong>
-          <span data-i18n="tagline">Deterministic Lyric-Cinema Agent Skill</span>
-        </div>
-      </div>
+        <span class="brand-name">Versecut</span>
+      </a>
 
-      <nav class="topbar-actions" aria-label="Primary">
-        <a class="nav-link" href="#watch" data-i18n="navWatch">Watch</a>
-        <a class="nav-link" href="#styles" data-i18n="navStyles">11 Styles</a>
-        <a class="nav-link" href="#transitions" data-i18n="navTransitions">Transitions</a>
-        <a class="nav-link" href="#reproduce" data-i18n="navReproduce">Run Locally</a>
-        <button id="lang-toggle" class="btn-ghost" type="button" aria-label="Switch language">中文</button>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a class="nav-link" href="#cinema" data-i18n="navCinema">银幕</a>
+        <a class="nav-link" href="#reels" data-i18n="navReels">双片对照</a>
+        <a class="nav-link" href="#styles" data-i18n="navStyles">十一画风</a>
+        <a class="nav-link" href="#install" data-i18n="navInstall">安装</a>
+        <button id="lang-toggle" class="btn-subtle" type="button" aria-label="Switch language">EN</button>
         <a class="btn-outline" href="https://github.com/suozi44/versecut" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section id="watch" class="hero">
+    <!-- 1. Cinema Screen Hero -->
+    <section id="cinema" class="hero">
       <div class="container">
-        <div class="hero-header">
-          <div class="eyebrow-row">
-            <span class="pill pill-accent" data-i18n="pillVocal">Vocal-First · Click to Play with Sound</span>
-            <span class="pill" data-i18n="pillStack">Node 18+ · Zero Core npm · Zero Python</span>
-            <span id="commit-badge" class="pill pill-mono" hidden></span>
-          </div>
-          <h1 id="hero-title">Rainy Window Sill — Live Audible Showcase</h1>
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">OPEN-SOURCE CODE-CINEMA AGENT SKILL · v3.0</p>
+          <h1 id="hero-title">把每一句歌词，编译成电影</h1>
           <p id="hero-subtitle" class="lead">
-            12.8 seconds of one original Chinese vocal track rendered deterministically in both 16:9 cinema and 9:16 Douyin/Reels safe-zone formats across 3 handcrafted art styles and 3 physical media transitions.
+            11 种纯代码原生艺术画风、11 种物理媒介转场、10ms 实测声学踩点与通用剪辑交接——纯 Node.js 本地离线渲染，零 Python，零 AI 视频抽卡。
           </p>
         </div>
 
         <div id="status-banner" class="status-banner" role="status" hidden></div>
 
-        <div class="stage-grid">
-          <div class="player-card">
-            <div class="player-toolbar">
-              <div class="aspect-switch" role="tablist" aria-label="Aspect ratio">
-                <button id="tab-16x9" class="aspect-btn is-active" type="button" role="tab" aria-selected="true" data-aspect="16:9">
-                  16:9 Cinema
-                </button>
-                <button id="tab-9x16" class="aspect-btn" type="button" role="tab" aria-selected="false" data-aspect="9:16">
-                  9:16 Douyin / Reels
-                </button>
+        <div class="cinema-shell">
+          <div id="hero-stage" class="cinema-screen">
+            <img id="hero-poster" class="hero-poster" alt="Versecut cinema showcase still" width="1280" height="720" decoding="async" />
+            <video
+              id="teaser-video"
+              class="teaser-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-hidden="true"
+            ></video>
+            <video
+              id="main-video"
+              class="main-video"
+              controls
+              playsinline
+              preload="none"
+              hidden
+              aria-label="Versecut full audible showcase video"
+            ></video>
+
+            <div id="hero-overlay" class="hero-overlay">
+              <button id="play-sound-btn" class="btn-play-cinema" type="button">
+                <span class="play-tri" aria-hidden="true">▶</span>
+                <span data-i18n="playFullBtn">开声观看 · 27s 完整展映</span>
+              </button>
+              <div class="hero-overlay-meta">
+                <span id="hero-clip-tag">《雨后窗台》终章 · 6 次物理媒介转场 · 48 kHz 干人声</span>
+                <a class="hero-install-jump" href="#install" data-i18n="heroInstallJump">一键安装 Skill ↓</a>
               </div>
-              <div id="video-meta" class="video-meta"></div>
-            </div>
-
-            <div id="video-frame" class="video-frame is-landscape">
-              <video
-                id="showcase-video"
-                controls
-                playsinline
-                preload="none"
-                aria-label="Versecut live audible showcase video"
-              ></video>
-            </div>
-
-            <div class="chapters-bar" aria-label="Scene chapters">
-              <span class="chapters-label" data-i18n="chaptersLabel">Jump to transition:</span>
-              <div id="chapters-list" class="chapters-list"></div>
             </div>
           </div>
 
-          <aside class="evidence-panel" aria-label="Measured delivery evidence">
-            <h2 class="panel-title" data-i18n="evidenceTitle">Measured Delivery Evidence</h2>
-            <p id="clip-summary" class="panel-copy"></p>
+          <div class="timeline-strip" aria-label="Transition chapters">
+            <div class="timeline-head">
+              <span class="timeline-kicker" data-i18n="timelineKicker">正片物理转场章节 · 点击直跳</span>
+              <span id="hero-video-spec" class="mono-meta"></span>
+            </div>
+            <div id="chapters-rail" class="chapters-rail"></div>
+          </div>
+        </div>
 
-            <dl class="metrics-grid" id="metrics-grid">
-              <div class="metric">
-                <dt data-i18n="mGates">4 QA Gates</dt>
-                <dd id="m-gates">—</dd>
-              </div>
-              <div class="metric">
-                <dt data-i18n="mAudio">AAC Sync / Loudness</dt>
-                <dd id="m-audio">—</dd>
-              </div>
-              <div class="metric">
-                <dt data-i18n="mSize">Clip Size / Frames</dt>
-                <dd id="m-size">—</dd>
-              </div>
-              <div class="metric">
-                <dt data-i18n="mBudget">Site / Pre-Play</dt>
-                <dd id="m-budget">—</dd>
-              </div>
-            </dl>
+        <div class="stat-bar" aria-label="Core capabilities">
+          <div class="stat-item">
+            <strong id="stat-styles">11</strong>
+            <span data-i18n="statStyles">纯代码原生艺术画风</span>
+          </div>
+          <div class="stat-item">
+            <strong id="stat-transitions">11 + 3</strong>
+            <span data-i18n="statTransitions">物理媒介与剪辑转场</span>
+          </div>
+          <div class="stat-item">
+            <strong>10 ms</strong>
+            <span data-i18n="statBeats">实测声学踩点精度</span>
+          </div>
+          <div class="stat-item">
+            <strong>0</strong>
+            <span data-i18n="statDeps">Python 与核心 npm 依赖</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="gate-chips" id="gate-chips" aria-label="Automated gate checks"></div>
+    <!-- 2. A/B Dual Reel & Aspect Stage -->
+    <section id="reels" class="section section-divider">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="reelsEyebrow">DUAL-REEL &amp; DUAL-ASPECT CONTRAST</p>
+          <h2 data-i18n="reelsTitle">同一引擎，双语双节奏与横竖屏安全区</h2>
+          <p class="section-sub" data-i18n="reelsSub">
+            切换 A 面中文慢抒情横/竖屏与 B 面 128 BPM 英文快切示范，直接观察镜头节拍、转场速度与竖屏安全区排版差异。
+          </p>
+        </div>
 
-            <div class="evidence-links">
-              <a id="gate-report-link" class="inline-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="viewGateJson">
-                Inspect measured gates JSON ↗
-              </a>
-              <a id="manifest-link" class="inline-link" href="./demo-manifest.v1.json" target="_blank" rel="noopener noreferrer" data-i18n="viewManifest">
-                Inspect demo-manifest.v1.json ↗
-              </a>
+        <div class="reel-tabs" role="tablist" aria-label="Showcase reels">
+          <button class="reel-tab is-active" type="button" role="tab" aria-selected="true" data-reel="a-16x9" data-i18n="reelA16">
+            A 面 · 16:9 电影横屏
+          </button>
+          <button class="reel-tab" type="button" role="tab" aria-selected="false" data-reel="a-9x16" data-i18n="reelA9">
+            A 面 · 9:16 竖屏安全区
+          </button>
+          <button class="reel-tab" type="button" role="tab" aria-selected="false" data-reel="b-16x9" data-i18n="reelB16">
+            B 面 · 128 BPM 英文快切
+          </button>
+        </div>
+
+        <div class="reel-grid">
+          <div class="reel-stage-wrap">
+            <div id="reel-frame" class="reel-frame is-landscape">
+              <video
+                id="reel-video"
+                controls
+                playsinline
+                preload="none"
+                aria-label="Versecut comparison reel video"
+              ></video>
+            </div>
+            <div class="reel-caption-bar">
+              <span id="reel-badge" class="reel-badge"></span>
+              <span id="reel-meta" class="mono-meta"></span>
+            </div>
+          </div>
+
+          <aside class="reel-notes">
+            <h3 id="reel-active-title"></h3>
+            <p id="reel-active-summary" class="reel-summary"></p>
+
+            <div class="contrast-table" id="contrast-table">
+              <div class="contrast-head">
+                <span data-i18n="cmpMetric">真实分镜对照</span>
+                <span data-i18n="cmpA">A 面 · 中文抒情</span>
+                <span data-i18n="cmpB">B 面 · 英文快歌</span>
+              </div>
+              <div class="contrast-row">
+                <span data-i18n="cmpBpm">曲速</span>
+                <strong id="cmp-a-bpm">109 BPM</strong>
+                <strong id="cmp-b-bpm">128 BPM</strong>
+              </div>
+              <div class="contrast-row">
+                <span data-i18n="cmpShot">平均镜长</span>
+                <strong id="cmp-a-shot">4.4 s</strong>
+                <strong id="cmp-b-shot">3.75 s</strong>
+              </div>
+              <div class="contrast-row">
+                <span data-i18n="cmpTr">转场时长</span>
+                <strong id="cmp-a-tr">0.72 s</strong>
+                <strong id="cmp-b-tr">0.18 s</strong>
+              </div>
+              <div class="contrast-row">
+                <span data-i18n="cmpCam">运镜语法</span>
+                <strong id="cmp-a-cam">PUSH / PULL / TRACK</strong>
+                <strong id="cmp-b-cam">TRACK · 7.5s PUNCH</strong>
+              </div>
             </div>
 
-            <div class="director-note">
-              <strong data-i18n="directorCheckTitle">Director Listening Check</strong>
-              <p data-i18n="directorCheckBody">
-                Turn sound on. Watch whether the very first vocal phrase immediately matches the visual action, and whether character &amp; motion stay coherent across every cross-style cut.
-              </p>
-            </div>
+            <p id="portrait-callout" class="portrait-callout" hidden data-i18n="portraitCallout">
+              9:16 竖屏执行原生 1080×1920 构图：主歌词字高 ≥96px，启用中文防孤字与避头尾平衡断行，并由真实 Chromium DOM 门禁核验零碰撞抖音 / Reels 控件区。
+            </p>
           </aside>
         </div>
       </div>
     </section>
 
-    <section id="styles" class="section">
+    <!-- 3. A24 Film-Festival Style Index -->
+    <section id="styles" class="section section-divider">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 data-i18n="stylesTitle">11 Handcrafted Native Art Styles</h2>
-            <p class="section-sub" data-i18n="stylesSub">
-              Every frame below is rendered from the exact same opening vocal moment — zero recycled stick-figure templates, each with its own diegetic subtitle carrier. Click any card for a full-size preview.
-            </p>
-          </div>
+          <p class="eyebrow" data-i18n="stylesEyebrow">NATIVE GENERATIVE ART INDEX</p>
+          <h2 id="styles-heading">11 种手工原生画风片单</h2>
+          <p class="section-sub" data-i18n="stylesSub">
+            每一帧均取自该画风在《雨后窗台》中的原生唱词中段（远离转场窗口 ≥0.4s），自带独立角色动画与画风专属字幕容器。悬停或点选右侧片单实时切幕。
+          </p>
         </div>
-        <div id="styles-grid" class="styles-grid" role="list"></div>
+
+        <div class="index-layout">
+          <div class="index-stage">
+            <button id="index-preview-btn" class="index-frame-btn" type="button" aria-label="Open full-screen preview">
+              <img id="index-img" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+              <span class="zoom-hint" data-i18n="zoomHint">点击全屏剧场视图 ⤢</span>
+            </button>
+            <div class="index-stage-meta">
+              <div>
+                <div class="index-title-row">
+                  <span id="index-num" class="index-num">01</span>
+                  <h3 id="index-name"></h3>
+                  <code id="index-id" class="style-slug"></code>
+                </div>
+                <p id="index-desc" class="index-desc"></p>
+              </div>
+              <button id="copy-style-flag" class="btn-subtle" type="button">--style</button>
+            </div>
+          </div>
+
+          <div id="style-index-list" class="style-index-list" role="listbox" aria-label="11 Art Styles"></div>
+        </div>
+
+        <div class="transitions-bar">
+          <div class="transitions-bar-head">
+            <strong id="transitions-summary">11 种物理媒介转场 + 3 种剪辑转场</strong>
+            <span class="transitions-hint" data-i18n="transitionsHint">亮标项可直接点击跳回首屏银幕观看</span>
+          </div>
+          <div id="transitions-pills" class="transitions-pills"></div>
+        </div>
       </div>
     </section>
 
-    <section id="transitions" class="section section-tinted">
+    <!-- 4. 3-Tab Install & Workflow Conversion -->
+    <section id="install" class="section section-divider">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 data-i18n="transitionsTitle">14 Deterministic Physical Media Transitions</h2>
-            <p class="section-sub" data-i18n="transitionsSub">
-              Pure Canvas 2D compositors with strict C0 continuity and bit-exact repeatability across Windows, macOS, and Linux — zero stock video overlays.
-            </p>
+          <p class="eyebrow" data-i18n="installEyebrow">INSTALL &amp; RUN OFFLINE</p>
+          <h2 data-i18n="installTitle">一行命令接入你的 Coding Agent 或本地 CLI</h2>
+          <p class="section-sub" data-i18n="installSub">
+            兼容 Claude Code、Codex、Cursor、Gemini CLI 及零依赖本地 stdio MCP；支持交互式帧级审片台与剪映 / PR / 达芬奇通用 NLE 交接包。
+          </p>
+        </div>
+
+        <div class="install-box">
+          <div class="install-tabs" role="tablist" aria-label="Install method">
+            <button class="install-tab is-active" type="button" role="tab" aria-selected="true" data-install="skills">npx skills</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install="cli">npx versecut</button>
+            <button class="install-tab" type="button" role="tab" aria-selected="false" data-install="llms">Agent llms.txt</button>
+          </div>
+
+          <div class="install-panel">
+            <div class="install-cmd-row">
+              <pre><code id="install-code">npx skills add suozi44/versecut</code></pre>
+              <button id="copy-install-btn" class="btn-primary-copy" type="button" data-i18n="copyBtn">复制命令</button>
+            </div>
+            <div class="install-foot">
+              <span id="install-note"></span>
+              <span class="host-line">Claude Code · Codex · Cursor · Gemini CLI · MCP</span>
+            </div>
           </div>
         </div>
-        <figure class="strip-figure">
-          <img id="transitions-img" alt="Versecut 11 handcrafted physical media transitions showcase" loading="lazy" decoding="async" />
-          <figcaption id="transitions-caption" data-i18n="transitionsCaption">
-            pixel-mosaic · paper-tear · ink-sweep · shadow-curtain · popup-fold · riso-roller · watercolor-bloom · iris-wipe · baren-wipe · light-leak · snow-gust · dissolve · mist · cut
-          </figcaption>
-        </figure>
+
+        <p class="honest-prereq" data-i18n="honestPrereq">
+          离线前提：需本机已安装 Node.js ≥ 18、FFmpeg / FFprobe 与 Chrome / Edge / Chromium；全程 100% 本地渲染，不上传用户音频，不静默下载模型。
+        </p>
       </div>
     </section>
 
-    <section id="reproduce" class="section">
+    <!-- 5. Collapsible Engineering Evidence -->
+    <section id="evidence" class="section section-compact">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 data-i18n="reproduceTitle">Run Locally or Install into Your Agent</h2>
-            <p class="section-sub" data-i18n="reproduceSub">
-              100% offline local rendering with Node.js 18+, FFmpeg/FFprobe, and Chrome/Edge/Chromium. Copy either block below to verify on your own machine.
-            </p>
-          </div>
-        </div>
+        <details class="evidence-details">
+          <summary class="evidence-summary">
+            <span class="evidence-summary-left">
+              <span id="ev-status-dot" class="status-dot"></span>
+              <strong data-i18n="evSummaryTitle">工程实测回执与自动化门禁详情</strong>
+              <span id="ev-summary-inline" class="mono-meta"></span>
+            </span>
+            <span class="evidence-chevron" data-i18n="evExpand">展开核验 ▾</span>
+          </summary>
 
-        <div class="cmd-grid">
-          <div class="cmd-card">
-            <div class="cmd-head">
-              <strong data-i18n="cmdAgentTitle">Install with any AI Agent (llms.txt)</strong>
-              <button class="btn-copy" type="button" data-copy-target="cmd-agent" data-i18n="copyBtn">Copy</button>
+          <div class="evidence-body">
+            <dl class="ev-metrics">
+              <div>
+                <dt data-i18n="mGates">4 重真机门禁</dt>
+                <dd id="m-gates">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="mAudio">AAC 偏移 / 响度差</dt>
+                <dd id="m-audio">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="mSize">主片体积 / 帧数</dt>
+                <dd id="m-size">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="mBudget">全站 / 播前首屏</dt>
+                <dd id="m-budget">—</dd>
+              </div>
+            </dl>
+            <div id="gate-chips" class="gate-chips"></div>
+            <div class="ev-links">
+              <a id="gate-report-link" class="inline-link" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="viewGateJson">查看完整门禁报告 JSON ↗</a>
+              <a id="manifest-link" class="inline-link" href="./demo-manifest.v1.json" target="_blank" rel="noopener noreferrer" data-i18n="viewManifest">查看 demo-manifest.v1.json ↗</a>
+              <span id="commit-tag" class="mono-meta"></span>
             </div>
-            <pre><code id="cmd-agent">Install Versecut for me by reading https://raw.githubusercontent.com/suozi44/versecut/main/llms.txt</code></pre>
           </div>
-
-          <div class="cmd-card">
-            <div class="cmd-head">
-              <strong data-i18n="cmdLocalTitle">Reproduce this exact 12.8s showcase clip locally</strong>
-              <button class="btn-copy" type="button" data-copy-target="cmd-local" data-i18n="copyBtn">Copy</button>
-            </div>
-            <pre><code id="cmd-local">git clone https://github.com/suozi44/versecut.git
-cd versecut
-node skills/versecut/core/cli.mjs doctor
-node skills/versecut/core/cli.mjs render --project skills/versecut/showcase/rainy-window-song --clip 11.0:23.8 --out work/showcase-16x9.mp4
-node skills/versecut/core/cli.mjs gallery --project skills/versecut/showcase/rainy-window-song --frame 78 --out-dir work/gallery</code></pre>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <strong data-i18n="attrTitle">Copyright &amp; AI Vocal Transparency</strong>
+      <div class="footer-attr">
+        <strong data-i18n="attrTitle">版权与音频来源透明披露</strong>
         <p id="attr-lyrics"></p>
         <p id="attr-audio"></p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/suozi44/versecut" target="_blank" rel="noopener noreferrer">Repository</a>
-        <a href="https://github.com/suozi44/versecut/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a>
-        <a href="https://github.com/suozi44/versecut/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
-        <a href="https://github.com/suozi44/versecut/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        <a href="https://github.com/suozi44/versecut" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.npmjs.com/package/versecut" target="_blank" rel="noopener noreferrer">npm</a>
+        <a href="https://skills.sh/suozi44/versecut/versecut" target="_blank" rel="noopener noreferrer">skills.sh</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer" data-i18n="linkDocs">文档</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer" data-i18n="linkRoadmap">路线图</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="linkSecurity">安全声明</a>
+        <a href="https://github.com/suozi44/versecut/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
       </div>
     </div>
   </footer>
 
-  <dialog id="lightbox" class="lightbox" aria-label="Style preview">
+  <dialog id="lightbox" class="lightbox" aria-label="Style theater preview">
     <div class="lightbox-inner">
       <div class="lightbox-head">
         <div>
           <strong id="lb-title"></strong>
-          <span id="lb-meta" class="lb-meta"></span>
+          <span id="lb-meta" class="mono-meta"></span>
         </div>
         <div class="lightbox-controls">
-          <button id="lb-prev" class="btn-ghost" type="button" aria-label="Previous style">←</button>
-          <button id="lb-next" class="btn-ghost" type="button" aria-label="Next style">→</button>
-          <button id="lb-close" class="btn-outline" type="button" aria-label="Close preview">✕</button>
+          <button id="lb-prev" class="btn-subtle" type="button" aria-label="Previous style">←</button>
+          <button id="lb-next" class="btn-subtle" type="button" aria-label="Next style">→</button>
+          <button id="lb-close" class="btn-outline" type="button" aria-label="Close">✕</button>
         </div>
       </div>
       <img id="lb-img" alt="" />
     </div>
   </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="./app.js"></script>
 </body>

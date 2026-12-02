@@ -18,6 +18,25 @@ const STYLE_META = {
   'one-line-kinetic': ['10', 'One-Line Poetry', '一笔画与手书'],
   'shadow-puppet': ['11', 'Shadow Puppet Theater', '中国传统皮影戏'],
 };
+function assertOutsideTransitionWindow(board, fps, frame, marginSec = 0.4) {
+  const storySec = Number(board?.range?.startSec ?? 0) + frame / fps;
+  const shots = Array.isArray(board?.shots) ? board.shots : [];
+  for (let i = 1; i < shots.length; i++) {
+    const sh = shots[i];
+    const prev = shots[i - 1];
+    const tr = sh?.transitionIn ?? prev?.transitionOut ?? sh?.transition ?? prev?.transition;
+    const trType = typeof tr === 'string' ? tr : tr?.type;
+    const dur = Number(typeof tr === 'object' ? (tr?.durationSec ?? tr?.durSec) : 0.72);
+    const half = trType && trType !== 'cut' ? Math.max(0.36, (Number.isFinite(dur) ? dur : 0.72) / 2) : 0;
+    const cutSec = Number(sh?.startSec);
+    if (Number.isFinite(cutSec) && Math.abs(storySec - cutSec) < half + marginSec) {
+      throw new Error(
+        `Gallery frame ${frame} (${storySec.toFixed(2)}s) falls within ${marginSec}s of transition boundary ${cutSec.toFixed(2)}s (${sh.id}); pick a clean mid-shot lyric frame`,
+      );
+    }
+  }
+}
+
 export async function buildGallery(opts = {}) {
   const p = await loadProject(opts),
     server = await startStageServer(p),
@@ -27,17 +46,22 @@ export async function buildGallery(opts = {}) {
     try {
       await fs.mkdir(dir, { recursive: true });
       const first = p.board.lyrics[0],
-        frame =
+        defaultFrame =
           opts.frame ??
           Math.min(
             stage.meta.totalFrames - 1,
             Math.round(((first.startSec + first.endSec) / 2 - p.board.range.startSec) * p.fps),
           ),
+        framesByStyle = opts.framesByStyle && typeof opts.framesByStyle === 'object' ? opts.framesByStyle : null,
         items = [],
         seen = new Set();
       for (const [i, id] of STYLE_IDS.entries()) {
+        const styleFrame = framesByStyle && Number.isInteger(framesByStyle[id]) ? framesByStyle[id] : defaultFrame;
+        if (framesByStyle || opts.strictCleanFrame) {
+          assertOutsideTransitionWindow(p.board, p.fps, styleFrame, 0.4);
+        }
         await stage.setStyle(id, opts.overrides ?? {});
-        await stage.seek(frame);
+        await stage.seek(styleFrame);
         const full = `${id}.png`,
           square = `square-${String(i).padStart(2, '0')}.png`;
         const image = await stage.still(),
@@ -61,8 +85,9 @@ export async function buildGallery(opts = {}) {
           '1',
           path.join(dir, square),
         ]);
-        items.push({ styleId: id, frame, full, square });
+        items.push({ styleId: id, frame: styleFrame, full, square });
       }
+      const frame = defaultFrame;
       const wall = 'comparison.png';
       await ffmpeg([
         '-loglevel',

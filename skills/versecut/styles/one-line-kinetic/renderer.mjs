@@ -95,16 +95,16 @@ export function createOneLineKineticStyle(overrides = {}) {
       const bw = W + overscan * 2;
       const bh = H + overscan * 2;
 
-      // 1. Museum Cotton Paper + Sculptural Breathing Kanji Watermark
+      // 1. Museum Cotton Paper + Restrained Off-Axis Sculptural Kanji Watermark (never overlaps face strokes)
       fillPaperSurface(bgCtx, bw, bh, "claude-paper");
       applyAdaptToneGlaze(bgCtx, bw, bh, tokens, DEFAULT_META.tokens);
       const heroWord = (lyricInfo?.lyric?.text || "雨光").replace(/[，。！？、\s]/g, "").slice(0, 2) || "余温";
       bgCtx.save();
-      bgCtx.fillStyle = "rgba(26, 24, 22, 0.055)";
-      bgCtx.font = `900 ${Math.round((isPortrait ? 380 : 450) * u)}px 'Source Han Serif SC', 'Noto Serif SC', serif`;
-      bgCtx.textAlign = "center";
+      bgCtx.fillStyle = "rgba(26, 24, 22, 0.024)";
+      bgCtx.font = `900 ${Math.round((isPortrait ? 310 : 360) * u)}px 'Source Han Serif SC', 'Noto Serif SC', serif`;
+      bgCtx.textAlign = "right";
       bgCtx.textBaseline = "middle";
-      bgCtx.fillText(heroWord, bw * 0.5, bh * (isPortrait ? 0.36 : 0.44) + Math.sin(tSec * 1.1) * 8 * u);
+      bgCtx.fillText(heroWord, bw * (isPortrait ? 0.92 : 0.90), bh * (isPortrait ? 0.22 : 0.30) + Math.sin(tSec * 1.1) * 6 * u);
       bgCtx.restore();
 
       const cx = W * 0.50;

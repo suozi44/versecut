@@ -1,27 +1,46 @@
 {
   "schemaVersion": 1,
   "title": {
-    "en": "Rainy Window Sill — Live Audible Showcase",
-    "zh": "雨后窗台 · 有声多风格实拍展映"
+    "en": "Compile every lyric into deterministic cinema.",
+    "zh": "把每一句歌词，编译成电影"
   },
   "subtitle": {
-    "en": "12.8 seconds of one original Chinese vocal track rendered deterministically in both 16:9 cinema and 9:16 Douyin/Reels safe-zone formats across 3 handcrafted art styles and 3 physical media transitions.",
-    "zh": "同一段 12.8 秒原创中文真唱片段，分别以 16:9 电影横屏与 9:16 抖音安全区竖屏确定性实渲，连续呈现 3 套手工物理画风与 3 种纯代码物理媒介转场。"
+    "en": "11 handcrafted Canvas art styles, 11 physical media transitions, 10ms observed acoustic beat-sync, and universal NLE handoff — pure Node.js 18+, zero Python, zero AI video gacha.",
+    "zh": "11 种纯代码原生艺术画风、11 种物理媒介转场、10ms 实测声学踩点与通用剪辑交接——纯 Node.js 本地离线渲染，零 Python，零 AI 视频抽卡。"
   },
   "project": "skills/versecut/showcase/rainy-window-song",
   "clip": {
-    "spec": "11.0:23.8",
-    "startSec": 11.0,
-    "endSec": 23.8,
-    "durationSec": 12.8,
+    "spec": "19.0:46.0",
+    "startSec": 19,
+    "endSec": 46,
+    "durationSec": 27,
     "fps": 30,
-    "frames": 384
+    "frames": 810
   },
-  "galleryFrame": 78,
+  "teaser": {
+    "startSec": 18.8,
+    "durationSec": 6,
+    "maxBytes": 750000
+  },
+  "posterAtSec": 20.8,
+  "galleryFrame": 129,
+  "galleryFrames": {
+    "editorial-paper": 129,
+    "pixel-cinema": 135,
+    "collage-stopmotion": 264,
+    "ink-vermilion": 399,
+    "shadow-puppet": 534,
+    "one-line-kinetic": 660,
+    "papercraft-diorama": 798,
+    "rubber-hose-film": 927,
+    "risograph-zine": 1062,
+    "ukiyoe-woodblock": 1194,
+    "starlight-noir": 1323
+  },
   "budgets": {
-    "videoMaxBytes": 5242880,
-    "siteMaxBytes": 18874368,
-    "prePlayMaxBytes": 512000
+    "videoMaxBytes": 8388608,
+    "siteMaxBytes": 28000000,
+    "prePlayMaxBytes": 358400
   },
   "clips": [
     {
@@ -30,12 +49,12 @@
       "aspect": "16:9",
       "storyboard": "storyboard.v3.json",
       "label": {
-        "en": "16:9 Cinema Widescreen",
-        "zh": "16:9 电影横屏"
+        "en": "16:9 Cinema",
+        "zh": "16:9 电影宽银幕"
       },
       "summary": {
-        "en": "1920×1080 master stage downscaled cleanly for web playback with BT.709 color tags and dry-vocal AAC sync.",
-        "zh": "基于 1920×1080 原生舞台实渲，保持 BT.709 色彩标签与干人声 AAC 实测同步。"
+        "en": "27-second natural-ending finale of Rainy Window Sill rendered at 1280×720 BT.709 across 6 visible cross-style physical transitions with dry-vocal AAC sync.",
+        "zh": "《雨后窗台》27 秒完整自然收尾乐段，横跨 6 次肉眼可见的物理媒介转场与 7 种原生画风，保留 BT.709 色彩标签与干人声 AAC 实测同步。"
       }
     },
     {
@@ -44,50 +63,135 @@
       "aspect": "9:16",
       "storyboard": "storyboard.portrait.v3.json",
       "label": {
-        "en": "9:16 Douyin / Reels Safe-Zone",
-        "zh": "9:16 抖音 / 视频号竖屏安全区"
+        "en": "9:16 Mobile Safe-Zone",
+        "zh": "9:16 竖屏安全区"
       },
       "summary": {
-        "en": "Native 1080×1920 portrait framing with ≥96px lyric height and real Chromium DOM zero-collision verification.",
-        "zh": "原生 1080×1920 竖屏构图，主歌词有效字高 ≥96px，经真实浏览器 DOM 安全区零碰撞门禁核验。"
+        "en": "Native portrait framing with ≥96px lyric height, CJK anti-orphan wrapping, and real Chromium DOM zero-collision verification for Douyin, Reels, and Shorts.",
+        "zh": "原生竖屏构图，≥96px 主歌词字高与中文防孤字平衡断行，经真实 Chromium DOM 安全区零碰撞门禁核验。"
       }
     }
   ],
+  "contrast": {
+    "id": "midnight-express-16x9",
+    "project": "examples/midnight-express-en",
+    "storyboard": "storyboard.v3.json",
+    "aspect": "16:9",
+    "clip": {
+      "spec": "0.0:16.0",
+      "startSec": 0,
+      "endSec": 16,
+      "durationSec": 16,
+      "fps": 30,
+      "frames": 480
+    },
+    "posterAtSec": 5.6,
+    "title": {
+      "en": "Midnight Express — 128 BPM Tempo & Camera Contrast",
+      "zh": "Midnight Express · 128 BPM 快节奏与运镜对照"
+    },
+    "badge": {
+      "en": "B-Side · Synthesized Formant Lead · 128 BPM",
+      "zh": "B 面 · 合成导唱节拍演示 · 128 BPM"
+    },
+    "summary": {
+      "en": "Fast-paced English transit showcase built on the exact same engine with a synthesized pitched vocal lead (disclosed transparently): shorter shots (3.75s avg), crisp 0.18s cuts, and TRACK / 7.5s PUNCH / PULL_BACK camera choreography.",
+      "zh": "基于同一引擎构建的 128 BPM 英文快歌示范（透明标注：采用程序合成元音导唱用于节奏验证），展现更紧促的 3.75 秒平均镜长、0.18 秒疾切与 TRACK / 7.5s 重拍 PUNCH / PULL_BACK 运镜。"
+    },
+    "metrics": {
+      "aSide": {
+        "name": {
+          "en": "A-Side · Rainy Window Sill",
+          "zh": "A 面 · 雨后窗台（中文真唱）"
+        },
+        "bpm": "109 BPM",
+        "avgShot": "4.4 s",
+        "transitionDur": "0.72 s",
+        "camera": "PUSH / PULL_BACK / TRACK + PUNCH"
+      },
+      "bSide": {
+        "name": {
+          "en": "B-Side · Midnight Express",
+          "zh": "B 面 · Midnight Express（英文快切）"
+        },
+        "bpm": "128 BPM",
+        "avgShot": "3.75 s",
+        "transitionDur": "0.18 s",
+        "camera": "TRACK · 7.5s PUNCH · PULL_BACK"
+      }
+    }
+  },
   "chapters": [
     {
-      "id": "ch-ink-sweep",
-      "atSec": 0.0,
-      "shotId": "S4",
-      "styleId": "ink-vermilion",
-      "transition": "ink-sweep",
-      "lyric": "你把折好的纸信，",
-      "label": {
-        "en": "00.0s · Ink Sweep → Chinese Ink & Vermilion",
-        "zh": "00.0s · 狼毫飞白横扫 → 中国水墨写意"
-      }
-    },
-    {
-      "id": "ch-shadow-curtain",
-      "atSec": 4.5,
-      "shotId": "S5",
-      "styleId": "shadow-puppet",
-      "transition": "shadow-curtain",
-      "lyric": "留在月台最后一班车",
-      "label": {
-        "en": "04.5s · Shadow Curtain → Chinese Shadow Puppet",
-        "zh": "04.5s · 暖灯祥云皮影扫幕 → 中国传统皮影戏"
-      }
-    },
-    {
       "id": "ch-watercolor-bloom",
-      "atSec": 9.0,
+      "atSec": 1.3,
       "shotId": "S6",
       "styleId": "one-line-kinetic",
       "transition": "watercolor-bloom",
       "lyric": "别怕黑夜太漫长，",
       "label": {
-        "en": "09.0s · Watercolor Bloom → One-Line Kinetic Poetry",
-        "zh": "09.0s · 湿纸水彩晕开 → 一笔画与动态手书"
+        "en": "01.3s · Watercolor Bloom → One-Line",
+        "zh": "01.3s · 水彩晕开 → 一笔画"
+      }
+    },
+    {
+      "id": "ch-popup-fold",
+      "atSec": 5.5,
+      "shotId": "S7",
+      "styleId": "papercraft-diorama",
+      "transition": "popup-fold",
+      "lyric": "天亮前风会吹开云层",
+      "label": {
+        "en": "05.5s · Pop-Up Fold → Papercraft",
+        "zh": "05.5s · 立体书折页 → 纸雕"
+      }
+    },
+    {
+      "id": "ch-iris-wipe",
+      "atSec": 10.2,
+      "shotId": "S8",
+      "styleId": "rubber-hose-film",
+      "transition": "iris-wipe",
+      "lyric": "提盏灯穿长街，",
+      "label": {
+        "en": "10.2s · Iris Wipe → 1930s Film",
+        "zh": "10.2s · 光圈擦除 → 复古胶片"
+      }
+    },
+    {
+      "id": "ch-riso-roller",
+      "atSec": 14.4,
+      "shotId": "S9",
+      "styleId": "risograph-zine",
+      "transition": "riso-roller",
+      "lyric": "每一步都朝着你",
+      "label": {
+        "en": "14.4s · Riso Roller → Risograph",
+        "zh": "14.4s · 孔版滚筒 → 孔版画报"
+      }
+    },
+    {
+      "id": "ch-baren-wipe",
+      "atSec": 19.3,
+      "shotId": "S10",
+      "styleId": "ukiyoe-woodblock",
+      "transition": "baren-wipe",
+      "lyric": "山风满星，",
+      "label": {
+        "en": "19.3s · Baren Wipe → Ukiyo-e",
+        "zh": "19.3s · 木版擦印 → 浮世绘"
+      }
+    },
+    {
+      "id": "ch-light-leak",
+      "atSec": 24.02,
+      "shotId": "S11",
+      "styleId": "starlight-noir",
+      "transition": "light-leak",
+      "lyric": "余温长在",
+      "label": {
+        "en": "24.0s · Light Leak → Starlight Finale",
+        "zh": "24.0s · 胶片漏光 → 星夜终章"
       }
     }
   ],
@@ -97,23 +201,23 @@
     "collage-stopmotion",
     "ink-vermilion",
     "shadow-puppet",
+    "one-line-kinetic",
     "papercraft-diorama",
-    "risograph-zine",
-    "starlight-noir",
-    "ukiyoe-woodblock",
     "rubber-hose-film",
-    "one-line-kinetic"
+    "risograph-zine",
+    "ukiyoe-woodblock",
+    "starlight-noir"
   ],
   "attribution": {
     "lyricsAndStoryboard": {
-      "en": "Original Chinese lyrics and multi-style storyboards authored for Versecut (MIT / CC0, free to redistribute).",
-      "zh": "本示范工程中文歌词与多风格分镜均为 Versecut 原创编写（MIT / CC0，可自由再分发）。"
+      "en": "Original Chinese showcase lyrics & storyboards (Rainy Window Sill) and English contrast example (Midnight Express) authored for Versecut under MIT / CC0.",
+      "zh": "中文示范《雨后窗台》原创歌词与分镜、英文对照范例《Midnight Express》均为 Versecut 原创编写（MIT / CC0）。"
     },
     "audioTrack": {
-      "en": "Demo vocal & piano track (`demo-vocals.wav`) synthesized from the original lyrics using the open-source DiffRhythm 2 model (Apache-2.0 model license) and mastered to 48 kHz stereo -14 LUFS. Disclosed transparently as AI-synthesized vocals.",
-      "zh": "示范演唱与钢琴音轨（`demo-vocals.wav`）使用开源模型 DiffRhythm 2（模型许可为 Apache-2.0）依据原创歌词生成，并经 48 kHz 立体声 -14 LUFS 母带处理；在此透明披露其 AI 演唱来源。"
+      "en": "A-Side vocal & piano track (`demo-vocals.ogg`) synthesized from the original lyrics via open-source DiffRhythm 2 (Apache-2.0 model license) at 48 kHz stereo -14 LUFS. B-Side track (`midnight-express.ogg`) uses a locally synthesized formant lead & rhythm backing for transparent tempo demonstration.",
+      "zh": "A 面《雨后窗台》演唱音轨（`demo-vocals.ogg`）基于开源模型 DiffRhythm 2（Apache-2.0 模型许可）按原创歌词生成（48 kHz 立体声 -14 LUFS）；B 面《Midnight Express》音轨（`midnight-express.ogg`）为本地程序合成元音导唱与伴奏，专用于快节奏运镜对照展示。"
     },
-    "repoUrl": "https://github.com/suozi44/versecut",
-    "license": "MIT"
+    "license": "MIT",
+    "repoUrl": "https://github.com/suozi44/versecut"
   }
 }

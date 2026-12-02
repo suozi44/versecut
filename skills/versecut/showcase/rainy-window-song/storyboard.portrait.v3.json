@@ -8,8 +8,8 @@
     "endSec": 46
   },
   "audio": {
-    "path": "audio/demo-vocals.wav",
-    "sha256": "29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8",
+    "path": "audio/demo-vocals.ogg",
+    "sha256": "efdd1d377c76b6a91719ec9c141d15919cfa5a57a55987244a39e3b2442c6f08",
     "durationSec": 46,
     "sourceOffsetSec": 0,
     "license": "原创中文歌词：MIT / CC0。人声与钢琴母带由 Apache-2.0 开源模型 DiffRhythm 2（谛韵）生成；Apache-2.0 指模型许可。"
@@ -796,14 +796,14 @@
       "x": 440,
       "y": 1135,
       "z": 1.24,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 4.81,
       "x": 593,
       "y": 1040,
       "z": 1.16,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 6.73,
@@ -817,14 +817,14 @@
       "x": 554,
       "y": 1074.8,
       "z": 1.13,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 11.12,
       "x": 463,
       "y": 1170.8,
       "z": 1.23,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 13.33,
@@ -838,14 +838,14 @@
       "x": 468,
       "y": 1180.4,
       "z": 1.24,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 17.49,
       "x": 600.2,
       "y": 1074.8,
       "z": 1.13,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 19.92,
@@ -859,14 +859,14 @@
       "x": 602,
       "y": 1084.4,
       "z": 1.14,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 23.77,
       "x": 476,
       "y": 1190,
       "z": 1.25,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 25.46,
@@ -880,14 +880,14 @@
       "x": 425,
       "y": 1199.6,
       "z": 1.26,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 29.55,
       "x": 605,
       "y": 1084.4,
       "z": 1.14,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 31.5,
@@ -902,7 +902,7 @@
       "y": 1084.4,
       "z": 1.14,
       "type": "PUNCH",
-      "punchAmp": 0.018,
+      "punchAmp": 0.02,
       "punchDur": 0.36
     },
     {
@@ -910,7 +910,7 @@
       "x": 427,
       "y": 1138,
       "z": 1.24,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 36.92,
@@ -924,14 +924,14 @@
       "x": 448,
       "y": 1140,
       "z": 1.25,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 40.37,
       "x": 609,
       "y": 1051,
       "z": 1.15,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     },
     {
       "t": 42.46,
@@ -945,14 +945,14 @@
       "x": 602,
       "y": 1044,
       "z": 1.14,
-      "type": "PUSH"
+      "type": "TRACK"
     },
     {
       "t": 46,
       "x": 470,
       "y": 1090,
       "z": 1.19,
-      "type": "PUSH"
+      "type": "PULL_BACK"
     }
   ],
   "optionalFoley": []

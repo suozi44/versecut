@@ -24,7 +24,7 @@ import { publishReceipt } from './release-receipt.mjs';
 
 const skill = fileURLToPath(new URL('../../skills/versecut/', import.meta.url));
 const project = path.join(skill, 'showcase', 'rainy-window-song'),
-  hash = '29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8';
+  hash = 'efdd1d377c76b6a91719ec9c141d15919cfa5a57a55987244a39e3b2442c6f08';
 const args = process.argv.slice(2),
   full = args.includes('--full'),
   dirs = args.filter((a) => a !== '--full');

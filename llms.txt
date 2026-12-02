@@ -40,10 +40,10 @@ If the user only asked to install Versecut, stop here.
 ## Key repository references
 
 - [README (English)](https://github.com/suozi44/versecut/blob/main/README.md) · [简体中文说明](https://github.com/suozi44/versecut/blob/main/README.zh-CN.md)
-- [Getting Started](https://github.com/suozi44/versecut/blob/main/GETTING-STARTED.md)
+- [Getting Started](https://github.com/suozi44/versecut/blob/main/docs/getting-started.md)
 - [Director Skill Entry (`SKILL.md`)](https://github.com/suozi44/versecut/blob/main/skills/versecut/SKILL.md)
 - [Core CLI & Contract Reference](https://github.com/suozi44/versecut/blob/main/skills/versecut/core/README.md)
 - [Universal NLE Handoff Guide (`edit-kit`)](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md)
 - [Optional Local MCP Adapter (`adapters/mcp/`)](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md)
-- [Long-Term Roadmap](https://github.com/suozi44/versecut/blob/main/ROADMAP.md)
-- [Security & Local Footprint](https://github.com/suozi44/versecut/blob/main/SECURITY.md)
+- [Long-Term Roadmap](https://github.com/suozi44/versecut/blob/main/docs/roadmap.md)
+- [Security & Local Footprint](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md)

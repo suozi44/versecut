@@ -183,84 +183,34 @@ function drawPixelChest(g, x, y, openAmt = 0) {
   }
 }
 
-function drawRpgHud(g, pw, ph, { combo = 9, hitVal = "999", isBoss = false, tSec = 0, beat = 0, targetX = 160, targetY = 76 }) {
-  // Inset HUD strictly inside 12% camera-safe margin so 1.25x zoom NEVER crops HP/LV1/COMBO!
+function drawRpgHud(g, pw, ph, { tSec = 0, beat = 0, targetX = 160, targetY = 76 }) {
+  // Restrained cinema-RPG top-left HP gauge inside 12% camera-safe margin (no cluttered BOSS/COMBO/999 overlays)
   const mx = Math.round(pw * 0.12);
   const my = Math.round(ph * 0.12);
 
-  // Top-left HP / LV1 RPG frame
-  pxRect(g, mx, my, 68, 24, "#121024");
-  pxRect(g, mx + 1, my + 1, 66, 22, "#FFFCE8");
-  pxRect(g, mx + 2, my + 2, 64, 20, "#1E2042");
+  pxRect(g, mx, my, 64, 13, "#121024");
+  pxRect(g, mx + 1, my + 1, 62, 11, "#FFFCE8");
+  pxRect(g, mx + 2, my + 2, 60, 9, "#1E2042");
 
   g.fillStyle = "#FFFCE8";
-  g.font = "bold 7px monospace";
-  g.fillText("HP", mx + 5, my + 10);
-  pxRect(g, mx + 18, my + 5, 44, 5, "#121024");
-  pxRect(g, mx + 19, my + 6, 42, 3, "#60A842");
-  pxRect(g, mx + 19, my + 6, 42, 1, "#9CD658");
-  for (let s = 1; s < 5; s++) pxRect(g, mx + 19 + s * 8, my + 6, 1, 3, "#1E2042");
+  g.font = "bold 6px monospace";
+  g.fillText("HP", mx + 5, my + 8.5);
+  pxRect(g, mx + 17, my + 4, 41, 5, "#121024");
+  const fillW = Math.round(35 + Math.sin(tSec * 1.2) * 3);
+  pxRect(g, mx + 18, my + 5, fillW, 3, "#60A842");
+  pxRect(g, mx + 18, my + 5, fillW, 1, "#9CD658");
+  for (let s = 1; s < 5; s++) pxRect(g, mx + 18 + s * 8, my + 5, 1, 3, "#1E2042");
 
-  g.fillStyle = "#FCD652";
-  g.fillText("LV1", mx + 5, my + 18);
-  pxRect(g, mx + 23, my + 14, 34, 4, "#121024");
-  pxRect(g, mx + 24, my + 15, Math.round(14 + (Math.sin(tSec * 1.4) * 0.5 + 0.5) * 18), 2, "#F8A430");
-
-  // Optional Boss Bar inside safe top band
-  if (isBoss) {
-    const bx = Math.round(pw * 0.48);
-    const bw2 = Math.round(pw * 0.34);
-    pxRect(g, bx, my + 2, bw2, 9, "#121024");
-    pxRect(g, bx + 1, my + 3, bw2 - 2, 7, "#362A44");
-    const hpW = Math.max(8, (bw2 - 4) * (0.72 - 0.25 * Math.sin(tSec * 0.9)));
-    pxRect(g, bx + 2, my + 4, hpW, 5, "#D83E36");
-    pxRect(g, bx + 2, my + 4, hpW, 2, "#F4928E");
-    g.fillStyle = "#F4928E";
-    g.font = "bold 7px monospace";
-    g.fillText("BOSS", bx - 22, my + 9);
-  }
-
-  // Top-right COMBO counter inside safe margin
-  const rx = pw - mx - 8;
-  g.save();
-  g.textAlign = "right";
-  g.font = "bold 14px monospace";
-  g.fillStyle = "#121024";
-  g.fillText(String(combo), rx, my + 24);
-  g.fillStyle = "#5C94E0";
-  g.fillText(String(combo), rx - 1, my + 23);
-  g.fillStyle = "#FFFCE8";
-  g.font = "bold 8px monospace";
-  g.fillText("COMBO", rx, my + 34);
-  g.restore();
-
-  // Beat-timed shrinking rhythm judgment circle
+  // Subtle beat-synced lantern sparkle ring
   const pulseFrac = 1 - ((tSec * 2) % 1);
-  const ringR = 8 + pulseFrac * 18;
+  const ringR = 6 + pulseFrac * 10 + beat * 3;
   g.save();
-  g.strokeStyle = pulseFrac < 0.25 ? "#FFF29A" : "#F8A430";
-  g.lineWidth = 1.5;
+  g.globalAlpha = 0.42 * (1 - pulseFrac * 0.6);
+  g.strokeStyle = "#FFF29A";
+  g.lineWidth = 1;
   g.beginPath();
   g.arc(targetX, targetY, ringR, 0, Math.PI * 2);
   g.stroke();
-  g.strokeStyle = "#26BCC4";
-  g.beginPath();
-  g.arc(targetX, targetY, 8, 0, Math.PI * 2);
-  g.stroke();
-  g.restore();
-
-  // Bouncing pixel damage/PERFECT popup on beats
-  const popY = targetY + 12 - beat * 8;
-  g.save();
-  g.font = "bold 16px monospace";
-  g.textAlign = "center";
-  const txt = beat > 0.35 ? "PERFECT!" : hitVal;
-  for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) {
-    g.fillStyle = "#962226";
-    g.fillText(txt, targetX + 24 + ox, popY + oy);
-  }
-  g.fillStyle = "#FFF29A";
-  g.fillText(txt, targetX + 24, popY);
   g.restore();
 }
 

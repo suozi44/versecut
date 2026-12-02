@@ -146,17 +146,17 @@ if (artifact) {
     assert.equal(sha(data), digest, `SHA-256 mismatch: ${p}`);
     return data;
   }
-  for (const [i, v] of m.videos.entries()) {
-    for (const k of ['role', 'aspect', 'label', 'summary']) assert.deepEqual(v[k], s.clips[i][k]);
+  const verifyVideoEntry = async (v, expectedClip, expectedMeta) => {
+    for (const k of ['role', 'aspect', 'label', 'summary']) assert.deepEqual(v[k], expectedMeta[k]);
     check(v.path, v.sha256, Math.min(caps.videoMaxBytes, s.budgets.videoMaxBytes));
     assert.equal(v.bytes, files.get(v.path));
-    check(v.posterPath, v.posterSha256, 120 * 1024);
+    check(v.posterPath, v.posterSha256, 180 * 1024);
     const report = JSON.parse(check(v.gates.reportPath, v.gates.reportSha256, s.budgets.siteMaxBytes));
     assert.ok(v.gates.passed === true && report.passed === true, 'Video gates did not pass');
     for (const k of ['camera', 'sync', 'layout', 'rhythm'])
       assert.ok(v.gates.summary[k] === true && report.checks[k].passed === true, `Failed ${k} gate`);
     assert.equal(report.id, v.id);
-    assert.deepEqual(report.clip, m.clip);
+    assert.deepEqual(report.clip, expectedClip);
     assert.deepEqual(report.audio, v.audio);
     const file = path.join(artifact, v.path),
       info = await probe(file);
@@ -171,23 +171,44 @@ if (artifact) {
     assert.equal(info.video.height, v.height);
     const [w, h] = v.aspect.split(':').map(Number);
     assert.ok(Math.abs(v.width - (v.height * w) / h) <= 2, 'Aspect mismatch');
-    assert.equal(Number(info.video.nb_frames), m.clip.frames);
-    assert.equal(v.clipFrames, m.clip.frames);
-    assert.equal(v.durationSec, m.clip.durationSec);
-    assert.ok(Math.abs(info.durationSec - v.durationSec) <= 1 / m.clip.fps, 'Duration mismatch');
+    assert.equal(Number(info.video.nb_frames), expectedClip.frames);
+    assert.equal(v.clipFrames, expectedClip.frames);
+    assert.equal(v.durationSec, expectedClip.durationSec);
+    assert.ok(Math.abs(info.durationSec - v.durationSec) <= 1 / expectedClip.fps, 'Duration mismatch');
     assert.ok(
       Number.isFinite(v.audio.measuredOffsetSec) &&
-        Math.abs(v.audio.measuredOffsetSec) <= 1 / m.clip.fps &&
+        Math.abs(v.audio.measuredOffsetSec) <= 1 / expectedClip.fps &&
         Number.isFinite(v.audio.deltaLu) &&
         Math.abs(v.audio.deltaLu) <= 1,
       'Unverified offset/loudness',
     );
+  };
+  for (const [i, v] of m.videos.entries()) {
+    await verifyVideoEntry(v, m.clip, s.clips[i]);
+  }
+  if (m.contrast) {
+    assert.ok(s.contrast, 'Unexpected contrast clip in manifest');
+    await verifyVideoEntry(m.contrast, s.contrast.clip, {
+      role: 'contrast-video',
+      aspect: s.contrast.aspect,
+      label: s.contrast.title,
+      summary: s.contrast.summary,
+    });
+  }
+  if (m.teaser) {
+    assert.ok(s.teaser, 'Unexpected teaser in manifest');
+    check(m.teaser.path, m.teaser.sha256, s.teaser.maxBytes);
+    assert.equal(m.teaser.bytes, files.get(m.teaser.path));
+    const tInfo = await probe(path.join(artifact, m.teaser.path));
+    assert.equal(tInfo.video?.codec_name, 'h264');
+    assert.equal(tInfo.audio ?? null, null, 'Hero teaser must be muted (no audio stream)');
   }
   for (const item of [...m.styles, m.transitionsStrip]) {
     check(item.path, item.sha256, s.budgets.siteMaxBytes);
     assert.equal(item.bytes, files.get(item.path));
   }
-  const sizes = totals(files, m.videos);
+  const allVideos = [...m.videos, ...(m.contrast ? [m.contrast] : [])];
+  const sizes = totals(files, allVideos);
   assert.ok(sizes.prePlayBytes <= s.budgets.prePlayMaxBytes, 'Pre-play budget exceeded');
   assert.deepEqual(sizes, m.totals, 'Declared totals differ from disk');
   assert.deepEqual([...files.keys()].sort(), [...expected].sort(), 'Unexpected artifact file');

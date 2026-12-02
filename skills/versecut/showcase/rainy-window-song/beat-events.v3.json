@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "audioSha256": "29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8",
+  "audioSha256": "efdd1d377c76b6a91719ec9c141d15919cfa5a57a55987244a39e3b2442c6f08",
   "sourceOffsetSec": 0,
   "clipDurationSec": 46,
   "timeBase": "clip-local-seconds",
@@ -8,741 +8,741 @@
     "onsets": [
       {
         "tSec": 0.11,
-        "strength": 0.067283,
-        "lowStrength": 0.001405,
-        "rmsDb": -32.67
+        "strength": 0.066321,
+        "lowStrength": 0.001356,
+        "rmsDb": -32.78
       },
       {
         "tSec": 0.62,
-        "strength": 0.040045,
-        "lowStrength": 0.001882,
-        "rmsDb": -26.86
+        "strength": 0.038928,
+        "lowStrength": 0.002099,
+        "rmsDb": -26.82
+      },
+      {
+        "tSec": 0.74,
+        "strength": 0.017514,
+        "lowStrength": 0.003067,
+        "rmsDb": -27.99
       },
       {
         "tSec": 1.23,
-        "strength": 0.396904,
-        "lowStrength": 0.007032,
-        "rmsDb": -14.34
+        "strength": 0.397487,
+        "lowStrength": 0.007773,
+        "rmsDb": -14.38
       },
       {
         "tSec": 1.77,
-        "strength": 0.211035,
-        "lowStrength": 0.003402,
-        "rmsDb": -20.56
+        "strength": 0.208705,
+        "lowStrength": 0.003414,
+        "rmsDb": -20.55
       },
       {
         "tSec": 1.86,
-        "strength": 0.031127,
-        "lowStrength": 0.003557,
-        "rmsDb": -24.36
+        "strength": 0.032507,
+        "lowStrength": 0.00354,
+        "rmsDb": -24.38
       },
       {
         "tSec": 2.33,
-        "strength": 0.357451,
-        "lowStrength": 0.020947,
-        "rmsDb": -15.79
+        "strength": 0.353713,
+        "lowStrength": 0.020751,
+        "rmsDb": -15.81
+      },
+      {
+        "tSec": 2.49,
+        "strength": 0.02379,
+        "lowStrength": 0.00556,
+        "rmsDb": -21.97
       },
       {
         "tSec": 2.94,
-        "strength": 0.146437,
-        "lowStrength": 0.001431,
-        "rmsDb": -13.04
+        "strength": 0.146762,
+        "lowStrength": 0.001641,
+        "rmsDb": -12.97
       },
       {
         "tSec": 3.15,
-        "strength": 0.208141,
-        "lowStrength": 0.000577,
-        "rmsDb": -16.12
+        "strength": 0.206671,
+        "lowStrength": 0.0006,
+        "rmsDb": -16.07
       },
       {
         "tSec": 3.4,
-        "strength": 0.268414,
-        "lowStrength": 0.022943,
-        "rmsDb": -18.23
+        "strength": 0.263197,
+        "lowStrength": 0.0225,
+        "rmsDb": -18.39
       },
       {
         "tSec": 3.49,
-        "strength": 0.262052,
-        "lowStrength": 0.000333,
-        "rmsDb": -14.9
+        "strength": 0.260683,
+        "lowStrength": 0.000401,
+        "rmsDb": -14.91
       },
       {
         "tSec": 3.81,
-        "strength": 0.176189,
-        "lowStrength": 0.000622,
-        "rmsDb": -19.08
+        "strength": 0.173639,
+        "lowStrength": 0.000719,
+        "rmsDb": -19.19
       },
       {
         "tSec": 3.97,
-        "strength": 0.089667,
-        "lowStrength": 0.003323,
+        "strength": 0.090534,
+        "lowStrength": 0.003539,
         "rmsDb": -19.89
       },
       {
         "tSec": 4.51,
-        "strength": 0.181091,
-        "lowStrength": 0.004055,
-        "rmsDb": -18.19
+        "strength": 0.179018,
+        "lowStrength": 0.004252,
+        "rmsDb": -18.23
       },
       {
         "tSec": 4.81,
-        "strength": 0.119976,
-        "lowStrength": 0.000112,
-        "rmsDb": -16.88
+        "strength": 0.120247,
+        "lowStrength": 0.000048,
+        "rmsDb": -16.87
       },
       {
         "tSec": 5.27,
-        "strength": 0.14215,
-        "lowStrength": 0.000407,
-        "rmsDb": -22.42
+        "strength": 0.133688,
+        "lowStrength": 0.000405,
+        "rmsDb": -22.79
       },
       {
         "tSec": 5.45,
-        "strength": 0.202224,
-        "lowStrength": 0.000321,
-        "rmsDb": -17.73
+        "strength": 0.200808,
+        "lowStrength": 0.000342,
+        "rmsDb": -17.74
       },
       {
-        "tSec": 5.63,
-        "strength": 0.171162,
-        "lowStrength": 0.011127,
-        "rmsDb": -17.08
+        "tSec": 5.64,
+        "strength": 0.168533,
+        "lowStrength": 0.009487,
+        "rmsDb": -16.51
       },
       {
         "tSec": 6.18,
-        "strength": 0.040606,
-        "lowStrength": 0.000935,
-        "rmsDb": -26.17
+        "strength": 0.038981,
+        "lowStrength": 0.001784,
+        "rmsDb": -26.24
       },
       {
         "tSec": 6.73,
-        "strength": 0.224209,
-        "lowStrength": 0.003428,
-        "rmsDb": -16.79
+        "strength": 0.22193,
+        "lowStrength": 0.003618,
+        "rmsDb": -16.83
       },
       {
         "tSec": 7.22,
-        "strength": 0.104348,
-        "lowStrength": 0.001528,
-        "rmsDb": -25.51
+        "strength": 0.103554,
+        "lowStrength": 0.001765,
+        "rmsDb": -25.66
       },
       {
         "tSec": 7.34,
-        "strength": 0.136609,
-        "lowStrength": 0.0005,
-        "rmsDb": -16.49
+        "strength": 0.136916,
+        "lowStrength": 0.000475,
+        "rmsDb": -16.47
       },
       {
         "tSec": 7.5,
-        "strength": 0.107864,
-        "lowStrength": 0.001275,
-        "rmsDb": -21.28
+        "strength": 0.108125,
+        "lowStrength": 0.00133,
+        "rmsDb": -21.7
       },
       {
         "tSec": 7.85,
-        "strength": 0.314011,
-        "lowStrength": 0.040491,
-        "rmsDb": -15.63
+        "strength": 0.307308,
+        "lowStrength": 0.039646,
+        "rmsDb": -15.72
       },
       {
         "tSec": 8.29,
-        "strength": 0.119269,
-        "lowStrength": 0.001687,
-        "rmsDb": -21.02
+        "strength": 0.119331,
+        "lowStrength": 0.001726,
+        "rmsDb": -21.01
       },
       {
         "tSec": 8.96,
-        "strength": 0.22109,
-        "lowStrength": 0.007553,
-        "rmsDb": -16.82
+        "strength": 0.221458,
+        "lowStrength": 0.007586,
+        "rmsDb": -16.86
       },
       {
         "tSec": 9.22,
-        "strength": 0.080999,
-        "lowStrength": 0.000306,
-        "rmsDb": -18.21
+        "strength": 0.081387,
+        "lowStrength": 0.00027,
+        "rmsDb": -18.18
       },
       {
         "tSec": 9.49,
-        "strength": 0.088102,
-        "lowStrength": 0.000718,
-        "rmsDb": -19.55
+        "strength": 0.08916,
+        "lowStrength": 0.000817,
+        "rmsDb": -19.51
       },
       {
         "tSec": 9.73,
-        "strength": 0.146319,
-        "lowStrength": 0.00118,
-        "rmsDb": -22.27
+        "strength": 0.146905,
+        "lowStrength": 0.001124,
+        "rmsDb": -22.23
       },
       {
         "tSec": 9.88,
-        "strength": 0.100463,
-        "lowStrength": 0.000256,
+        "strength": 0.100385,
+        "lowStrength": 0.000291,
         "rmsDb": -15.62
       },
       {
         "tSec": 10.03,
-        "strength": 0.323834,
-        "lowStrength": 0.038451,
-        "rmsDb": -15.44
+        "strength": 0.324507,
+        "lowStrength": 0.03872,
+        "rmsDb": -15.5
       },
       {
         "tSec": 10.59,
-        "strength": 0.038112,
-        "lowStrength": 0.000368,
-        "rmsDb": -27.22
+        "strength": 0.03749,
+        "lowStrength": 0.00046,
+        "rmsDb": -27.33
       },
       {
         "tSec": 11.12,
-        "strength": 0.156525,
-        "lowStrength": 0.007641,
-        "rmsDb": -21.58
+        "strength": 0.15466,
+        "lowStrength": 0.007616,
+        "rmsDb": -21.66
+      },
+      {
+        "tSec": 11.39,
+        "strength": 0.031197,
+        "lowStrength": 0.006715,
+        "rmsDb": -26.91
       },
       {
         "tSec": 11.69,
-        "strength": 0.142138,
-        "lowStrength": 0.009153,
-        "rmsDb": -16.06
+        "strength": 0.138258,
+        "lowStrength": 0.008562,
+        "rmsDb": -15.97
       },
       {
         "tSec": 11.98,
-        "strength": 0.26948,
-        "lowStrength": 0.004504,
-        "rmsDb": -17.44
+        "strength": 0.269422,
+        "lowStrength": 0.004701,
+        "rmsDb": -17.48
       },
       {
         "tSec": 12.21,
-        "strength": 0.251785,
-        "lowStrength": 0.005319,
-        "rmsDb": -19.07
+        "strength": 0.245201,
+        "lowStrength": 0.00485,
+        "rmsDb": -19.1
       },
       {
         "tSec": 12.7,
-        "strength": 0.146658,
-        "lowStrength": 0.002156,
-        "rmsDb": -16.35
+        "strength": 0.146252,
+        "lowStrength": 0.002252,
+        "rmsDb": -16.33
       },
       {
         "tSec": 13.33,
-        "strength": 0.231821,
-        "lowStrength": 0.004065,
-        "rmsDb": -17.73
+        "strength": 0.22989,
+        "lowStrength": 0.004191,
+        "rmsDb": -17.79
       },
       {
         "tSec": 13.59,
-        "strength": 0.117578,
-        "lowStrength": 0.000304,
+        "strength": 0.116303,
+        "lowStrength": 0.000439,
         "rmsDb": -18.13
       },
       {
         "tSec": 13.85,
-        "strength": 0.102486,
-        "lowStrength": 0.000366,
-        "rmsDb": -22.23
+        "strength": 0.101765,
+        "lowStrength": 0.000322,
+        "rmsDb": -22.62
       },
       {
         "tSec": 14.25,
-        "strength": 0.115608,
-        "lowStrength": 0.000328,
-        "rmsDb": -20.36
+        "strength": 0.115218,
+        "lowStrength": 0.000397,
+        "rmsDb": -20.3
       },
       {
         "tSec": 14.45,
-        "strength": 0.183247,
-        "lowStrength": 0.012114,
+        "strength": 0.177339,
+        "lowStrength": 0.012104,
         "rmsDb": -14.49
       },
       {
         "tSec": 14.99,
-        "strength": 0.028481,
-        "lowStrength": 0.000869,
-        "rmsDb": -28.24
+        "strength": 0.028115,
+        "lowStrength": 0.00097,
+        "rmsDb": -28.33
       },
       {
         "tSec": 15.53,
-        "strength": 0.148846,
-        "lowStrength": 0.005832,
-        "rmsDb": -22.68
+        "strength": 0.148826,
+        "lowStrength": 0.005562,
+        "rmsDb": -22.7
       },
       {
         "tSec": 16.08,
-        "strength": 0.195577,
-        "lowStrength": 0.000723,
+        "strength": 0.196331,
+        "lowStrength": 0.000787,
         "rmsDb": -17.92
       },
       {
         "tSec": 16.41,
-        "strength": 0.207639,
-        "lowStrength": 0.001306,
-        "rmsDb": -14.87
+        "strength": 0.204433,
+        "lowStrength": 0.001532,
+        "rmsDb": -14.9
       },
       {
         "tSec": 16.62,
-        "strength": 0.198387,
-        "lowStrength": 0.008152,
-        "rmsDb": -17.67
+        "strength": 0.202037,
+        "lowStrength": 0.00862,
+        "rmsDb": -17.7
       },
       {
         "tSec": 17.08,
-        "strength": 0.129499,
-        "lowStrength": 0.001194,
-        "rmsDb": -18.4
+        "strength": 0.127587,
+        "lowStrength": 0.001233,
+        "rmsDb": -18.52
       },
       {
         "tSec": 17.49,
-        "strength": 0.110467,
-        "lowStrength": 0.000977,
-        "rmsDb": -21.46
-      },
-      {
-        "tSec": 17.62,
-        "strength": 0.071198,
-        "lowStrength": 0.000762,
-        "rmsDb": -21.93
+        "strength": 0.111015,
+        "lowStrength": 0.001109,
+        "rmsDb": -21.42
       },
       {
         "tSec": 17.79,
-        "strength": 0.100697,
-        "lowStrength": 0.001298,
-        "rmsDb": -20.94
+        "strength": 0.101034,
+        "lowStrength": 0.001159,
+        "rmsDb": -20.92
       },
       {
         "tSec": 18.06,
-        "strength": 0.11062,
-        "lowStrength": 0.000322,
-        "rmsDb": -18.63
+        "strength": 0.109411,
+        "lowStrength": 0.000231,
+        "rmsDb": -18.61
       },
       {
         "tSec": 18.58,
-        "strength": 0.261586,
-        "lowStrength": 0.001291,
-        "rmsDb": -16.28
+        "strength": 0.262741,
+        "lowStrength": 0.001305,
+        "rmsDb": -16.26
       },
       {
         "tSec": 19.05,
-        "strength": 0.149753,
-        "lowStrength": 0.001026,
-        "rmsDb": -18.76
-      },
-      {
-        "tSec": 19.18,
-        "strength": 0.126239,
-        "lowStrength": 0.000453,
-        "rmsDb": -21.75
+        "strength": 0.14394,
+        "lowStrength": 0.000327,
+        "rmsDb": -18.9
       },
       {
         "tSec": 19.92,
-        "strength": 0.140465,
-        "lowStrength": 0.002535,
-        "rmsDb": -21.21
+        "strength": 0.138594,
+        "lowStrength": 0.002453,
+        "rmsDb": -21.11
       },
       {
         "tSec": 20.5,
-        "strength": 0.172868,
-        "lowStrength": 0.000278,
-        "rmsDb": -18.55
+        "strength": 0.173268,
+        "lowStrength": 0.000389,
+        "rmsDb": -18.51
       },
       {
         "tSec": 20.79,
-        "strength": 0.303548,
-        "lowStrength": 0.000602,
-        "rmsDb": -13.15
+        "strength": 0.29379,
+        "lowStrength": 0.000586,
+        "rmsDb": -13.21
       },
       {
         "tSec": 21.3,
-        "strength": 0.132368,
-        "lowStrength": 0.000459,
-        "rmsDb": -15.52
+        "strength": 0.132887,
+        "lowStrength": 0.000457,
+        "rmsDb": -15.48
       },
       {
         "tSec": 21.52,
-        "strength": 0.075199,
-        "lowStrength": 0.000077,
-        "rmsDb": -17.04
+        "strength": 0.075798,
+        "lowStrength": 0.000424,
+        "rmsDb": -17.03
       },
       {
         "tSec": 22.13,
-        "strength": 0.226263,
-        "lowStrength": 0.006032,
-        "rmsDb": -19.61
+        "strength": 0.216002,
+        "lowStrength": 0.005733,
+        "rmsDb": -20.04
       },
       {
         "tSec": 22.68,
-        "strength": 0.147538,
-        "lowStrength": 0.000873,
-        "rmsDb": -16.2
+        "strength": 0.146581,
+        "lowStrength": 0.000926,
+        "rmsDb": -16.18
       },
       {
         "tSec": 22.9,
-        "strength": 0.157951,
-        "lowStrength": 0.000106,
-        "rmsDb": -20.43
+        "strength": 0.156534,
+        "lowStrength": 0.000193,
+        "rmsDb": -21.03
       },
       {
         "tSec": 23.05,
-        "strength": 0.234911,
-        "lowStrength": 0.000367,
-        "rmsDb": -17.1
+        "strength": 0.231271,
+        "lowStrength": 0.000342,
+        "rmsDb": -17.11
       },
       {
         "tSec": 23.77,
-        "strength": 0.037844,
-        "lowStrength": 0.001998,
-        "rmsDb": -27.29
+        "strength": 0.037985,
+        "lowStrength": 0.001874,
+        "rmsDb": -27.2
       },
       {
         "tSec": 24.3,
-        "strength": 0.145746,
-        "lowStrength": 0.006197,
-        "rmsDb": -22.5
+        "strength": 0.141796,
+        "lowStrength": 0.006154,
+        "rmsDb": -22.62
       },
       {
         "tSec": 24.88,
-        "strength": 0.124114,
-        "lowStrength": 0.00179,
-        "rmsDb": -21.38
+        "strength": 0.125723,
+        "lowStrength": 0.001974,
+        "rmsDb": -21.43
       },
       {
         "tSec": 25.1,
-        "strength": 0.138553,
-        "lowStrength": 0.000192,
-        "rmsDb": -19.84
+        "strength": 0.138124,
+        "lowStrength": 0.000183,
+        "rmsDb": -19.88
       },
       {
         "tSec": 25.46,
-        "strength": 0.142114,
-        "lowStrength": 0.001842,
-        "rmsDb": -18.65
+        "strength": 0.144229,
+        "lowStrength": 0.002182,
+        "rmsDb": -18.75
       },
       {
         "tSec": 25.83,
-        "strength": 0.199989,
-        "lowStrength": 0.000169,
+        "strength": 0.197515,
+        "lowStrength": 0.000202,
         "rmsDb": -16.94
       },
       {
         "tSec": 26.09,
-        "strength": 0.105773,
-        "lowStrength": 0.001036,
-        "rmsDb": -15.97
+        "strength": 0.104192,
+        "lowStrength": 0.001034,
+        "rmsDb": -15.98
       },
       {
         "tSec": 26.25,
-        "strength": 0.134113,
-        "lowStrength": 0.001661,
-        "rmsDb": -20.75
+        "strength": 0.131664,
+        "lowStrength": 0.001581,
+        "rmsDb": -20.84
       },
       {
         "tSec": 26.45,
-        "strength": 0.225075,
-        "lowStrength": 0.001504,
-        "rmsDb": -19.22
+        "strength": 0.219464,
+        "lowStrength": 0.001456,
+        "rmsDb": -19.35
       },
       {
         "tSec": 26.58,
-        "strength": 0.159929,
-        "lowStrength": 0.000562,
-        "rmsDb": -17.44
+        "strength": 0.157673,
+        "lowStrength": 0.000228,
+        "rmsDb": -17.48
       },
       {
         "tSec": 26.78,
-        "strength": 0.157383,
-        "lowStrength": 0.000903,
-        "rmsDb": -18.02
+        "strength": 0.15584,
+        "lowStrength": 0.000976,
+        "rmsDb": -18.08
       },
       {
         "tSec": 27.03,
-        "strength": 0.196457,
-        "lowStrength": 0.003307,
-        "rmsDb": -25.12
+        "strength": 0.194958,
+        "lowStrength": 0.003369,
+        "rmsDb": -25.18
       },
       {
         "tSec": 27.12,
-        "strength": 0.135093,
-        "lowStrength": 0.000949,
+        "strength": 0.134248,
+        "lowStrength": 0.000807,
         "rmsDb": -21.61
       },
       {
         "tSec": 27.45,
-        "strength": 0.142336,
-        "lowStrength": 0.000724,
-        "rmsDb": -15.59
+        "strength": 0.144273,
+        "lowStrength": 0.000837,
+        "rmsDb": -15.5
       },
       {
         "tSec": 27.63,
-        "strength": 0.204707,
-        "lowStrength": 0.005635,
-        "rmsDb": -16.28
+        "strength": 0.199215,
+        "lowStrength": 0.005492,
+        "rmsDb": -16.27
       },
       {
         "tSec": 28.01,
-        "strength": 0.112218,
-        "lowStrength": 0.001028,
-        "rmsDb": -20.78
+        "strength": 0.112499,
+        "lowStrength": 0.001029,
+        "rmsDb": -20.82
       },
       {
         "tSec": 28.7,
-        "strength": 0.185946,
-        "lowStrength": 0.006373,
-        "rmsDb": -20.53
+        "strength": 0.185321,
+        "lowStrength": 0.006345,
+        "rmsDb": -20.61
       },
       {
         "tSec": 28.79,
-        "strength": 0.034375,
-        "lowStrength": 0.005502,
-        "rmsDb": -24.19
+        "strength": 0.03581,
+        "lowStrength": 0.005643,
+        "rmsDb": -24.28
       },
       {
         "tSec": 29.3,
-        "strength": 0.124445,
-        "lowStrength": 0.000977,
-        "rmsDb": -16.99
+        "strength": 0.127954,
+        "lowStrength": 0.001032,
+        "rmsDb": -16.95
       },
       {
         "tSec": 29.55,
-        "strength": 0.138283,
-        "lowStrength": 0.000202,
-        "rmsDb": -12.86
+        "strength": 0.137526,
+        "lowStrength": 0.000133,
+        "rmsDb": -12.82
       },
       {
         "tSec": 29.8,
-        "strength": 0.297209,
-        "lowStrength": 0.001869,
-        "rmsDb": -15.99
+        "strength": 0.279494,
+        "lowStrength": 0.001822,
+        "rmsDb": -16.33
       },
       {
         "tSec": 30.19,
-        "strength": 0.136521,
-        "lowStrength": 0.001711,
-        "rmsDb": -21.59
+        "strength": 0.135849,
+        "lowStrength": 0.0016,
+        "rmsDb": -21.66
       },
       {
         "tSec": 30.59,
-        "strength": 0.14759,
-        "lowStrength": 0.000773,
-        "rmsDb": -22.58
+        "strength": 0.141618,
+        "lowStrength": 0.000812,
+        "rmsDb": -22.89
       },
       {
         "tSec": 30.84,
-        "strength": 0.268036,
-        "lowStrength": 0.001339,
-        "rmsDb": -17.78
+        "strength": 0.264859,
+        "lowStrength": 0.001349,
+        "rmsDb": -17.83
       },
       {
         "tSec": 30.96,
-        "strength": 0.131398,
+        "strength": 0.134301,
         "lowStrength": 0,
-        "rmsDb": -16.11
+        "rmsDb": -16.23
       },
       {
-        "tSec": 31.5,
-        "strength": 0.204405,
-        "lowStrength": 0.000858,
-        "rmsDb": -17.12
+        "tSec": 31.48,
+        "strength": 0.201134,
+        "lowStrength": 0.000878,
+        "rmsDb": -22.48
       },
       {
         "tSec": 31.81,
-        "strength": 0.167792,
-        "lowStrength": 0.000149,
-        "rmsDb": -14.94
+        "strength": 0.169304,
+        "lowStrength": 0.000245,
+        "rmsDb": -14.93
       },
       {
         "tSec": 32.02,
-        "strength": 0.192563,
-        "lowStrength": 0.009314,
-        "rmsDb": -15.42
+        "strength": 0.190819,
+        "lowStrength": 0.00938,
+        "rmsDb": -15.45
       },
       {
         "tSec": 33.1,
-        "strength": 0.24328,
-        "lowStrength": 0.006203,
-        "rmsDb": -16.47
+        "strength": 0.239768,
+        "lowStrength": 0.006259,
+        "rmsDb": -16.53
       },
       {
         "tSec": 33.95,
-        "strength": 0.163543,
-        "lowStrength": 0.006412,
+        "strength": 0.160015,
+        "lowStrength": 0.006206,
         "rmsDb": -15.9
       },
       {
         "tSec": 34.23,
-        "strength": 0.239073,
-        "lowStrength": 0.011929,
-        "rmsDb": -14.21
+        "strength": 0.233497,
+        "lowStrength": 0.011442,
+        "rmsDb": -14.26
       },
       {
         "tSec": 34.64,
-        "strength": 0.088572,
-        "lowStrength": 0.001529,
-        "rmsDb": -18.65
+        "strength": 0.090008,
+        "lowStrength": 0.001499,
+        "rmsDb": -18.63
       },
       {
         "tSec": 34.94,
-        "strength": 0.098254,
-        "lowStrength": 0.000481,
-        "rmsDb": -16.48
+        "strength": 0.096697,
+        "lowStrength": 0.000287,
+        "rmsDb": -16.41
       },
       {
         "tSec": 35.05,
-        "strength": 0.161937,
-        "lowStrength": 0.000346,
-        "rmsDb": -18.79
+        "strength": 0.159514,
+        "lowStrength": 0.000332,
+        "rmsDb": -18.78
       },
       {
         "tSec": 35.26,
-        "strength": 0.20547,
-        "lowStrength": 0.001006,
-        "rmsDb": -16.55
+        "strength": 0.198983,
+        "lowStrength": 0.000904,
+        "rmsDb": -16.81
       },
       {
-        "tSec": 35.37,
-        "strength": 0.176187,
-        "lowStrength": 0.003646,
-        "rmsDb": -17.08
+        "tSec": 35.36,
+        "strength": 0.179032,
+        "lowStrength": 0.003567,
+        "rmsDb": -19.3
       },
       {
         "tSec": 35.61,
-        "strength": 0.143059,
-        "lowStrength": 0.000919,
-        "rmsDb": -15.94
+        "strength": 0.14333,
+        "lowStrength": 0.000905,
+        "rmsDb": -15.9
       },
       {
         "tSec": 35.85,
-        "strength": 0.206748,
-        "lowStrength": 0.001,
-        "rmsDb": -19.9
+        "strength": 0.204196,
+        "lowStrength": 0.001075,
+        "rmsDb": -19.98
       },
       {
         "tSec": 36.42,
-        "strength": 0.180962,
-        "lowStrength": 0.008367,
-        "rmsDb": -16.29
-      },
-      {
-        "tSec": 36.92,
-        "strength": 0.042249,
-        "lowStrength": 0.001891,
-        "rmsDb": -22.27
+        "strength": 0.18267,
+        "lowStrength": 0.008919,
+        "rmsDb": -16.28
       },
       {
         "tSec": 37.52,
-        "strength": 0.051745,
-        "lowStrength": 0.000731,
-        "rmsDb": -28
+        "strength": 0.051206,
+        "lowStrength": 0.000743,
+        "rmsDb": -28.07
       },
       {
         "tSec": 38.1,
-        "strength": 0.018727,
-        "lowStrength": 0.000235,
-        "rmsDb": -33.42
+        "strength": 0.018187,
+        "lowStrength": 0.000262,
+        "rmsDb": -33.5
       },
       {
         "tSec": 38.64,
-        "strength": 0.170145,
-        "lowStrength": 0.002848,
-        "rmsDb": -22.14
+        "strength": 0.166403,
+        "lowStrength": 0.002789,
+        "rmsDb": -22.35
       },
       {
         "tSec": 39.2,
-        "strength": 0.108676,
-        "lowStrength": 0.00015,
-        "rmsDb": -20.16
+        "strength": 0.107734,
+        "lowStrength": 0.000158,
+        "rmsDb": -20.15
       },
       {
         "tSec": 39.31,
-        "strength": 0.031337,
-        "lowStrength": 0.000233,
-        "rmsDb": -18.23
+        "strength": 0.03192,
+        "lowStrength": 0.000276,
+        "rmsDb": -18.2
       },
       {
         "tSec": 39.75,
-        "strength": 0.16222,
-        "lowStrength": 0.007712,
-        "rmsDb": -18.54
+        "strength": 0.161243,
+        "lowStrength": 0.007321,
+        "rmsDb": -18.63
       },
       {
         "tSec": 40.37,
-        "strength": 0.074665,
-        "lowStrength": 0.000556,
-        "rmsDb": -21.99
+        "strength": 0.075031,
+        "lowStrength": 0.000654,
+        "rmsDb": -22.02
       },
       {
         "tSec": 40.8,
-        "strength": 0.047302,
-        "lowStrength": 0.001146,
-        "rmsDb": -25.53
+        "strength": 0.046945,
+        "lowStrength": 0.001175,
+        "rmsDb": -25.52
       },
       {
         "tSec": 41.36,
-        "strength": 0.027911,
-        "lowStrength": 0.001095,
-        "rmsDb": -32.17
+        "strength": 0.028055,
+        "lowStrength": 0.001111,
+        "rmsDb": -32.15
       },
       {
         "tSec": 41.89,
-        "strength": 0.133882,
-        "lowStrength": 0.006776,
-        "rmsDb": -23.27
+        "strength": 0.133496,
+        "lowStrength": 0.007,
+        "rmsDb": -23.28
       },
       {
         "tSec": 42.46,
-        "strength": 0.018354,
-        "lowStrength": 0.001966,
-        "rmsDb": -30.84
+        "strength": 0.018237,
+        "lowStrength": 0.001956,
+        "rmsDb": -30.75
       },
       {
         "tSec": 43.06,
-        "strength": 0.273151,
-        "lowStrength": 0.009939,
-        "rmsDb": -13.03
+        "strength": 0.269092,
+        "lowStrength": 0.009631,
+        "rmsDb": -13.12
       },
       {
         "tSec": 43.21,
-        "strength": 0.096632,
-        "lowStrength": 0.00044,
-        "rmsDb": -12.23
+        "strength": 0.096719,
+        "lowStrength": 0.000405,
+        "rmsDb": -12.2
       },
       {
         "tSec": 43.6,
-        "strength": 0.061178,
-        "lowStrength": 0.000923,
-        "rmsDb": -18.34
+        "strength": 0.059444,
+        "lowStrength": 0.000874,
+        "rmsDb": -18.3
       },
       {
         "tSec": 44.03,
-        "strength": 0.227461,
-        "lowStrength": 0.002455,
-        "rmsDb": -20.98
+        "strength": 0.223491,
+        "lowStrength": 0.002327,
+        "rmsDb": -21.01
       },
       {
         "tSec": 44.15,
-        "strength": 0.108205,
-        "lowStrength": 0.000736,
-        "rmsDb": -23.19
+        "strength": 0.102255,
+        "lowStrength": 0.000901,
+        "rmsDb": -23.29
       },
       {
         "tSec": 44.46,
-        "strength": 0.062027,
-        "lowStrength": 0.000543,
-        "rmsDb": -21.35
+        "strength": 0.062228,
+        "lowStrength": 0.000675,
+        "rmsDb": -21.29
       },
       {
         "tSec": 44.75,
-        "strength": 0.0833,
-        "lowStrength": 0.001453,
-        "rmsDb": -23.3
+        "strength": 0.082837,
+        "lowStrength": 0.001388,
+        "rmsDb": -23.31
       },
       {
         "tSec": 44.87,
-        "strength": 0.053067,
-        "lowStrength": 0.000366,
-        "rmsDb": -24.25
+        "strength": 0.052075,
+        "lowStrength": 0.000268,
+        "rmsDb": -24.36
       },
       {
         "tSec": 45.24,
-        "strength": 0.096996,
-        "lowStrength": 0.002235,
-        "rmsDb": -23.78
+        "strength": 0.097947,
+        "lowStrength": 0.002371,
+        "rmsDb": -23.81
       }
     ],
     "strongOnsets": [
@@ -751,6 +751,7 @@
       7.85,
       10.03,
       11.98,
+      18.58,
       29.8,
       43.06
     ],
@@ -764,7 +765,7 @@
       3.49,
       3.97,
       4.51,
-      5.63,
+      5.64,
       6.18,
       6.73,
       7.34,
@@ -785,7 +786,6 @@
       16.08,
       16.62,
       17.08,
-      17.62,
       18.06,
       18.58,
       19.92,
@@ -805,14 +805,13 @@
       29.3,
       29.8,
       30.96,
-      31.5,
+      31.48,
       32.02,
       33.1,
       34.23,
       35.26,
       35.85,
       36.42,
-      36.92,
       37.52,
       38.1,
       38.64,
@@ -830,7 +829,7 @@
     ],
     "downbeats": [
       1.23,
-      5.63,
+      5.64,
       7.85,
       10.03,
       12.21,
@@ -851,7 +850,9 @@
     "quietAccents": [
       0.11,
       0.62,
+      0.74,
       1.86,
+      2.49,
       3.15,
       3.49,
       3.81,
@@ -868,16 +869,17 @@
       9.88,
       10.59,
       11.12,
+      11.39,
       13.59,
       13.85,
       14.25,
       14.99,
       15.53,
+      16.08,
       17.49,
-      17.62,
       17.79,
       18.06,
-      19.18,
+      19.05,
       19.92,
       20.5,
       20.79,
@@ -895,15 +897,16 @@
       27.03,
       27.12,
       28.01,
+      28.7,
       28.79,
       29.55,
       30.19,
       30.59,
       30.96,
+      31.48,
       31.81,
       34.94,
       35.05,
-      36.92,
       37.52,
       38.1,
       38.64,
@@ -971,53 +974,53 @@
         "pitchClass": 3,
         "chroma": [
           0,
+          0.0014,
+          0.001,
+          0.5244,
+          0.0572,
+          0,
+          0.2641,
           0.0002,
-          0.0011,
-          0.5231,
-          0.058,
-          0,
-          0.2688,
           0.0001,
-          0,
-          0.0006,
-          0.0008,
-          0.1472
+          0.0015,
+          0.0009,
+          0.1493
         ]
       },
       {
         "tSec": 0.25,
         "pitchClass": 3,
         "chroma": [
-          0,
-          0.0023,
           0.0001,
-          0.5338,
-          0.0167,
-          0.0071,
-          0.2263,
           0.0023,
-          0.0004,
+          0.0003,
+          0.5373,
+          0.0163,
+          0.0056,
+          0.2272,
+          0.0021,
+          0.0003,
           0,
-          0.0036,
-          0.2073
+          0.0034,
+          0.205
         ]
       },
       {
         "tSec": 0.5,
         "pitchClass": 3,
         "chroma": [
-          0.0002,
-          0.0011,
+          0.0003,
+          0.0012,
           0.0001,
-          0.5182,
-          0.0302,
+          0.5162,
+          0.0293,
           0,
-          0.1784,
-          0.0006,
-          0.001,
-          0.0002,
-          0.002,
-          0.268
+          0.1809,
+          0.0005,
+          0.0008,
+          0.0005,
+          0.0021,
+          0.2682
         ]
       },
       {
@@ -1025,17 +1028,17 @@
         "pitchClass": 3,
         "chroma": [
           0,
-          0.001,
-          0,
-          0.4266,
-          0.1376,
-          0,
-          0.2091,
           0.0009,
-          0.0166,
+          0.0001,
+          0.4299,
+          0.1235,
+          0.0134,
+          0.2122,
+          0.0001,
+          0.0155,
           0,
           0.001,
-          0.2071
+          0.2034
         ]
       },
       {
@@ -1043,35 +1046,35 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.0009,
-          0.0006,
-          0.2454,
-          0.0678,
+          0.0011,
+          0.0008,
+          0.2476,
+          0.0668,
           0,
-          0.3057,
+          0.303,
           0.0286,
           0.0009,
-          0.0001,
-          0.0018,
-          0.3482
+          0,
+          0.0017,
+          0.3496
         ]
       },
       {
         "tSec": 1.25,
         "pitchClass": 11,
         "chroma": [
-          0,
+          0.0001,
           0.0021,
-          0.0003,
-          0.2479,
+          0.0001,
+          0.2496,
           0.2209,
           0.0001,
-          0.136,
-          0.0038,
-          0.0942,
-          0.0013,
+          0.1391,
+          0.0042,
+          0.0943,
+          0.0012,
           0.0035,
-          0.2898
+          0.2847
         ]
       },
       {
@@ -1079,35 +1082,35 @@
         "pitchClass": 11,
         "chroma": [
           0,
+          0.0006,
+          0,
+          0.4144,
+          0.0174,
           0.0007,
-          0,
-          0.4116,
-          0.0176,
-          0.0008,
-          0.0986,
-          0.005,
-          0,
+          0.0993,
+          0.0049,
+          0.0001,
           0,
           0.0008,
-          0.465
+          0.4618
         ]
       },
       {
         "tSec": 1.75,
         "pitchClass": 11,
         "chroma": [
-          0,
-          0.0002,
-          0.0001,
-          0.3271,
-          0.1163,
-          0.0001,
-          0.2095,
-          0.0079,
           0.0001,
           0.0002,
+          0.0001,
+          0.3263,
+          0.1166,
+          0.0002,
+          0.2097,
+          0.0076,
+          0.0001,
+          0.0001,
           0.0003,
-          0.3382
+          0.3387
         ]
       },
       {
@@ -1116,16 +1119,16 @@
         "chroma": [
           0,
           0.0015,
-          0.0003,
-          0.2817,
-          0.2062,
+          0.0006,
+          0.2811,
+          0.2109,
           0,
-          0.2617,
-          0.0015,
-          0.0098,
+          0.2604,
+          0.0014,
+          0.0094,
           0,
           0.0013,
-          0.2361
+          0.2334
         ]
       },
       {
@@ -1133,17 +1136,17 @@
         "pitchClass": 3,
         "chroma": [
           0,
+          0.0001,
+          0,
+          0.2811,
+          0.1912,
+          0,
+          0.2716,
+          0.0088,
+          0,
           0.0002,
-          0,
-          0.2755,
-          0.1894,
-          0,
-          0.2745,
-          0.0093,
-          0,
-          0,
-          0.001,
-          0.2501
+          0.0009,
+          0.2461
         ]
       },
       {
@@ -1151,17 +1154,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0031,
+          0.003,
           0.0001,
           0,
-          0.4944,
-          0.0014,
-          0.012,
+          0.4939,
           0,
-          0.0001,
-          0.4672,
+          0.013,
+          0,
+          0,
+          0.4686,
           0.0003,
-          0.0213
+          0.021
         ]
       },
       {
@@ -1169,17 +1172,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0022,
+          0.0021,
           0,
           0,
-          0.5294,
-          0.0048,
-          0.0013,
-          0.0019,
-          0,
-          0.4363,
-          0.0188,
-          0.0053
+          0.529,
+          0.0045,
+          0.0011,
+          0.0025,
+          0.0002,
+          0.4376,
+          0.0184,
+          0.0046
         ]
       },
       {
@@ -1188,29 +1191,29 @@
         "chroma": [
           0,
           0.0001,
-          0.0026,
+          0.0025,
           0.0004,
-          0.9915,
-          0,
-          0.0007,
+          0.9917,
+          0.0003,
+          0.0006,
           0,
           0.0003,
-          0.0023,
+          0.0022,
           0,
-          0.0021
+          0.002
         ]
       },
       {
         "tSec": 3.25,
         "pitchClass": 3,
         "chroma": [
-          0.0001,
           0,
+          0.0001,
           0,
           0.9973,
           0.0015,
           0.0002,
-          0,
+          0.0001,
           0,
           0,
           0.0006,
@@ -1223,17 +1226,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0773,
+          0.0795,
+          0.0008,
           0.001,
-          0.0001,
-          0.1333,
-          0.0001,
-          0.6133,
-          0.0214,
-          0.006,
+          0.1366,
+          0,
+          0.6261,
+          0.0003,
+          0.0062,
           0.0011,
-          0.0058,
-          0.1406
+          0.0057,
+          0.1426
         ]
       },
       {
@@ -1242,106 +1245,106 @@
         "chroma": [
           0.0001,
           0.0001,
+          0.0006,
+          0.0001,
+          0.5199,
+          0.0001,
+          0.0036,
+          0.0024,
+          0.025,
+          0.0015,
           0.0007,
-          0.0001,
-          0.5217,
-          0.0001,
-          0.0034,
-          0.0027,
-          0.0254,
-          0.0012,
-          0.001,
-          0.4434
+          0.4459
         ]
       },
       {
         "tSec": 4,
         "pitchClass": 4,
         "chroma": [
-          0.0007,
-          0.0005,
-          0.0019,
-          0.0251,
-          0.6827,
           0.0008,
-          0.0009,
+          0.0006,
+          0.0019,
+          0.0243,
+          0.686,
+          0.0013,
+          0.0012,
           0,
-          0.0173,
-          0.0017,
-          0.0037,
-          0.2647
+          0.0148,
+          0.0022,
+          0.0035,
+          0.2635
         ]
       },
       {
         "tSec": 4.25,
         "pitchClass": 4,
         "chroma": [
-          0,
-          0.0018,
-          0.0036,
           0.0001,
-          0.526,
+          0.0019,
+          0.004,
           0.0001,
-          0.0029,
-          0.0003,
-          0.0087,
+          0.5272,
+          0.0001,
+          0.0026,
+          0.0002,
+          0.008,
           0,
-          0.0009,
-          0.4556
+          0.0011,
+          0.455
         ]
       },
       {
         "tSec": 4.5,
         "pitchClass": 4,
         "chroma": [
-          0.0185,
-          0.0025,
-          0.0002,
-          0.0014,
-          0.7351,
+          0.0173,
+          0.0024,
+          0.0003,
+          0.0015,
+          0.7419,
           0.0006,
-          0.0208,
-          0.0112,
-          0.0002,
-          0.0009,
-          0.0022,
-          0.2064
+          0.0197,
+          0.0101,
+          0,
+          0.001,
+          0.0024,
+          0.2028
         ]
       },
       {
         "tSec": 4.75,
         "pitchClass": 6,
         "chroma": [
-          0.0003,
-          0.4061,
-          0.0003,
+          0.0002,
+          0.4119,
+          0.0004,
+          0.0001,
+          0.0426,
+          0.0004,
+          0.5122,
+          0.0002,
           0,
-          0.0429,
-          0.0006,
-          0.5154,
-          0.0001,
-          0.0001,
           0.0002,
           0.0001,
-          0.0339
+          0.0317
         ]
       },
       {
         "tSec": 5,
         "pitchClass": 4,
         "chroma": [
-          0.0014,
+          0.001,
           0.0022,
           0.0003,
-          0.0005,
-          0.8637,
+          0.0004,
+          0.8656,
           0.0005,
           0.0053,
-          0.0005,
-          0.0004,
+          0.0002,
+          0.0008,
           0.0002,
           0,
-          0.125
+          0.1236
         ]
       },
       {
@@ -1350,34 +1353,34 @@
         "chroma": [
           0.0007,
           0.0006,
-          0.0031,
-          0.0009,
-          0.9266,
-          0.0017,
-          0.0027,
+          0.0023,
+          0.0008,
+          0.9286,
+          0.0018,
+          0.0022,
           0,
+          0.0002,
           0.0003,
           0.0002,
-          0.0002,
-          0.0629
+          0.0624
         ]
       },
       {
         "tSec": 5.5,
         "pitchClass": 8,
         "chroma": [
-          0.0005,
+          0.0004,
           0.0002,
           0.0004,
           0.007,
-          0.0131,
-          0.0001,
+          0.013,
+          0.0002,
           0.0005,
           0.0008,
-          0.9726,
-          0.0008,
-          0.0002,
-          0.0036
+          0.9728,
+          0.0009,
+          0.0001,
+          0.0035
         ]
       },
       {
@@ -1385,17 +1388,17 @@
         "pitchClass": 11,
         "chroma": [
           0.0008,
-          0,
-          0.0003,
-          0.0015,
-          0.0897,
           0.0001,
-          0.007,
+          0.0002,
+          0.0015,
+          0.0899,
+          0.0001,
+          0.0068,
           0.0009,
-          0.2613,
+          0.2582,
+          0.0003,
           0.0002,
-          0.0002,
-          0.6379
+          0.6409
         ]
       },
       {
@@ -1406,14 +1409,14 @@
           0.0001,
           0.0004,
           0.0004,
-          0.1556,
+          0.1567,
           0.0001,
-          0.0046,
+          0.0042,
           0,
-          0.0721,
+          0.0716,
           0.0005,
-          0,
-          0.766
+          0.0001,
+          0.7659
         ]
       },
       {
@@ -1423,33 +1426,33 @@
           0.0002,
           0,
           0.0001,
-          0.0005,
-          0.343,
+          0.0004,
+          0.3408,
           0,
           0.0011,
           0,
-          0.0433,
+          0.0426,
           0.0001,
           0,
-          0.6116
+          0.6146
         ]
       },
       {
         "tSec": 6.5,
         "pitchClass": 11,
         "chroma": [
+          0,
           0.0001,
           0,
+          0.0021,
+          0.3411,
+          0.0001,
+          0.0014,
           0,
-          0.0027,
-          0.3409,
+          0.0497,
           0.0002,
-          0.0016,
-          0.0004,
-          0.0512,
           0.0002,
-          0,
-          0.6028
+          0.6049
         ]
       },
       {
@@ -1457,17 +1460,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0291,
-          0.0123,
+          0.0293,
+          0.0136,
           0.0001,
-          0.2559,
-          0.0002,
-          0.6166,
-          0.0363,
+          0.2566,
+          0.0001,
+          0.618,
+          0.0371,
           0.0077,
-          0.0005,
-          0.0258,
-          0.0156
+          0,
+          0.0235,
+          0.0139
         ]
       },
       {
@@ -1475,53 +1478,53 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.0289,
+          0.0281,
           0.0007,
           0.0007,
-          0.2458,
-          0.0048,
-          0.6274,
+          0.2447,
+          0.0043,
+          0.6315,
           0,
-          0.0004,
+          0.0005,
           0.0001,
-          0.086,
-          0.005
+          0.0847,
+          0.0046
         ]
       },
       {
         "tSec": 7.25,
         "pitchClass": 6,
         "chroma": [
-          0.0054,
-          0.0385,
-          0.0135,
-          0.001,
-          0.1811,
-          0.0059,
-          0.5432,
-          0.0029,
-          0.0634,
-          0.0101,
-          0.121,
-          0.0141
+          0.0053,
+          0.0401,
+          0.0116,
+          0.0014,
+          0.1825,
+          0.0057,
+          0.5511,
+          0.0005,
+          0.0609,
+          0.0082,
+          0.1199,
+          0.0128
         ]
       },
       {
         "tSec": 7.5,
         "pitchClass": 6,
         "chroma": [
-          0.0153,
-          0.06,
-          0.0061,
-          0.0037,
-          0.1788,
-          0.0107,
-          0.6435,
-          0.0004,
-          0.0008,
-          0.0026,
-          0.0549,
-          0.0231
+          0.0136,
+          0.0588,
+          0.0051,
+          0.0034,
+          0.1833,
+          0.01,
+          0.6427,
+          0.0001,
+          0.0014,
+          0.0031,
+          0.0613,
+          0.0173
         ]
       },
       {
@@ -1529,35 +1532,35 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0005,
+          0.0004,
           0.0002,
+          0,
+          0.9683,
+          0,
+          0.0031,
+          0,
+          0.0006,
+          0,
           0.0001,
-          0.9679,
-          0,
-          0.003,
-          0,
-          0.0005,
-          0,
-          0.0001,
-          0.0277
+          0.0271
         ]
       },
       {
         "tSec": 8,
         "pitchClass": 6,
         "chroma": [
+          0.0001,
+          0.1455,
           0,
-          0.1448,
-          0,
-          0.0584,
-          0.0422,
-          0.0009,
-          0.6561,
+          0.0604,
+          0.0395,
+          0.0011,
+          0.6575,
           0,
           0.0006,
           0.0001,
-          0.042,
-          0.0548
+          0.0422,
+          0.053
         ]
       },
       {
@@ -1565,71 +1568,71 @@
         "pitchClass": 11,
         "chroma": [
           0.0004,
-          0.001,
-          0.0025,
-          0.3299,
-          0.1306,
+          0.0008,
+          0.0028,
+          0.3289,
+          0.1292,
           0.0001,
-          0.1493,
+          0.1513,
           0,
-          0.0024,
+          0.002,
           0.0002,
-          0.0016,
-          0.3821
+          0.0015,
+          0.3828
         ]
       },
       {
         "tSec": 8.5,
         "pitchClass": 4,
         "chroma": [
-          0.0004,
           0.0003,
-          0.0095,
+          0.0003,
+          0.0096,
           0.0011,
-          0.9486,
+          0.9504,
           0.0001,
-          0.0104,
+          0.01,
           0,
           0.0002,
           0,
           0,
-          0.0293
+          0.0279
         ]
       },
       {
         "tSec": 8.75,
         "pitchClass": 4,
         "chroma": [
-          0.0005,
-          0.0002,
+          0,
+          0.0001,
           0.0005,
           0.0001,
-          0.9827,
-          0.0003,
-          0.0011,
+          0.9838,
+          0.0002,
+          0.0009,
           0,
           0.0006,
-          0.0002,
-          0.0002,
-          0.0137
+          0.0001,
+          0.0001,
+          0.0135
         ]
       },
       {
         "tSec": 9,
         "pitchClass": 1,
         "chroma": [
+          0.0003,
+          0.7959,
           0.0002,
-          0.7951,
-          0.0001,
           0,
-          0.0278,
-          0.0002,
-          0.1674,
+          0.0282,
+          0.0001,
+          0.167,
           0,
           0.0001,
           0.0004,
           0.0002,
-          0.0083
+          0.0077
         ]
       },
       {
@@ -1640,14 +1643,14 @@
           0.0003,
           0.0001,
           0,
-          0.9915,
+          0.9917,
           0.0003,
           0.0002,
           0,
           0.0002,
           0,
           0,
-          0.0074
+          0.0072
         ]
       },
       {
@@ -1655,14 +1658,14 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0003,
-          0.0011,
+          0.0002,
+          0.001,
           0.0001,
-          0.9723,
+          0.9726,
           0,
           0.0001,
           0.0054,
-          0.0024,
+          0.0023,
           0.0003,
           0.0001,
           0.0177
@@ -1672,54 +1675,54 @@
         "tSec": 9.75,
         "pitchClass": 1,
         "chroma": [
-          0,
-          0.4167,
-          0.0893,
-          0.0028,
-          0.1408,
-          0.0204,
-          0.0022,
-          0.2598,
-          0.0174,
+          0.0075,
+          0.4113,
+          0.0859,
+          0.0019,
+          0.1394,
+          0.0194,
+          0.0027,
+          0.2599,
+          0.0196,
           0.0006,
-          0.0307,
-          0.0193
+          0.032,
+          0.0199
         ]
       },
       {
         "tSec": 10,
         "pitchClass": 8,
         "chroma": [
-          0.0015,
-          0.0005,
-          0.0006,
-          0.0057,
-          0.0028,
-          0.0011,
+          0.0012,
           0.0003,
-          0.0015,
-          0.9843,
-          0.0001,
-          0.0008,
-          0.0007
+          0.0007,
+          0.0058,
+          0.0031,
+          0.0011,
+          0.0004,
+          0.0012,
+          0.9852,
+          0,
+          0.0005,
+          0.0006
         ]
       },
       {
         "tSec": 10.25,
         "pitchClass": 11,
         "chroma": [
+          0.0002,
+          0.0002,
           0.0003,
-          0.0003,
-          0.0004,
-          0.0036,
-          0.1716,
-          0.0003,
-          0.0164,
-          0.0032,
-          0.3757,
+          0.0035,
+          0.1719,
+          0.0002,
+          0.016,
+          0.0026,
+          0.3787,
           0,
-          0.0003,
-          0.428
+          0.0002,
+          0.4261
         ]
       },
       {
@@ -1727,17 +1730,17 @@
         "pitchClass": 11,
         "chroma": [
           0.0001,
-          0.0002,
           0.0001,
-          0.022,
-          0.1997,
+          0.0001,
+          0.0221,
+          0.1996,
           0.0003,
-          0.0522,
+          0.0498,
           0,
-          0.0125,
+          0.0122,
+          0.0001,
           0.0002,
-          0.0002,
-          0.7126
+          0.7154
         ]
       },
       {
@@ -1746,16 +1749,16 @@
         "chroma": [
           0,
           0.0008,
-          0.0002,
-          0.2043,
-          0.1078,
-          0.0005,
-          0.0957,
+          0.0023,
+          0.1981,
+          0.1066,
           0.0001,
-          0.0043,
+          0.097,
           0.0001,
-          0.001,
-          0.5852
+          0.0039,
+          0.0001,
+          0.0009,
+          0.5901
         ]
       },
       {
@@ -1763,17 +1766,17 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.0008,
-          0.0085,
-          0.1817,
-          0.0895,
-          0,
-          0.1129,
-          0.0002,
-          0.0088,
+          0.0007,
+          0.0099,
+          0.1848,
+          0.0884,
+          0.0004,
+          0.1101,
+          0.0003,
+          0.0081,
           0,
           0.0004,
-          0.5971
+          0.597
         ]
       },
       {
@@ -1781,17 +1784,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0516,
-          0.0001,
+          0.0501,
           0,
-          0.6777,
-          0.0001,
-          0.0959,
-          0.0004,
           0,
-          0.0205,
+          0.684,
+          0.0001,
+          0.0927,
+          0.0003,
+          0,
+          0.02,
           0.0019,
-          0.1518
+          0.1507
         ]
       },
       {
@@ -1799,17 +1802,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0208,
+          0.0212,
           0,
-          0.004,
-          0.6447,
-          0.0073,
-          0.0778,
-          0.0006,
+          0.0041,
+          0.6518,
+          0.0076,
+          0.0759,
+          0.0005,
           0.0004,
-          0.0149,
-          0.0658,
-          0.1636
+          0.0132,
+          0.0664,
+          0.1589
         ]
       },
       {
@@ -1819,69 +1822,69 @@
           0.0002,
           0.0001,
           0.0003,
-          0.9858,
-          0.0033,
-          0.0002,
-          0.0039,
-          0.0004,
+          0.986,
+          0.0034,
+          0.0001,
+          0.004,
+          0.0003,
           0.0001,
           0.0004,
           0.0038,
-          0.0015
+          0.0013
         ]
       },
       {
         "tSec": 12,
         "pitchClass": 3,
         "chroma": [
-          0.0011,
+          0.0009,
           0.0003,
-          0.0008,
-          0.8072,
-          0.0004,
-          0.0036,
-          0.004,
-          0.0395,
-          0.0002,
-          0.002,
-          0.1295,
-          0.0115
+          0.001,
+          0.8045,
+          0.0003,
+          0.0038,
+          0.0039,
+          0.0388,
+          0.0001,
+          0.0024,
+          0.1329,
+          0.011
         ]
       },
       {
         "tSec": 12.25,
         "pitchClass": 11,
         "chroma": [
-          0.0006,
           0.0005,
-          0.0016,
-          0.0484,
-          0.3017,
-          0.0007,
-          0.0029,
-          0.0637,
-          0.0167,
+          0.003,
+          0.0013,
+          0.0477,
+          0.3005,
+          0.0006,
+          0.0653,
+          0.0012,
+          0.0162,
           0,
-          0.0111,
-          0.5521
+          0.0105,
+          0.5531
         ]
       },
       {
         "tSec": 12.5,
         "pitchClass": 11,
         "chroma": [
-          0.0008,
-          0.0021,
-          0.0028,
-          0.0047,
-          0.2267,
-          0.1104,
-          0.1266,
-          0.0483,
-          0.0098,
-          0.0031,
-          0.0032,
-          0.4614
+          0.0012,
+          0.0018,
+          0.0025,
+          0.0042,
+          0.2015,
+          0.1166,
+          0.1226,
+          0.0459,
+          0.0113,
+          0.0036,
+          0.0029,
+          0.4859
         ]
       },
       {
@@ -1890,16 +1893,16 @@
         "chroma": [
           0,
           0.0002,
-          0.0009,
-          0.0016,
-          0.2091,
-          0.0013,
+          0.001,
+          0.0017,
+          0.2051,
+          0.001,
           0.0059,
           0.0001,
-          0.0016,
-          0.0009,
+          0.0014,
+          0.001,
           0.0001,
-          0.7784
+          0.7825
         ]
       },
       {
@@ -1908,16 +1911,16 @@
         "chroma": [
           0,
           0.0003,
-          0.0006,
-          0.0023,
-          0.6236,
+          0.0007,
+          0.0019,
+          0.6262,
           0.0011,
-          0.0009,
-          0.0001,
-          0.0006,
+          0.0007,
+          0,
+          0.0005,
           0.0003,
           0.0002,
-          0.37
+          0.3682
         ]
       },
       {
@@ -1927,15 +1930,15 @@
           0,
           0.0003,
           0.0007,
-          0.0003,
-          0.3276,
+          0.0002,
+          0.3246,
           0,
           0.0001,
           0,
-          0.0106,
+          0.0111,
           0,
-          0.0006,
-          0.6598
+          0.0005,
+          0.6625
         ]
       },
       {
@@ -1943,17 +1946,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.1044,
-          0.0006,
+          0.1053,
+          0.0004,
           0,
-          0.0828,
+          0.081,
           0.0001,
-          0.7806,
-          0.0009,
-          0.0001,
-          0.0039,
-          0.0005,
-          0.026
+          0.7834,
+          0.0007,
+          0.0003,
+          0.003,
+          0.0014,
+          0.0244
         ]
       },
       {
@@ -1961,17 +1964,17 @@
         "pitchClass": 3,
         "chroma": [
           0,
-          0.0072,
+          0.0066,
           0.0007,
-          0.5617,
-          0.2732,
+          0.565,
+          0.2718,
           0,
-          0.0482,
-          0.0008,
-          0.0026,
-          0.0017,
-          0.0008,
-          0.1033
+          0.0481,
+          0.0013,
+          0.0022,
+          0.0015,
+          0.0006,
+          0.1022
         ]
       },
       {
@@ -1980,16 +1983,16 @@
         "chroma": [
           0.0002,
           0.0005,
-          0.0004,
+          0.0005,
           0,
-          0.9775,
+          0.9781,
           0,
           0.0012,
           0.0001,
           0.0004,
           0.0001,
-          0.0001,
-          0.0194
+          0,
+          0.0189
         ]
       },
       {
@@ -1997,17 +2000,17 @@
         "pitchClass": 8,
         "chroma": [
           0.0002,
-          0.0003,
+          0.0002,
           0.0008,
-          0.0036,
-          0.0214,
-          0.0005,
-          0.0005,
-          0,
-          0.9615,
+          0.0033,
+          0.0215,
+          0.0002,
           0.0005,
           0,
-          0.0106
+          0.9579,
+          0.0005,
+          0.0045,
+          0.0104
         ]
       },
       {
@@ -2017,15 +2020,15 @@
           0,
           0,
           0.0003,
-          0.0031,
-          0.0569,
+          0.003,
+          0.065,
           0.0001,
-          0.0508,
+          0.0497,
           0,
-          0.6338,
+          0.6247,
           0,
           0.0001,
-          0.2547
+          0.2571
         ]
       },
       {
@@ -2034,70 +2037,70 @@
         "chroma": [
           0.0001,
           0.0001,
-          0.0005,
-          0.0012,
-          0.0791,
+          0.0003,
+          0.0013,
+          0.0786,
           0.0001,
-          0.0029,
+          0.0027,
           0,
-          0.1134,
+          0.1128,
           0,
           0,
-          0.8027
+          0.8039
         ]
       },
       {
         "tSec": 15,
         "pitchClass": 11,
         "chroma": [
-          0.0002,
-          0,
           0.0001,
-          0.0605,
-          0.2138,
-          0,
-          0.0007,
-          0,
-          0.0735,
-          0.0002,
           0.0001,
-          0.6509
+          0.0001,
+          0.0551,
+          0.2109,
+          0,
+          0.0006,
+          0,
+          0.0717,
+          0.0001,
+          0.0001,
+          0.6614
         ]
       },
       {
         "tSec": 15.25,
         "pitchClass": 11,
         "chroma": [
-          0.0012,
-          0.0001,
-          0.0006,
+          0.0007,
           0.0002,
-          0.3603,
-          0,
           0.0005,
+          0.0002,
+          0.3556,
           0,
-          0.1454,
+          0.0003,
+          0,
+          0.1432,
+          0.0008,
           0.0001,
-          0.0001,
-          0.4916
+          0.4984
         ]
       },
       {
         "tSec": 15.5,
         "pitchClass": 4,
         "chroma": [
-          0.0035,
+          0.0043,
+          0.0032,
           0.0025,
-          0.0026,
           0.0033,
-          0.5648,
-          0.0012,
-          0.005,
-          0.0034,
-          0.0476,
-          0.002,
-          0.0889,
-          0.2752
+          0.5681,
+          0.0007,
+          0.0053,
+          0.0033,
+          0.0459,
+          0.0004,
+          0.0921,
+          0.2709
         ]
       },
       {
@@ -2105,125 +2108,125 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.0423,
-          0.0006,
-          0.0001,
-          0.1987,
-          0.0074,
-          0.6433,
+          0.0427,
+          0.0005,
           0.0002,
-          0.0024,
+          0.1959,
+          0.007,
+          0.647,
+          0.0005,
+          0.0022,
           0.0031,
-          0.0954,
-          0.0066
+          0.0943,
+          0.0065
         ]
       },
       {
         "tSec": 16,
         "pitchClass": 6,
         "chroma": [
-          0.0005,
-          0.0164,
-          0.0091,
+          0.0006,
+          0.0161,
+          0.008,
           0.0002,
-          0.1962,
-          0.0108,
-          0.6735,
-          0.0008,
-          0.0103,
-          0.0002,
-          0.0806,
-          0.0013
+          0.2096,
+          0.0004,
+          0.6724,
+          0.0007,
+          0.0094,
+          0.0003,
+          0.081,
+          0.0014
         ]
       },
       {
         "tSec": 16.25,
         "pitchClass": 6,
         "chroma": [
-          0.0003,
+          0.0002,
           0.026,
-          0,
-          0.0009,
-          0.0031,
-          0.0017,
-          0.9659,
+          0.0001,
+          0.0008,
+          0.003,
+          0.0018,
+          0.9661,
           0.0005,
-          0,
+          0.0001,
           0.0001,
           0.0011,
-          0.0003
+          0.0002
         ]
       },
       {
         "tSec": 16.5,
         "pitchClass": 11,
         "chroma": [
-          0.0006,
+          0.0005,
           0.0003,
           0.0003,
-          0.0044,
-          0.3507,
+          0.004,
+          0.3532,
           0,
-          0.0055,
+          0.0056,
           0.0003,
           0.0014,
-          0.0003,
+          0.0002,
           0.0008,
-          0.6353
+          0.6334
         ]
       },
       {
         "tSec": 16.75,
         "pitchClass": 6,
         "chroma": [
-          0,
-          0.0409,
           0.0001,
-          0.2965,
-          0.0045,
-          0.0003,
-          0.5666,
+          0.0404,
+          0,
+          0.2953,
+          0.0047,
+          0.0005,
+          0.5696,
           0.0003,
           0.0005,
           0.0005,
           0.0096,
-          0.0801
+          0.0785
         ]
       },
       {
         "tSec": 17,
         "pitchClass": 11,
         "chroma": [
-          0.0136,
-          0.0075,
-          0.0026,
-          0.2248,
-          0.0031,
-          0.0063,
-          0.0245,
-          0.0111,
-          0.0057,
+          0.0128,
+          0.0081,
+          0.0021,
+          0.2247,
+          0.0028,
+          0.0047,
+          0.0233,
           0.0103,
-          0.029,
-          0.6615
+          0.0056,
+          0.0102,
+          0.028,
+          0.6673
         ]
       },
       {
         "tSec": 17.25,
         "pitchClass": 4,
         "chroma": [
-          0.0001,
-          0.0004,
-          0.0096,
-          0.0403,
-          0.7486,
+          0.0002,
+          0.0002,
+          0.0084,
+          0.0409,
+          0.7509,
           0.0013,
-          0.001,
-          0.0015,
+          0.0008,
+          0.0013,
           0.0002,
           0.0004,
-          0.0011,
-          0.1956
+          0.0008,
+          0.1947
         ]
       },
       {
@@ -2233,15 +2236,15 @@
           0.0002,
           0.0004,
           0.0003,
-          0.0083,
-          0.6285,
-          0.1638,
-          0.0003,
-          0.024,
-          0.0229,
-          0,
-          0.0009,
-          0.1504
+          0.0081,
+          0.6324,
+          0.1623,
+          0.0001,
+          0.0241,
+          0.0223,
+          0.0002,
+          0.0007,
+          0.1491
         ]
       },
       {
@@ -2249,35 +2252,35 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.0964,
-          0.134,
-          0.1186,
-          0.1185,
-          0.1004,
-          0.0452,
-          0.0151,
-          0.0073,
-          0.0088,
-          0.011,
-          0.3447
+          0.0997,
+          0.1326,
+          0.1193,
+          0.1212,
+          0.0795,
+          0.0449,
+          0.0122,
+          0.0063,
+          0.0085,
+          0.0124,
+          0.3636
         ]
       },
       {
         "tSec": 18,
         "pitchClass": 6,
         "chroma": [
-          0.0003,
-          0.3088,
+          0,
+          0.3072,
           0.0003,
           0,
-          0.0132,
+          0.0129,
           0.0001,
-          0.6712,
+          0.6738,
           0,
-          0.0001,
+          0.0002,
           0.0002,
           0,
-          0.0058
+          0.0052
         ]
       },
       {
@@ -2288,68 +2291,68 @@
           0.0002,
           0.0003,
           0.0004,
-          0.9814,
+          0.982,
           0.0001,
           0.0011,
           0.0001,
-          0.0016,
+          0.0013,
           0,
-          0.0001,
-          0.0147
+          0,
+          0.0145
         ]
       },
       {
         "tSec": 18.5,
         "pitchClass": 4,
         "chroma": [
-          0.0038,
-          0.003,
+          0.0035,
+          0.0029,
+          0.0002,
           0.0001,
-          0.0001,
-          0.9284,
+          0.9293,
           0,
-          0.0235,
+          0.0236,
           0,
-          0.0005,
+          0.0004,
           0.0002,
           0.0003,
-          0.04
+          0.0395
         ]
       },
       {
         "tSec": 18.75,
         "pitchClass": 6,
         "chroma": [
-          0,
-          0.2103,
+          0.0001,
+          0.2093,
           0.0001,
           0,
-          0.0398,
+          0.0387,
           0.0001,
-          0.7333,
-          0.0006,
-          0,
-          0.0069,
-          0.0051,
-          0.0039
+          0.7359,
+          0.0009,
+          0.0002,
+          0.0063,
+          0.0053,
+          0.0033
         ]
       },
       {
         "tSec": 19,
         "pitchClass": 8,
         "chroma": [
-          0.0001,
-          0.0033,
           0,
-          0.3186,
-          0.0138,
+          0.0031,
+          0,
+          0.3181,
+          0.0137,
           0.0002,
           0.0011,
           0,
-          0.6566,
-          0.0011,
+          0.6571,
+          0.0013,
           0.0003,
-          0.0048
+          0.005
         ]
       },
       {
@@ -2357,14 +2360,14 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.1834,
+          0.1819,
           0.0001,
-          0.0147,
-          0.0006,
-          0.0001,
-          0.7944,
-          0.0008,
-          0.003,
+          0.0151,
+          0.0005,
+          0,
+          0.796,
+          0.0009,
+          0.0027,
           0,
           0.0004,
           0.0024
@@ -2375,16 +2378,16 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0601,
+          0.0609,
           0,
-          0.0126,
-          0.0003,
+          0.0117,
+          0.0005,
           0.0009,
-          0.9162,
-          0.0001,
-          0.0017,
+          0.9165,
+          0.0012,
+          0.0002,
           0.0003,
-          0.0017,
+          0.0015,
           0.0062
         ]
       },
@@ -2393,53 +2396,53 @@
         "pitchClass": 3,
         "chroma": [
           0.0021,
-          0.0076,
-          0.0029,
-          0.6388,
-          0.005,
-          0.0141,
-          0.1482,
-          0.0093,
-          0.0069,
-          0.0107,
-          0.003,
-          0.1514
+          0.0075,
+          0.0027,
+          0.6473,
+          0.0042,
+          0.0111,
+          0.1461,
+          0.0084,
+          0.0063,
+          0.0102,
+          0.0027,
+          0.1513
         ]
       },
       {
         "tSec": 20,
         "pitchClass": 9,
         "chroma": [
-          0.0012,
-          0.001,
-          0.0007,
-          0.0098,
-          0.0003,
+          0.0014,
+          0.0009,
+          0.0006,
+          0.01,
+          0.0002,
           0.0008,
-          0.0019,
-          0.001,
-          0.0037,
-          0.9669,
-          0.0021,
-          0.0106
+          0.0015,
+          0.0013,
+          0.0032,
+          0.9689,
+          0.0016,
+          0.0096
         ]
       },
       {
         "tSec": 20.25,
         "pitchClass": 9,
         "chroma": [
-          0.0015,
-          0.001,
-          0.0023,
-          0.0205,
-          0.0006,
+          0.0014,
+          0.0008,
+          0.0025,
+          0.0202,
+          0.0005,
           0.0011,
-          0.0098,
+          0.0094,
           0.0015,
-          0.003,
-          0.9263,
-          0.0231,
-          0.0093
+          0.0025,
+          0.931,
+          0.0197,
+          0.0095
         ]
       },
       {
@@ -2447,16 +2450,16 @@
         "pitchClass": 3,
         "chroma": [
           0.0005,
-          0.0005,
-          0.003,
-          0.9343,
-          0.0005,
-          0.0007,
           0.0003,
-          0.0118,
+          0.002,
+          0.9368,
+          0.0003,
+          0.0007,
+          0.0004,
+          0.0117,
           0.0001,
-          0.0389,
-          0.0032,
+          0.0383,
+          0.0029,
           0.0061
         ]
       },
@@ -2464,36 +2467,36 @@
         "tSec": 20.75,
         "pitchClass": 1,
         "chroma": [
-          0.0482,
-          0.182,
-          0.0205,
-          0.049,
-          0.0423,
-          0.061,
-          0.0657,
-          0.1672,
-          0.0453,
-          0.117,
-          0.043,
-          0.1589
+          0.0434,
+          0.1839,
+          0.0697,
+          0.0068,
+          0.044,
+          0.0568,
+          0.0733,
+          0.1728,
+          0.0371,
+          0.1113,
+          0.0411,
+          0.1597
         ]
       },
       {
         "tSec": 21,
         "pitchClass": 4,
         "chroma": [
-          0.0036,
-          0.0192,
+          0.0013,
+          0.0172,
           0.0057,
-          0.0586,
-          0.2486,
-          0.0494,
-          0.0937,
-          0.0965,
-          0.0959,
-          0.1132,
-          0.0815,
-          0.1341
+          0.0573,
+          0.2481,
+          0.0391,
+          0.1161,
+          0.1069,
+          0.0834,
+          0.1193,
+          0.0774,
+          0.1282
         ]
       },
       {
@@ -2501,53 +2504,53 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0052,
-          0.0008,
-          0.0111,
-          0.0361,
-          0.0002,
-          0.9428,
+          0.0053,
+          0.0007,
+          0.0108,
+          0.0354,
+          0.0004,
+          0.9436,
+          0,
           0,
           0.0001,
-          0.0001,
           0.0004,
-          0.0032
+          0.0031
         ]
       },
       {
         "tSec": 21.5,
         "pitchClass": 4,
         "chroma": [
-          0.0001,
+          0.0002,
+          0.002,
           0.0023,
-          0.0023,
-          0.0029,
-          0.9749,
+          0.0024,
+          0.9755,
+          0.0013,
           0.0011,
-          0.0009,
-          0.0017,
-          0.0003,
+          0.0015,
+          0.0004,
           0,
           0.0001,
-          0.0134
+          0.0132
         ]
       },
       {
         "tSec": 21.75,
         "pitchClass": 4,
         "chroma": [
-          0.0025,
-          0.0005,
-          0.0016,
-          0.0005,
-          0.6971,
-          0.0002,
-          0.0019,
+          0.0022,
           0.0004,
-          0.0017,
-          0.0012,
-          0.0024,
-          0.29
+          0.0013,
+          0.0004,
+          0.7002,
+          0.0002,
+          0.0016,
+          0.0004,
+          0.0015,
+          0.0011,
+          0.0022,
+          0.2885
         ]
       },
       {
@@ -2555,16 +2558,16 @@
         "pitchClass": 3,
         "chroma": [
           0.0001,
-          0.0003,
-          0.0005,
-          0.7719,
-          0.0281,
-          0.0449,
-          0.019,
-          0.0012,
-          0.002,
-          0.0034,
+          0.0002,
+          0.0002,
+          0.774,
+          0.0271,
+          0.0461,
+          0.0178,
           0.001,
+          0.0019,
+          0.0012,
+          0.0026,
           0.1278
         ]
       },
@@ -2573,17 +2576,17 @@
         "pitchClass": 1,
         "chroma": [
           0,
-          0.6731,
-          0.0001,
-          0.0051,
-          0.0391,
+          0.675,
+          0,
+          0.0047,
+          0.0392,
           0.0002,
-          0.2369,
+          0.2363,
+          0.0003,
           0.0004,
           0.0005,
-          0.0004,
-          0.0048,
-          0.0393
+          0.0044,
+          0.039
         ]
       },
       {
@@ -2591,17 +2594,17 @@
         "pitchClass": 3,
         "chroma": [
           0,
-          0.0003,
+          0.0004,
           0.0001,
-          0.9516,
-          0.0047,
+          0.9526,
+          0.0044,
           0.0001,
           0.0128,
           0,
           0.0008,
           0,
           0.0002,
-          0.0293
+          0.0285
         ]
       },
       {
@@ -2609,53 +2612,53 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0024,
-          0.0002,
-          0.0078,
-          0.8365,
+          0.0023,
+          0.0003,
+          0.008,
+          0.8377,
           0.0002,
           0.0091,
           0.0001,
-          0.0355,
+          0.0356,
           0.0003,
           0.0005,
-          0.1074
+          0.1061
         ]
       },
       {
         "tSec": 23,
         "pitchClass": 3,
         "chroma": [
-          0.0183,
-          0.0083,
-          0.0218,
-          0.3433,
-          0.1556,
-          0.005,
-          0.1023,
-          0.0263,
-          0.0203,
-          0.0068,
-          0.0427,
-          0.2494
+          0.0171,
+          0.0088,
+          0.0221,
+          0.3493,
+          0.1636,
+          0.0038,
+          0.1026,
+          0.0222,
+          0.0187,
+          0.0063,
+          0.0386,
+          0.2471
         ]
       },
       {
         "tSec": 23.25,
         "pitchClass": 8,
         "chroma": [
-          0.002,
-          0.0004,
+          0.0021,
           0.0002,
-          0.0223,
-          0.0016,
           0.0002,
-          0.0052,
+          0.0224,
+          0.0014,
+          0.0002,
+          0.0041,
           0.0005,
-          0.8281,
-          0.0006,
+          0.8301,
+          0.0007,
           0.0001,
-          0.1387
+          0.1381
         ]
       },
       {
@@ -2663,35 +2666,35 @@
         "pitchClass": 8,
         "chroma": [
           0.0001,
-          0.0002,
+          0.0004,
           0.0005,
           0.0094,
-          0.0259,
-          0.0004,
-          0.0052,
-          0.001,
-          0.4969,
+          0.0258,
+          0.0005,
+          0.0046,
           0.0009,
+          0.4965,
+          0.001,
           0.0001,
-          0.4593
+          0.4603
         ]
       },
       {
         "tSec": 23.75,
         "pitchClass": 11,
         "chroma": [
-          0.0033,
-          0,
-          0.0023,
-          0.0021,
-          0.0312,
-          0.0064,
-          0.0129,
-          0.0003,
-          0.0343,
-          0.0011,
+          0.0029,
           0.0001,
-          0.9059
+          0.0024,
+          0.0035,
+          0.0312,
+          0.0062,
+          0.012,
+          0.0011,
+          0.0352,
+          0.001,
+          0.0002,
+          0.9044
         ]
       },
       {
@@ -2702,50 +2705,50 @@
           0.001,
           0.0005,
           0.0008,
-          0.104,
-          0.0038,
-          0.0047,
+          0.1027,
+          0.0034,
+          0.0046,
           0.0006,
-          0.0318,
-          0.0007,
-          0,
-          0.852
+          0.0317,
+          0.0008,
+          0.0001,
+          0.8538
         ]
       },
       {
         "tSec": 24.25,
         "pitchClass": 11,
         "chroma": [
-          0.0005,
+          0.0004,
           0.0001,
           0.0003,
-          0.0004,
-          0.2286,
+          0.0005,
+          0.2264,
           0.0001,
-          0.0031,
+          0.0032,
           0.0001,
-          0.0338,
-          0.0021,
-          0.001,
-          0.7299
+          0.0325,
+          0.0018,
+          0.0009,
+          0.7337
         ]
       },
       {
         "tSec": 24.5,
         "pitchClass": 6,
         "chroma": [
-          0.0014,
-          0.0422,
-          0.0009,
+          0.0017,
+          0.0426,
+          0.0006,
           0.0003,
-          0.2558,
-          0.0036,
-          0.5894,
+          0.2512,
+          0.0035,
+          0.5915,
           0.0008,
-          0.001,
+          0.0008,
           0.0012,
-          0.0768,
-          0.0266
+          0.0794,
+          0.0263
         ]
       },
       {
@@ -2753,17 +2756,17 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.0144,
-          0.0008,
-          0,
-          0.2243,
+          0.0134,
           0.0006,
+          0.0001,
+          0.2289,
+          0.0004,
           0.6305,
-          0.0002,
+          0.0003,
           0.0001,
           0.0001,
-          0.1092,
-          0.0196
+          0.1069,
+          0.0186
         ]
       },
       {
@@ -2771,17 +2774,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0751,
-          0.0001,
-          0.001,
-          0.0098,
-          0.0003,
-          0.8998,
+          0.0744,
+          0,
+          0.0011,
+          0.01,
+          0.0002,
+          0.9003,
+          0.0011,
           0.0014,
-          0.0014,
-          0.0001,
-          0.0101,
-          0.0008
+          0.0002,
+          0.0104,
+          0.0009
         ]
       },
       {
@@ -2790,52 +2793,52 @@
         "chroma": [
           0,
           0.0002,
-          0.0002,
-          0,
-          0.9282,
           0.0001,
-          0.0148,
-          0.0014,
+          0,
+          0.9292,
+          0,
+          0.0144,
+          0.0012,
           0.0027,
           0,
-          0.0001,
-          0.0524
+          0,
+          0.0521
         ]
       },
       {
         "tSec": 25.5,
         "pitchClass": 6,
         "chroma": [
-          0.0002,
-          0.0572,
+          0.0003,
+          0.0579,
           0.0001,
-          0.12,
-          0.0591,
-          0.0009,
-          0.6964,
+          0.1208,
+          0.0594,
+          0.0011,
+          0.6968,
           0,
-          0.0001,
+          0,
           0.0019,
-          0.0423,
-          0.0218
+          0.0409,
+          0.0209
         ]
       },
       {
         "tSec": 25.75,
         "pitchClass": 11,
         "chroma": [
-          0.001,
-          0.0013,
-          0.0023,
-          0.3058,
-          0.1658,
-          0.0017,
-          0.1952,
-          0.0016,
-          0.0002,
-          0.0013,
+          0.0008,
+          0.0012,
           0.0022,
-          0.3214
+          0.3055,
+          0.1684,
+          0.0016,
+          0.1963,
+          0.0019,
+          0.0001,
+          0.0012,
+          0.0021,
+          0.3187
         ]
       },
       {
@@ -2843,17 +2846,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0,
-          0,
+          0.0001,
+          0.0001,
           0.0012,
-          0.9477,
-          0.0002,
+          0.9468,
+          0.0001,
           0.0019,
           0,
           0.0001,
           0,
           0,
-          0.0487
+          0.0497
         ]
       },
       {
@@ -2862,52 +2865,52 @@
         "chroma": [
           0,
           0.0005,
-          0.0033,
-          0.0074,
-          0.8649,
+          0.0032,
+          0,
+          0.8753,
           0.0008,
-          0.0243,
-          0.0013,
-          0.0068,
-          0.0008,
+          0.0228,
+          0.0012,
+          0.0072,
+          0.0007,
           0.0009,
-          0.089
+          0.0874
         ]
       },
       {
         "tSec": 26.5,
         "pitchClass": 11,
         "chroma": [
-          0.0178,
-          0.0066,
-          0.0053,
-          0.0432,
-          0.1244,
-          0.0735,
-          0.0574,
-          0.2303,
-          0.005,
-          0.0121,
-          0.038,
-          0.3865
+          0.0145,
+          0.0054,
+          0.0049,
+          0.0425,
+          0.1221,
+          0.0638,
+          0.0625,
+          0.2452,
+          0.0051,
+          0.0114,
+          0.0328,
+          0.3897
         ]
       },
       {
         "tSec": 26.75,
         "pitchClass": 6,
         "chroma": [
-          0.0015,
-          0.1563,
-          0.0016,
-          0.0069,
-          0.0075,
-          0.0009,
-          0.6926,
+          0.0013,
+          0.1545,
+          0.0022,
+          0.0056,
+          0.0077,
+          0.0013,
+          0.6982,
           0,
-          0.0002,
           0.0001,
-          0.0035,
-          0.1289
+          0.0001,
+          0.0033,
+          0.1257
         ]
       },
       {
@@ -2915,53 +2918,53 @@
         "pitchClass": 11,
         "chroma": [
           0.0003,
-          0.0306,
-          0.026,
+          0.0302,
+          0.0259,
           0.014,
-          0.0246,
-          0.0001,
-          0.0614,
-          0.0012,
-          0.0012,
+          0.0253,
+          0.0002,
+          0.0601,
+          0.0013,
+          0.0013,
           0.0002,
           0.0013,
-          0.8391
+          0.84
         ]
       },
       {
         "tSec": 27.25,
         "pitchClass": 11,
         "chroma": [
-          0.0003,
+          0.0002,
           0.0005,
-          0.0074,
+          0.0066,
           0.0001,
-          0.4483,
+          0.4543,
           0.0002,
           0.002,
-          0.0001,
+          0,
           0.0003,
-          0.0003,
-          0.0014,
-          0.539
+          0.0002,
+          0.0012,
+          0.5342
         ]
       },
       {
         "tSec": 27.5,
         "pitchClass": 6,
         "chroma": [
-          0.0006,
-          0.0461,
+          0.0004,
+          0.0454,
           0.0001,
           0.0001,
-          0.0154,
-          0.0002,
-          0.9311,
+          0.015,
+          0.0001,
+          0.9327,
           0,
           0.0001,
-          0,
+          0.0001,
           0.0003,
-          0.006
+          0.0057
         ]
       },
       {
@@ -2971,33 +2974,33 @@
           0.0002,
           0.0002,
           0,
-          0.0608,
-          0.0506,
-          0.0145,
-          0.0036,
+          0.0594,
+          0.0491,
           0,
-          0.7483,
+          0.0184,
+          0,
+          0.753,
           0.0001,
-          0.0029,
-          0.1188
+          0.0027,
+          0.1168
         ]
       },
       {
         "tSec": 28,
         "pitchClass": 6,
         "chroma": [
-          0.0003,
-          0.0233,
-          0.0013,
-          0.051,
-          0.117,
-          0.0008,
-          0.6029,
-          0.0124,
-          0.0043,
-          0.0042,
-          0.0064,
-          0.176
+          0.0002,
+          0.0219,
+          0.0009,
+          0.0506,
+          0.1211,
+          0.0007,
+          0.6045,
+          0.0125,
+          0.0036,
+          0.0035,
+          0.0057,
+          0.1748
         ]
       },
       {
@@ -3005,17 +3008,17 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.0442,
+          0.0434,
           0,
-          0.0037,
-          0.0048,
-          0,
-          0.9365,
-          0.0055,
-          0.001,
-          0.0002,
+          0.0034,
+          0.0043,
           0.0001,
-          0.0039
+          0.9383,
+          0.0055,
+          0.0009,
+          0.0001,
+          0.0002,
+          0.0036
         ]
       },
       {
@@ -3025,15 +3028,15 @@
           0,
           0.0013,
           0,
-          0.0239,
+          0.0236,
           0.103,
           0,
-          0.798,
-          0.0043,
+          0.7985,
+          0.0041,
           0.0014,
           0.0001,
           0.0017,
-          0.0663
+          0.0662
         ]
       },
       {
@@ -3041,53 +3044,53 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0155,
-          0.0028,
-          0.0638,
-          0.3417,
-          0.0031,
-          0.2818,
-          0.0003,
-          0.0003,
-          0.1116,
-          0.0037,
-          0.1752
+          0.012,
+          0.0024,
+          0.0654,
+          0.3421,
+          0.0029,
+          0.2876,
+          0.0001,
+          0.0004,
+          0.112,
+          0.0034,
+          0.1716
         ]
       },
       {
         "tSec": 29,
         "pitchClass": 4,
         "chroma": [
-          0.0007,
-          0.0089,
-          0.0026,
+          0.0005,
+          0.0095,
+          0.0025,
           0.0004,
-          0.6603,
-          0.0002,
-          0.0575,
-          0.0436,
-          0.0021,
-          0.0416,
-          0.0453,
-          0.1369
+          0.6692,
+          0.0001,
+          0.0584,
+          0.0433,
+          0.0015,
+          0.0433,
+          0.0357,
+          0.1357
         ]
       },
       {
         "tSec": 29.25,
         "pitchClass": 4,
         "chroma": [
-          0.0022,
-          0.0231,
-          0.045,
-          0.073,
-          0.4287,
-          0.0644,
-          0.1764,
-          0.0015,
-          0.0014,
-          0.094,
-          0.0061,
-          0.0841
+          0.0032,
+          0.024,
+          0.039,
+          0.0708,
+          0.4365,
+          0.0638,
+          0.176,
+          0.0012,
+          0.0012,
+          0.0978,
+          0.006,
+          0.0805
         ]
       },
       {
@@ -3097,33 +3100,33 @@
           0,
           0,
           0.0004,
-          0.0002,
-          0.9896,
-          0.0002,
-          0.0046,
+          0.0001,
+          0.9901,
+          0.0001,
+          0.0043,
           0,
           0,
           0.0005,
           0,
-          0.0045
+          0.0043
         ]
       },
       {
         "tSec": 29.75,
         "pitchClass": 2,
         "chroma": [
-          0.0005,
-          0.0024,
-          0.6755,
-          0.1327,
-          0.011,
-          0.0596,
-          0.0934,
-          0.0013,
-          0.0002,
-          0.0016,
-          0.0067,
-          0.0151
+          0.0008,
+          0.002,
+          0.6768,
+          0.1336,
+          0.0105,
+          0.0612,
+          0.0905,
+          0.0011,
+          0.0003,
+          0.0018,
+          0.0065,
+          0.015
         ]
       },
       {
@@ -3131,35 +3134,35 @@
         "pitchClass": 6,
         "chroma": [
           0.0001,
-          0.0661,
-          0.0003,
+          0.066,
+          0.0002,
           0.0001,
-          0.075,
+          0.0743,
           0,
-          0.6371,
-          0.0009,
-          0.0018,
-          0.0028,
-          0.0287,
-          0.187
+          0.6437,
+          0.0006,
+          0.001,
+          0.0019,
+          0.0281,
+          0.1841
         ]
       },
       {
         "tSec": 30.25,
         "pitchClass": 4,
         "chroma": [
-          0,
-          0.0004,
-          0.0004,
-          0,
-          0.7402,
           0.0001,
-          0.0001,
-          0.0055,
-          0.1444,
+          0.0004,
+          0.0003,
+          0,
+          0.7421,
           0.0003,
           0.0001,
-          0.1085
+          0.0052,
+          0.144,
+          0.0004,
+          0.0001,
+          0.1072
         ]
       },
       {
@@ -3170,14 +3173,14 @@
           0,
           0,
           0,
-          0.99,
+          0.9902,
           0,
           0.0004,
           0,
           0.0003,
           0,
           0.0001,
-          0.0091
+          0.0089
         ]
       },
       {
@@ -3188,14 +3191,14 @@
           0,
           0,
           0,
-          0.994,
+          0.9942,
           0.0002,
           0.0001,
           0,
-          0.0002,
+          0.0001,
           0,
           0,
-          0.0054
+          0.0053
         ]
       },
       {
@@ -3203,17 +3206,17 @@
         "pitchClass": 1,
         "chroma": [
           0.0002,
-          0.5029,
+          0.5032,
           0.0002,
+          0.0003,
+          0.0827,
           0.0002,
-          0.0835,
-          0.0002,
-          0.2963,
+          0.2973,
           0.0002,
           0.0001,
           0.0001,
-          0.0019,
-          0.1143
+          0.0018,
+          0.1138
         ]
       },
       {
@@ -3221,71 +3224,71 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0016,
-          0.0001,
+          0.0014,
           0,
-          0.986,
+          0,
+          0.9865,
           0.0002,
-          0.0032,
+          0.003,
           0.0001,
           0.0005,
           0,
           0,
-          0.0083
+          0.0082
         ]
       },
       {
         "tSec": 31.5,
         "pitchClass": 4,
         "chroma": [
-          0,
-          0.0054,
-          0.0005,
-          0.0201,
-          0.6788,
-          0.0065,
-          0.0088,
-          0.0079,
-          0.0176,
-          0.0085,
+          0.0001,
+          0.003,
+          0.0004,
+          0.0187,
+          0.6872,
+          0.0064,
+          0.01,
+          0.0033,
+          0.0206,
+          0.0078,
           0.008,
-          0.2378
+          0.2346
         ]
       },
       {
         "tSec": 31.75,
         "pitchClass": 4,
         "chroma": [
-          0.0012,
-          0.0031,
-          0.0077,
-          0.0033,
-          0.8331,
-          0.0003,
-          0.0379,
-          0,
-          0.0123,
+          0.0014,
           0.003,
-          0.0019,
-          0.0961
+          0.0073,
+          0.0027,
+          0.8352,
+          0.0005,
+          0.0393,
+          0,
+          0.0113,
+          0.0026,
+          0.0016,
+          0.0951
         ]
       },
       {
         "tSec": 32,
         "pitchClass": 8,
         "chroma": [
-          0.1515,
+          0.1521,
           0.0008,
-          0.0005,
-          0.0094,
-          0.0059,
-          0.0002,
           0.0004,
+          0.009,
+          0.0063,
+          0.0002,
           0.0003,
-          0.8239,
-          0.0001,
-          0.0003,
-          0.0067
+          0.0004,
+          0.8238,
+          0.0002,
+          0.0002,
+          0.0064
         ]
       },
       {
@@ -3295,33 +3298,33 @@
           0.0005,
           0.0001,
           0.0003,
-          0.026,
-          0.0549,
+          0.0262,
+          0.0547,
           0.0002,
+          0.0026,
+          0.2223,
+          0.5594,
+          0.0003,
           0.0029,
-          0.2214,
-          0.556,
-          0.0004,
-          0.0035,
-          0.1337
+          0.1307
         ]
       },
       {
         "tSec": 32.5,
         "pitchClass": 8,
         "chroma": [
-          0.0047,
+          0.0042,
           0.0002,
-          0.0008,
-          0.0028,
-          0.0989,
-          0.002,
-          0.0084,
-          0.002,
-          0.4763,
-          0.0074,
-          0.0222,
-          0.3744
+          0.0007,
+          0.003,
+          0.1029,
+          0.0017,
+          0.0081,
+          0.0024,
+          0.4816,
+          0.0051,
+          0.0195,
+          0.3706
         ]
       },
       {
@@ -3329,35 +3332,35 @@
         "pitchClass": 11,
         "chroma": [
           0.0095,
-          0.0002,
-          0.0013,
-          0.0007,
-          0.2801,
-          0,
-          0.0051,
           0.0001,
-          0.197,
-          0.0125,
-          0.0007,
-          0.4927
+          0.0017,
+          0.0008,
+          0.2812,
+          0.0001,
+          0.0047,
+          0.0004,
+          0.1988,
+          0.012,
+          0.0004,
+          0.4903
         ]
       },
       {
         "tSec": 33,
         "pitchClass": 4,
         "chroma": [
-          0.0027,
+          0.0025,
           0,
           0,
-          0.006,
-          0.4824,
+          0.0061,
+          0.4755,
           0,
-          0.0034,
-          0.001,
-          0.2492,
-          0.0093,
+          0.0031,
+          0.0011,
+          0.2506,
+          0.0084,
           0.0001,
-          0.2459
+          0.2525
         ]
       },
       {
@@ -3368,50 +3371,50 @@
           0.0915,
           0.0001,
           0,
-          0.4452,
-          0.0003,
-          0.4043,
-          0.0099,
+          0.4492,
+          0.0002,
+          0.4013,
+          0.0098,
           0.0001,
           0.0001,
-          0.0363,
-          0.012
+          0.0356,
+          0.0119
         ]
       },
       {
         "tSec": 33.5,
         "pitchClass": 6,
         "chroma": [
-          0.0001,
-          0.0252,
-          0.0001,
+          0.0002,
+          0.0247,
+          0.0002,
           0,
-          0.4354,
-          0.0025,
-          0.4722,
-          0.003,
-          0.0005,
-          0.001,
-          0.0489,
-          0.0111
+          0.4313,
+          0.0028,
+          0.4782,
+          0.0029,
+          0.0004,
+          0.0007,
+          0.0482,
+          0.0103
         ]
       },
       {
         "tSec": 33.75,
         "pitchClass": 6,
         "chroma": [
-          0.0001,
-          0.0479,
           0.0002,
-          0.0083,
-          0.3003,
-          0.0019,
-          0.5636,
+          0.0483,
           0.0002,
-          0.0006,
-          0.0007,
-          0.0585,
-          0.0178
+          0.0079,
+          0.3006,
+          0.0016,
+          0.563,
+          0.0004,
+          0.0005,
+          0.001,
+          0.0588,
+          0.0177
         ]
       },
       {
@@ -3419,35 +3422,35 @@
         "pitchClass": 4,
         "chroma": [
           0.0006,
-          0.0002,
-          0.0027,
+          0.0001,
+          0.0025,
           0,
-          0.8686,
+          0.8714,
           0.0001,
           0.0036,
           0,
           0.0003,
-          0.0011,
-          0.0001,
-          0.1226
+          0.0002,
+          0.0008,
+          0.1204
         ]
       },
       {
         "tSec": 34.25,
         "pitchClass": 4,
         "chroma": [
-          0.0007,
+          0,
           0.0008,
           0.0005,
-          0.2308,
-          0.3487,
-          0.0013,
+          0.2353,
+          0.3496,
+          0.0011,
           0.0398,
-          0.0005,
-          0.0158,
+          0.0004,
+          0.0156,
           0.0002,
-          0.1536,
-          0.2073
+          0.1534,
+          0.2033
         ]
       },
       {
@@ -3455,17 +3458,17 @@
         "pitchClass": 11,
         "chroma": [
           0.0002,
-          0.0014,
+          0.0013,
           0,
-          0.2403,
+          0.239,
           0.0004,
           0.0001,
-          0.1284,
-          0,
+          0.1302,
+          0.0001,
           0.0003,
           0.0005,
           0.0001,
-          0.6281
+          0.6276
         ]
       },
       {
@@ -3473,17 +3476,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
+          0.0003,
+          0,
+          0,
+          0.7821,
+          0,
+          0.0011,
+          0,
+          0,
           0.0002,
           0,
-          0,
-          0.7822,
-          0,
-          0.0013,
-          0,
-          0,
-          0.0002,
-          0.0001,
-          0.2159
+          0.2162
         ]
       },
       {
@@ -3492,34 +3495,34 @@
         "chroma": [
           0,
           0.0017,
-          0.6331,
+          0.6262,
           0.0001,
-          0.0062,
-          0.0007,
+          0.0064,
+          0.001,
           0.0304,
           0.0006,
-          0.0017,
+          0.0016,
           0.0001,
           0.0002,
-          0.3251
+          0.3317
         ]
       },
       {
         "tSec": 35.25,
         "pitchClass": 6,
         "chroma": [
-          0.0114,
-          0.0111,
-          0.0072,
-          0.009,
-          0.1709,
-          0.0411,
-          0.3928,
-          0.026,
-          0.002,
-          0.0051,
-          0.007,
-          0.3164
+          0.0103,
+          0.0113,
+          0.0069,
+          0.0101,
+          0.1819,
+          0.0416,
+          0.3685,
+          0.0277,
+          0.0015,
+          0.0041,
+          0.006,
+          0.3302
         ]
       },
       {
@@ -3527,35 +3530,35 @@
         "pitchClass": 1,
         "chroma": [
           0,
-          0.8406,
+          0.8417,
           0,
           0.0006,
-          0.0095,
+          0.0092,
           0.0001,
-          0.1291,
+          0.1285,
           0.0001,
-          0,
           0.0001,
-          0,
-          0.0196
+          0.0001,
+          0.0001,
+          0.0195
         ]
       },
       {
         "tSec": 35.75,
         "pitchClass": 4,
         "chroma": [
-          0.0036,
-          0.0035,
-          0.0011,
-          0.0001,
-          0.8534,
+          0.0037,
+          0.0033,
+          0.0003,
+          0.0007,
+          0.855,
           0.0001,
           0.0148,
-          0.0002,
+          0.0001,
           0,
           0.0001,
           0,
-          0.1232
+          0.122
         ]
       },
       {
@@ -3563,17 +3566,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0016,
-          0.0001,
+          0.0017,
+          0,
           0.0009,
-          0.9498,
-          0.0003,
+          0.9502,
+          0.0002,
           0.0048,
           0,
           0.0007,
-          0.0003,
+          0.0002,
           0.0001,
-          0.0415
+          0.0411
         ]
       },
       {
@@ -3581,17 +3584,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0001,
+          0.0002,
+          0.0002,
+          0.002,
+          0.9692,
           0.0003,
-          0.0024,
-          0.9673,
-          0.0003,
-          0.0094,
+          0.0085,
           0,
           0.0001,
           0.0001,
           0,
-          0.0199
+          0.0194
         ]
       },
       {
@@ -3599,17 +3602,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0011,
-          0.0001,
-          0.2462,
-          0.0039,
+          0.001,
+          0,
+          0.2444,
+          0.0042,
           0.0002,
-          0.5325,
+          0.5359,
           0.0001,
           0,
-          0.0002,
+          0.0001,
           0.001,
-          0.2148
+          0.2131
         ]
       },
       {
@@ -3619,15 +3622,15 @@
           0,
           0.0007,
           0.0001,
-          0.0686,
-          0.01,
+          0.068,
+          0.0104,
           0.0003,
-          0.8364,
+          0.8356,
           0,
           0,
           0.0001,
           0.0001,
-          0.0838
+          0.0847
         ]
       },
       {
@@ -3637,15 +3640,15 @@
           0,
           0.0013,
           0.0002,
-          0.0633,
-          0.0119,
-          0.0026,
-          0.5859,
+          0.0641,
+          0.0116,
+          0.002,
+          0.5835,
           0,
-          0,
+          0.0001,
           0.0002,
-          0.0002,
-          0.3344
+          0.0008,
+          0.3363
         ]
       },
       {
@@ -3655,15 +3658,15 @@
           0,
           0.0014,
           0,
-          0.1612,
-          0.0251,
-          0.0052,
-          0.3714,
+          0.1589,
+          0.0253,
+          0.0044,
+          0.3759,
           0,
           0,
-          0.0005,
+          0.0004,
           0.0001,
-          0.4349
+          0.4334
         ]
       },
       {
@@ -3671,17 +3674,17 @@
         "pitchClass": 11,
         "chroma": [
           0.0001,
-          0.0046,
+          0.0047,
           0,
-          0.1105,
-          0.0196,
-          0.0001,
-          0.2094,
-          0.0004,
+          0.1103,
+          0.0199,
           0,
-          0.0014,
+          0.2079,
+          0.0006,
+          0.0002,
+          0.0013,
           0,
-          0.6537
+          0.6551
         ]
       },
       {
@@ -3689,17 +3692,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0064,
+          0.0063,
           0,
-          0.0074,
-          0.4864,
+          0.0071,
+          0.4913,
           0.0002,
-          0.064,
+          0.0634,
           0.0001,
           0.0007,
-          0.0003,
+          0.0002,
           0.0001,
-          0.4342
+          0.4305
         ]
       },
       {
@@ -3707,17 +3710,17 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.003,
+          0.0029,
           0,
           0,
-          0.3578,
-          0.0003,
-          0.0747,
+          0.3565,
           0,
-          0.0001,
-          0.0001,
+          0.0757,
+          0,
+          0,
           0.0002,
-          0.5639
+          0.0001,
+          0.5645
         ]
       },
       {
@@ -3725,35 +3728,35 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.0055,
+          0.0052,
           0.0002,
           0,
-          0.3628,
+          0.3657,
           0.0001,
-          0.0853,
+          0.0854,
           0,
           0.0005,
           0.0001,
           0.0002,
-          0.5453
+          0.5426
         ]
       },
       {
         "tSec": 38.5,
         "pitchClass": 6,
         "chroma": [
-          0.0029,
-          0.0019,
-          0.0016,
-          0.0145,
-          0.0908,
-          0.0361,
-          0.5336,
+          0.0031,
+          0.002,
+          0.0017,
+          0.0134,
+          0.0928,
+          0.0353,
+          0.5228,
           0.0002,
-          0.0001,
-          0.0007,
-          0.0038,
-          0.3138
+          0.0002,
+          0.0008,
+          0.0041,
+          0.3237
         ]
       },
       {
@@ -3761,16 +3764,16 @@
         "pitchClass": 3,
         "chroma": [
           0,
-          0.0004,
+          0.0003,
           0,
-          0.8164,
+          0.8179,
           0,
           0.0001,
-          0.0276,
-          0.0055,
+          0.0267,
+          0.0053,
           0.0003,
-          0.0016,
-          0.1087,
+          0.0015,
+          0.1086,
           0.0393
         ]
       },
@@ -3781,15 +3784,15 @@
           0,
           0.0007,
           0,
-          0.9304,
+          0.9309,
           0,
           0.0001,
-          0.0382,
+          0.0388,
           0.0003,
           0.0001,
           0.0001,
           0.0017,
-          0.0284
+          0.0274
         ]
       },
       {
@@ -3797,17 +3800,17 @@
         "pitchClass": 11,
         "chroma": [
           0,
-          0.0001,
+          0,
           0,
           0.026,
-          0.4728,
+          0.4745,
           0,
           0.0002,
-          0,
+          0.0001,
           0.0001,
           0.0001,
           0.0003,
-          0.5002
+          0.4987
         ]
       },
       {
@@ -3816,16 +3819,16 @@
         "chroma": [
           0,
           0,
-          0.0003,
+          0.0002,
           0.0017,
-          0.9725,
-          0.0001,
+          0.9723,
+          0.0002,
           0,
           0.0001,
-          0.0003,
+          0.0004,
           0.0001,
           0.0001,
-          0.0248
+          0.025
         ]
       },
       {
@@ -3833,17 +3836,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0007,
-          0.002,
-          0.0002,
-          0.8461,
-          0.0044,
           0.0012,
-          0.0145,
-          0.0067,
-          0.0015,
-          0.0004,
-          0.1223
+          0.0018,
+          0.0002,
+          0.8478,
+          0.0043,
+          0.0008,
+          0.0144,
+          0.0066,
+          0.0012,
+          0.0003,
+          0.1215
         ]
       },
       {
@@ -3854,32 +3857,32 @@
           0.0001,
           0.0003,
           0,
-          0.9616,
+          0.9624,
           0.0003,
           0.0001,
-          0.0012,
+          0.0013,
           0.0002,
           0,
           0.0001,
-          0.036
+          0.0352
         ]
       },
       {
         "tSec": 40.25,
         "pitchClass": 4,
         "chroma": [
-          0.001,
-          0.0017,
-          0.006,
-          0.005,
-          0.6651,
-          0.0023,
-          0.0037,
-          0.0027,
-          0.0088,
-          0.0008,
-          0.0016,
-          0.3012
+          0.0011,
+          0.0012,
+          0.0049,
+          0.0044,
+          0.6703,
+          0.0026,
+          0.0039,
+          0.0022,
+          0.0078,
+          0.0005,
+          0.0013,
+          0.2998
         ]
       },
       {
@@ -3887,17 +3890,17 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0009,
-          0.0006,
-          0.008,
-          0.0241,
-          0.0014,
-          0.9209,
+          0.001,
+          0.0005,
+          0.0077,
+          0.0246,
+          0.0012,
+          0.9233,
           0.0001,
-          0.0004,
+          0.0003,
           0,
           0.0004,
-          0.0432
+          0.041
         ]
       },
       {
@@ -3905,35 +3908,35 @@
         "pitchClass": 6,
         "chroma": [
           0,
-          0.0016,
+          0.0015,
           0,
           0.0001,
           0.0118,
           0,
-          0.896,
+          0.8961,
           0.0009,
           0,
           0,
           0.0001,
-          0.0895
+          0.0894
         ]
       },
       {
         "tSec": 41,
         "pitchClass": 4,
         "chroma": [
-          0,
-          0.0012,
           0.0001,
+          0.001,
+          0.0002,
           0.0001,
-          0.531,
-          0.0065,
-          0.0183,
+          0.5364,
+          0.0052,
+          0.0168,
           0,
-          0.2896,
+          0.288,
           0,
           0,
-          0.1531
+          0.1522
         ]
       },
       {
@@ -3943,15 +3946,15 @@
           0.0001,
           0.0006,
           0.0001,
-          0.0086,
-          0.4615,
+          0.009,
+          0.4624,
           0,
-          0.0093,
+          0.0025,
           0,
           0.1081,
           0,
-          0.0018,
-          0.41
+          0.0017,
+          0.4155
         ]
       },
       {
@@ -3959,17 +3962,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0007,
+          0.0006,
           0.0001,
           0.0001,
-          0.5221,
-          0.0075,
-          0.0117,
+          0.5241,
+          0.0077,
+          0.0127,
           0,
-          0.146,
+          0.1486,
           0,
-          0.0014,
-          0.3103
+          0.0001,
+          0.3061
         ]
       },
       {
@@ -3977,17 +3980,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0014,
+          0.0012,
           0.0002,
-          0.002,
-          0.4203,
+          0.0022,
+          0.4186,
           0,
-          0.0335,
+          0.033,
           0,
-          0.2441,
+          0.24,
           0.0038,
           0.0001,
-          0.2945
+          0.3008
         ]
       },
       {
@@ -3995,17 +3998,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0074,
-          0.0013,
-          0.0005,
-          0.5446,
-          0,
-          0.1584,
-          0.0925,
-          0.0013,
-          0,
+          0.0075,
+          0.0012,
           0.0007,
-          0.1933
+          0.5485,
+          0,
+          0.1557,
+          0.0907,
+          0.0013,
+          0,
+          0.0006,
+          0.1938
         ]
       },
       {
@@ -4013,17 +4016,17 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.002,
+          0.0019,
           0,
           0,
-          0.6198,
+          0.6248,
           0,
-          0.1876,
-          0.0172,
+          0.1862,
+          0.0165,
           0.0003,
           0,
-          0.0007,
-          0.1724
+          0.0006,
+          0.1696
         ]
       },
       {
@@ -4031,16 +4034,16 @@
         "pitchClass": 4,
         "chroma": [
           0.0001,
-          0.0039,
+          0.0037,
           0.0001,
           0,
-          0.6235,
-          0.0002,
-          0.2237,
-          0.0006,
-          0.0008,
+          0.6204,
+          0.0007,
+          0.2269,
+          0,
+          0.001,
           0.0003,
-          0.0023,
+          0.0024,
           0.1444
         ]
       },
@@ -4048,18 +4051,18 @@
         "tSec": 42.75,
         "pitchClass": 4,
         "chroma": [
-          0.0003,
-          0.0082,
-          0.0007,
-          0.001,
-          0.4722,
-          0.0103,
-          0.2645,
-          0.0022,
+          0.0001,
+          0.0075,
+          0.0005,
           0.0004,
-          0.0012,
-          0.0222,
-          0.2168
+          0.4743,
+          0.011,
+          0.2685,
+          0.0016,
+          0.0003,
+          0.0011,
+          0.0189,
+          0.2158
         ]
       },
       {
@@ -4067,17 +4070,17 @@
         "pitchClass": 4,
         "chroma": [
           0.0007,
-          0.0043,
-          0.0071,
-          0.0015,
-          0.6048,
-          0.0027,
-          0.0947,
-          0.0503,
-          0.0004,
+          0.0085,
+          0.0051,
+          0.0011,
+          0.6014,
+          0.0028,
+          0.0988,
+          0.0506,
+          0.0001,
           0.0004,
           0.0008,
-          0.2322
+          0.2296
         ]
       },
       {
@@ -4085,17 +4088,17 @@
         "pitchClass": 3,
         "chroma": [
           0.0025,
-          0.2342,
+          0.2328,
           0.0003,
-          0.6754,
-          0.0005,
+          0.6788,
+          0.0004,
           0,
-          0.023,
+          0.0237,
           0,
           0.0001,
-          0,
+          0.0001,
           0.002,
-          0.0618
+          0.0593
         ]
       },
       {
@@ -4105,15 +4108,15 @@
           0,
           0,
           0,
-          0.9789,
+          0.9795,
           0.0001,
           0,
-          0.0054,
+          0.0052,
           0,
           0,
           0,
           0.002,
-          0.0134
+          0.0131
         ]
       },
       {
@@ -4121,35 +4124,35 @@
         "pitchClass": 4,
         "chroma": [
           0,
-          0.0003,
+          0.0002,
           0,
           0.0001,
-          0.953,
+          0.9541,
           0,
           0.0027,
-          0.0004,
-          0.0004,
-          0.0002,
+          0.0003,
+          0.0005,
+          0,
           0.0007,
-          0.0422
+          0.0414
         ]
       },
       {
         "tSec": 44,
         "pitchClass": 3,
         "chroma": [
+          0.0001,
+          0.0006,
           0,
-          0.0008,
-          0,
-          0.9369,
+          0.9374,
           0.0009,
-          0.0011,
-          0.0032,
+          0.0013,
+          0.0034,
           0.0002,
           0.0002,
           0.0001,
           0.0008,
-          0.0558
+          0.055
         ]
       },
       {
@@ -4157,17 +4160,17 @@
         "pitchClass": 11,
         "chroma": [
           0.0005,
-          0.0323,
+          0.0314,
           0.0107,
-          0.1893,
-          0.0461,
-          0.0018,
-          0.1466,
-          0.0133,
+          0.1854,
+          0.0464,
+          0.0022,
+          0.1462,
+          0.0128,
           0.0029,
-          0.0119,
+          0.0123,
           0.0012,
-          0.5436
+          0.548
         ]
       },
       {
@@ -4175,17 +4178,17 @@
         "pitchClass": 1,
         "chroma": [
           0,
-          0.973,
+          0.9737,
           0,
-          0.0067,
-          0,
-          0.0002,
-          0.0156,
+          0.0068,
           0,
           0.0002,
+          0.0151,
           0,
           0.0002,
-          0.0041
+          0,
+          0.0002,
+          0.0039
         ]
       },
       {
@@ -4193,89 +4196,89 @@
         "pitchClass": 1,
         "chroma": [
           0.0002,
-          0.8474,
+          0.8434,
           0.0001,
-          0.0399,
-          0.0002,
+          0.0395,
+          0.0053,
           0.0012,
-          0.0138,
-          0.0068,
-          0.0468,
-          0.0036,
-          0.0055,
-          0.0346
+          0.0142,
+          0.0059,
+          0.0469,
+          0.0044,
+          0.0046,
+          0.0343
         ]
       },
       {
         "tSec": 45,
         "pitchClass": 1,
         "chroma": [
-          0.0071,
-          0.7972,
-          0.0006,
-          0.0087,
-          0.0031,
+          0.0067,
+          0.7985,
+          0.0008,
+          0.0079,
+          0.0033,
+          0.0019,
+          0.0094,
+          0.0041,
+          0.1408,
           0.0024,
-          0.01,
-          0.0043,
-          0.1385,
-          0.003,
           0.0011,
-          0.024
+          0.0231
         ]
       },
       {
         "tSec": 45.25,
         "pitchClass": 3,
         "chroma": [
-          0.0018,
-          0.0019,
+          0,
+          0.0021,
           0.0001,
-          0.6041,
-          0.0039,
-          0.0187,
-          0.1305,
-          0.0217,
-          0.0001,
-          0.003,
-          0.0017,
-          0.2126
+          0.6106,
+          0.004,
+          0.0205,
+          0.1263,
+          0.0216,
+          0.0002,
+          0.0029,
+          0.0015,
+          0.2101
         ]
       },
       {
         "tSec": 45.5,
         "pitchClass": 3,
         "chroma": [
-          0.0003,
-          0.0005,
+          0.0002,
+          0.0008,
           0,
-          0.4796,
-          0.0025,
+          0.4788,
+          0.0024,
           0,
-          0.156,
-          0.0065,
-          0,
+          0.1558,
+          0.0062,
+          0.0001,
           0.0003,
           0.0007,
-          0.3537
+          0.3547
         ]
       },
       {
         "tSec": 45.75,
         "pitchClass": 11,
         "chroma": [
-          0.0007,
+          0.0006,
           0.0002,
           0,
-          0.3708,
-          0.0035,
+          0.3745,
+          0.0034,
           0,
-          0.1784,
-          0.0003,
+          0.1773,
+          0.0004,
           0.0002,
-          0.0003,
+          0.0002,
           0.0014,
-          0.4442
+          0.4419
         ]
       }
     ]
@@ -4379,12 +4382,12 @@
       {
         "startSec": 0.11,
         "phase": 2,
-        "confidence": 0.502
+        "confidence": 0.472
       },
       {
-        "startSec": 41.36,
+        "startSec": 42.46,
         "phase": 2,
-        "confidence": 0.383
+        "confidence": 0.721
       }
     ],
     "observationBasis": "positive spectral flux + audible PCM hop"

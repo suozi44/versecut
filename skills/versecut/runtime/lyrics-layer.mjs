@@ -69,6 +69,8 @@ const LATIN_WORD_RE = /^[A-Za-z0-9'\-]+$/;
 const SPACE_RE = /^\s+$/;
 const WIDE_GLYPH_RE = /[\u2E80-\u9FFF\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFFEF\u3000-\u30FF\uAC00-\uD7AF\p{Extended_Pictographic}]/u;
 const BREAK_AFTER_PUNCT_RE = /[，,、。；;：:！!？?—\-\s]$/;
+const NO_LINE_START_RE = /^[，,、。；;：:！!？?»》】）」』\)\]\.]/;
+const NO_LINE_END_RE = /[«《【（「『\(\[]$/;
 
 function tokenizeLineUnits(text) {
   const graphemes = splitGraphemes(text);
@@ -182,9 +184,13 @@ function balanceUnitsIntoLines(units, maxWidthPx, fontPx, letterSpacingEm, maxLi
         const w = estimateTextWidthPx(txt, fontPx, letterSpacingEm);
         if (w > maxWidthPx) continue;
         const diff = (w - idealWidth) / Math.max(1, maxWidthPx);
-        const punctBonus = l < targetCount && BREAK_AFTER_PUNCT_RE.test(atoms[j - 1]) ? -0.06 : 0;
-        const tinyPenalty = l === targetCount && w < idealWidth * 0.35 ? 0.18 : 0;
-        const cost = dp[l - 1][i] + diff * diff + punctBonus + tinyPenalty;
+        const punctBonus = l < targetCount && BREAK_AFTER_PUNCT_RE.test(atoms[j - 1]) ? -0.08 : 0;
+        const kinsokuStartPenalty = l > 1 && NO_LINE_START_RE.test(txt) ? 1.5 : 0;
+        const kinsokuEndPenalty = l < targetCount && NO_LINE_END_RE.test(txt) ? 1.5 : 0;
+        const cjkCount = splitGraphemes(txt.replace(/[，,、。；;：:！!？?\s]/g, "")).length;
+        const orphanPenalty = l === targetCount && targetCount >= 2 && cjkCount > 0 && cjkCount < 3 ? 0.85 : 0;
+        const tinyPenalty = l === targetCount && w < idealWidth * 0.42 ? 0.32 : 0;
+        const cost = dp[l - 1][i] + diff * diff + punctBonus + kinsokuStartPenalty + kinsokuEndPenalty + orphanPenalty + tinyPenalty;
         if (cost < dp[l][j]) {
           dp[l][j] = cost;
           parent[l][j] = i;
@@ -418,20 +424,41 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-function buildWordsHtml(lyric, tSec, { accentColor, baseColor, maxWidthPx, fontPx, letterSpacingEm, carrier, isPortrait }) {
+function buildWordsHtml(lyric, tSec, { accentColor, baseColor, maxWidthPx, fontPx, letterSpacingEm, carrier, isPortrait, plannedLines = null }) {
   if (!Array.isArray(lyric.words) || !lyric.words.length) return null;
 
-  // Multi-line width-aware break indices for word-timed lyrics
+  // Prefer DP-balanced plannedLines (with CJK orphan & kinsoku protection) when word text aligns cleanly
   const breakSet = new Set();
-  let curLine = "";
-  for (let i = 0; i < lyric.words.length; i++) {
-    const wt = String(lyric.words[i].text || "");
-    const nextLine = curLine + wt;
-    if (curLine && estimateTextWidthPx(nextLine.trim(), fontPx, letterSpacingEm) > maxWidthPx) {
-      breakSet.add(i - 1);
-      curLine = wt.trimStart();
-    } else {
-      curLine = nextLine;
+  let alignedToPlan = false;
+  if (Array.isArray(plannedLines) && plannedLines.length > 1) {
+    const compactPlan = plannedLines.map((ln) => ln.replace(/\s+/g, ""));
+    const compactWords = lyric.words.map((w) => String(w.text || "").replace(/\s+/g, ""));
+    if (compactPlan.join("") === compactWords.join("")) {
+      let lineIdx = 0;
+      let acc = "";
+      for (let i = 0; i < compactWords.length - 1 && lineIdx < compactPlan.length - 1; i++) {
+        acc += compactWords[i];
+        if (acc.length >= compactPlan[lineIdx].length) {
+          breakSet.add(i);
+          lineIdx += 1;
+          acc = "";
+        }
+      }
+      alignedToPlan = breakSet.size === plannedLines.length - 1;
+    }
+  }
+  if (!alignedToPlan) {
+    breakSet.clear();
+    let curLine = "";
+    for (let i = 0; i < lyric.words.length; i++) {
+      const wt = String(lyric.words[i].text || "");
+      const nextLine = curLine + wt;
+      if (curLine && estimateTextWidthPx(nextLine.trim(), fontPx, letterSpacingEm) > maxWidthPx) {
+        breakSet.add(i - 1);
+        curLine = wt.trimStart();
+      } else {
+        curLine = nextLine;
+      }
     }
   }
 
@@ -582,6 +609,7 @@ function buildLyricMarkup(entry, { tSec, shot, stylePack, geometry, role }) {
     letterSpacingEm: letterSpacing,
     carrier,
     isPortrait,
+    plannedLines: plan.lines,
   });
   const innerTextHtml = wordsHtml || plan.lines.map((ln) => `<span style="display:block;white-space:nowrap;">${escapeHtml(ln)}</span>`).join("");
 

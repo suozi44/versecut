@@ -4,9 +4,9 @@
   "project": {
     "storyboardFile": "storyboard.v3.json",
     "storyboardSha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "beatsSha256": "7585912de9f7c097487b1cf604630c4011a5a22b73c9617dab7619a792a4e3c6",
-    "audioPath": "audio/demo-vocals.wav",
-    "audioSha256": "29de35c5de46c644959d28ecb5369f931c847e3b18f33d84edfa5c1d317015a8",
+    "beatsSha256": "df202c2467e2bb423ecbcb8e0abebd39234520c955d536e6f3beccf177bf9c27",
+    "audioPath": "audio/demo-vocals.ogg",
+    "audioSha256": "efdd1d377c76b6a91719ec9c141d15919cfa5a57a55987244a39e3b2442c6f08",
     "customSceneModule": null,
     "customSceneSha256": null
   },
