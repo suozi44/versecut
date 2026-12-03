@@ -1,24 +1,19 @@
-/**
- * Style 05: Risograph Indie Zine Print (孔版印刷 Risograph 风 · v5.1 Mastercraft)
- *
- * Refined after 1:1 visual audit against benchmark frames 15 & 16:
- *   - Eliminated bloated snowman white backdrop; replaced with tight 6px hand-cut paper-white rim
- *     hugging expressive head-neck-shoulder silhouettes;
- *   - Stylish beret girl (flowing dark-indigo hair, warm peach face, expressive eyes & blush,
- *     yellow trench coat with halftone shadow sleeve, red bow tie & mittens) and scarf boy
- *     (indigo parted hair, white tailored coat with blue halftone lining, vibrant fluorescent-pink scarf);
- *   - Dramatic diagonal halftone dot spotlight beams & bustling nocturnal city skyline with pink/yellow
- *     misregistered bursts & huge radial dual-ink fireworks!
- */
+/** Three spot inks on uncoated stock. */
 import { clamp, rand } from "../../runtime/motion.mjs";
-import { applyAdaptToneGlaze, getFramingScale, resolveNarrativeScene } from "../_shared/craft.mjs";
+import {
+  applyAdaptToneGlaze,
+  drawRegistrationMark,
+  fillPaperSurface,
+  getFramingScale,
+  resolveNarrativeScene,
+} from "../_shared/craft.mjs";
 
 const DEFAULT_META = {
   id: "risograph-zine",
   name: "Risograph Indie Zine",
   nameZh: "孔版印刷（Risograph）",
   tokens: {
-    bgBase: "#2C255A",
+    bgBase: "#FAF6EA",
     indigo: "#26389E",
     fluoPink: "#FF3888",
     yellow: "#FFE234",
@@ -27,218 +22,553 @@ const DEFAULT_META = {
   optical: {
     bgBlurPx: 0,
     foreBlurPx: 0,
-    vignetteOpacity: 0.16,
-    lightOpacity: 0.10,
+    vignetteOpacity: 0.06,
+    lightOpacity: 0.04,
     lightColor: "rgba(255, 224, 108, 0.72)",
     flashColor: "rgba(255, 114, 174, 0.78)",
     grainOpacity: 0.055,
   },
 };
 
-function drawRisoFirework(ctx, cx, cy, r, { rays = 42, rot = 0, progress = 1 }) {
-  const rad = r * clamp(0.4 + progress * 0.72, 0.4, 1.15);
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(rot);
-
-  ctx.save();
-  ctx.translate(-6, 4);
-  ctx.strokeStyle = "rgba(255, 56, 136, 0.88)";
-  ctx.lineWidth = 3.5;
-  for (let i = 0; i < rays; i++) {
-    const a = (i / rays) * Math.PI * 2;
-    const len = rad * (0.66 + rand(i * 31 + 7) * 0.36);
-    ctx.beginPath(); ctx.moveTo(Math.cos(a) * rad * 0.10, Math.sin(a) * rad * 0.10); ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len); ctx.stroke();
+const TAU = Math.PI * 2;
+function plate(g, ink, pts) {
+  g.fillStyle = ink;
+  g.beginPath();
+  g.moveTo(...pts[0]);
+  for (const p of pts.slice(1)) {
+    if (p.length === 4) g.quadraticCurveTo(...p);
+    else if (p.length === 6) g.bezierCurveTo(...p);
+    else g.lineTo(...p);
   }
-  ctx.restore();
-
-  ctx.save();
-  ctx.globalCompositeOperation = "screen";
-  ctx.translate(5, -4);
-  ctx.strokeStyle = "rgba(255, 226, 52, 0.90)";
-  ctx.lineWidth = 2.8;
-  for (let i = 0; i < rays; i++) {
-    const a = (i / rays) * Math.PI * 2 + 0.03;
-    const len = rad * (0.60 + rand(i * 47 + 13) * 0.40);
-    ctx.beginPath(); ctx.moveTo(Math.cos(a) * rad * 0.14, Math.sin(a) * rad * 0.14); ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len); ctx.stroke();
-    ctx.fillStyle = "#FFF4A8";
-    ctx.beginPath(); ctx.arc(Math.cos(a) * len, Math.sin(a) * len, 3.4, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.restore();
-  ctx.restore();
+  g.closePath();
+  g.fill();
 }
-
-function drawHalftonePatch(ctx, x, y, w, h, color = "rgba(255, 240, 220, 0.28)", step = 12) {
-  ctx.save();
-  ctx.fillStyle = color;
-  for (let py = y; py < y + h; py += step) {
-    const rowFade = 1 - Math.abs((py - (y + h * 0.5)) / (h * 0.5));
-    for (let px = x; px < x + w; px += step) {
-      const colFade = 1 - Math.abs((px - (x + w * 0.5)) / (w * 0.5));
-      const rr = Math.max(0.8, (step * 0.36) * rowFade * colFade);
-      if (rr > 1.0) {
-        ctx.beginPath();
-        ctx.arc(px + ((Math.round(py / step)) % 2) * step * 0.5, py, rr, 0, Math.PI * 2);
-        ctx.fill();
+function rule(g, c, x, y, X, Y, l = 2) {
+  g.strokeStyle = c;
+  g.lineWidth = l;
+  g.beginPath();
+  g.moveTo(x, y);
+  g.lineTo(X, Y);
+  g.stroke();
+}
+function disk(g, c, x, y, r) {
+  g.fillStyle = c;
+  g.beginPath();
+  g.arc(x, y, r, 0, TAU);
+  g.fill();
+}
+function box(g, c, x, y, w, h) {
+  g.fillStyle = c;
+  g.fillRect(x, y, w, h);
+}
+// One fading dot screen per ink, not thousands of individual paths per video frame.
+const screens = new Map();
+function dotScreen(ink) {
+  if (screens.has(ink)) return screens.get(ink);
+  const c = document.createElement("canvas");
+  c.width = 240;
+  c.height = 240;
+  const g = c.getContext("2d");
+  g.fillStyle = ink;
+  g.beginPath();
+  for (let j = 0; j < 32; j++)
+    for (let i = -1; i < 32; i++) {
+      const x = i * 8 + (j % 2) * 4,
+        y = j * 8,
+        r = (0.3 + 3.5 * Math.pow(1 - j / 32, 1.3)) * (0.86 + 0.23 * rand((i + 31) * 79 + j * 43));
+      g.moveTo(x + r, y);
+      g.arc(x, y, r, 0, TAU);
+    }
+  g.fill();
+  // Arbitrary custom inks should not make the module cache grow without bound.
+  if (screens.size >= 12) screens.delete(screens.keys().next().value);
+  screens.set(ink, c);
+  return c;
+}
+function screen(g, ink, x, y, w, h) {
+  const tile = dotScreen(ink);
+  for (let i = 0; i < w; i += 240) {
+    const a = Math.min(240, w - i);
+    g.drawImage(tile, 0, 0, a, 240, x + i, y, a, h);
+  }
+}
+// A stationary pair of ink pick-up/drop-out masks. Make the stock once and the
+// native pattern once per context; scrubbing must never change the paper tooth.
+let tooth;
+const surfacePatterns = new WeakMap();
+function dryStock(g) {
+  if (!g.createPattern) return;
+  if (!tooth) {
+    tooth = document.createElement("canvas");
+    tooth.width = 112;
+    tooth.height = 112;
+    const a = tooth.getContext("2d");
+    for (let i = 0; i < 1100; i++) {
+      const k = i * 23 + 19,
+        w = 0.7 + rand(k + 2) * 2.2;
+      box(a, i % 3 ? "#35225952" : "#fff6d5bc", 112 * rand(k), 112 * rand(k + 1), w, w * (0.35 + rand(k + 3)));
+    }
+  }
+  if (!surfacePatterns.has(g)) surfacePatterns.set(g, g.createPattern(tooth, "repeat"));
+  return surfacePatterns.get(g);
+}
+function crossingScreens(g, w, h, inks) {
+  for (const [x, y, tilt, ink, opacity] of [
+    [0.01, 0.46, -0.32, inks[0], 0.25],
+    [0.2, 0.045, 0.28, inks[1], 0.17],
+  ]) {
+    g.save();
+    g.translate(w * x, h * y);
+    g.rotate(tilt);
+    g.globalAlpha = opacity;
+    screen(g, ink, -w * 0.23, 0, w * 1.25, h * 0.095);
+    g.restore();
+  }
+}
+function roofs(g, x, y, w, scale, c, accent) {
+  let i = 0;
+  while (x < w) {
+    const n = 17 * i + 6,
+      b = (28 + rand(n) * 62) * scale,
+      ht = (28 + rand(n + 2) * 85) * scale;
+    const peak = y - ht;
+    plate(g, c, [
+      [x, y],
+      [x, peak + 10],
+      [x + b * 0.32, peak - 6],
+      [x + b * 0.62, peak + 2],
+      [x + b, peak],
+      [x + b, y],
+    ]);
+    if (i % 3 === 0) {
+      box(g, c, x + b * 0.64, peak - 14 * scale, 6 * scale, 18 * scale);
+      rule(g, c, x + b * 0.23, peak, x + b * 0.23, peak - 26 * scale, 2 * scale);
+    }
+    if (i % 4 !== 1)
+      for (let j = 0; j < 3; j++)
+        box(g, accent, x + b * (0.16 + j * 0.23), peak + 19 * scale, 3 * scale, 9 * scale);
+    x += b - 1;
+    i++;
+  }
+}
+function burst(g, x, y, r, t, inks) {
+  const [pink, blue, yellow] = inks;
+  for (let j = 0; j < 2; j++)
+    for (let i = 0; i < 24; i++) {
+      const a = (i * TAU) / 24 + 0.025 * j + t * 0.035,
+        l = r * (0.65 + 0.35 * rand(i * 9 + 2));
+      const ix = x + 4 * j,
+        iy = y - 2 * j;
+      rule(
+        g,
+        j ? pink : yellow,
+        ix + Math.cos(a) * l * 0.26,
+        iy + Math.sin(a) * l * 0.26,
+        ix + Math.cos(a) * l,
+        iy + Math.sin(a) * l,
+        3,
+      );
+      if (i % 4 === 0) disk(g, blue, ix + Math.cos(a) * (l + 9), iy + Math.sin(a) * (l + 9), 2.5);
+    }
+}
+const ISSUES = {
+  "rainy-window": ["01", "WINDOW SEAT"],
+  "station-train": ["02", "LAST SERVICE"],
+  "alley-lantern": ["03", "NIGHT WALK"],
+  "rooftop-dawn": ["04", "DAYBREAK"],
+  "paper-letter": ["05", "AIR MAIL"],
+  "starlight-horizon": ["06", "NIGHT TIDE"],
+};
+function illustration(g, w, h, scene, t, inks, paper) {
+  const [pink, blue, yellow] = inks,
+    X =
+      w *
+      ({ "station-train": 0.78, "starlight-horizon": 0.65, "alley-lantern": 0.7, "paper-letter": 0.65 }[
+        scene
+      ] ?? 0.68),
+    Y = h * (scene === "starlight-horizon" ? 0.29 : 0.37),
+    R = Math.min(w, h) * (scene === "station-train" ? 0.14 : scene === "rooftop-dawn" ? 0.205 : 0.177),
+    base = h * 0.72;
+  g.save();
+  g.globalCompositeOperation = "multiply";
+  crossingScreens(g, w, h, inks);
+  disk(g, yellow, X + 6, Y - 3, R);
+  g.save();
+  g.clip();
+  g.translate(X, Y + R * 0.09);
+  g.rotate(-0.12);
+  screen(g, pink, -1.2 * R, -0.06 * R, 2.4 * R, R * 1.05);
+  g.restore();
+  // A print cut across the disk rather than a uniform wallpaper of dots.
+  g.globalAlpha = 0.17;
+  plate(g, blue, [
+    [0, base],
+    [w * 0.69, h * 0.38],
+    [w, h * 0.45],
+    [w, base],
+  ]);
+  g.globalAlpha = 1;
+  if (scene === "rainy-window") {
+    g.globalAlpha = 0.7;
+    for (let i = 0; i < 36; i++) {
+      const x = rand(i * 17 + 5) * w,
+        y = (rand(i * 37 + 5) * 0.58 * h + t * 22) % (0.66 * h);
+      rule(g, blue, x, y, x - 12, y + 37, 1.6);
+    }
+    g.globalAlpha = 1;
+    roofs(g, 0, base, w, 1.2, blue, paper);
+    box(g, blue, w * 0.77, h * 0.13, 10, h * 0.53);
+    box(g, blue, w * 0.77, h * 0.32, w * 0.22, 7);
+  } else if (scene === "station-train") {
+    plate(g, blue, [
+      [0, h * 0.33],
+      [w * 0.78, h * 0.18],
+      [w * 0.74, h * 0.22],
+      [0, h * 0.39],
+    ]);
+    const y = base - h * 0.15;
+    box(g, pink, 0, y, w, h * 0.105);
+    box(g, yellow, 0, y + 6, w, h * 0.1);
+    for (let x = ((t * 35) % 98) - 98; x < w; x += 98) {
+      box(g, blue, x, y + 13, 62, h * 0.051);
+      box(g, paper, x + 6, y + 17, 13, 4);
+    }
+    rule(g, blue, 0, base, w, base - 24, 7);
+  } else if (scene === "paper-letter") {
+    g.save();
+    g.translate(X, Y + R * 0.19);
+    g.rotate(-0.22);
+    const a = R * 1.42,
+      b = R * 0.8;
+    box(g, pink, -a / 2 + 7, -b / 2 + 7, a, b);
+    g.globalCompositeOperation = "source-over";
+    box(g, paper, -a / 2, -b / 2, a, b);
+    g.globalCompositeOperation = "multiply";
+    rule(g, blue, -a / 2, -b / 2, 0, 6, 3);
+    rule(g, blue, 0, 6, a / 2, -b / 2, 3);
+    box(g, pink, a * 0.27, -b * 0.39, a * 0.14, b * 0.24);
+    g.restore();
+    for (let i = 0; i < 3; i++)
+      rule(g, blue, w * 0.63, base - 32 + i * 9, w * 0.89 - i * 21, base - 38 + i * 9, 2);
+  } else if (scene === "starlight-horizon") {
+    plate(g, blue, [
+      [0, base - 3],
+      [w * 0.18, base - 52],
+      [w * 0.36, base - 15],
+      [w * 0.55, base - 66],
+      [w * 0.73, base - 41],
+      [w, base - 95],
+      [w, base],
+      [0, base],
+    ]);
+    for (let i = 0; i < 21; i++) {
+      const x = rand(i * 7 + 2) * w,
+        y = rand(i * 13 + 4) * h * 0.5;
+      rule(g, blue, x - 4, y, x + 4, y, 2);
+      rule(g, blue, x, y - 6, x, y + 6, 2);
+    }
+  } else {
+    g.globalAlpha = 0.47;
+    roofs(g, 0, base - 31, w, 0.92, pink, yellow);
+    g.globalAlpha = 1;
+    roofs(g, -12, base, w, 1.27, blue, paper);
+    if (scene === "rooftop-dawn") {
+      burst(g, w * 0.78, h * 0.28, R * 0.76, t, inks);
+      burst(g, w * 0.18, h * 0.32, R * 0.38, -t, inks);
+    } else {
+      g.strokeStyle = blue;
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(0, h * 0.2);
+      g.quadraticCurveTo(w * 0.5, h * 0.41, w, h * 0.19);
+      g.stroke();
+      for (let i = 0; i < 6; i++) {
+        const f = (i + 0.5) / 6,
+          y = h * (0.2 + 0.42 * f * (1 - f));
+        rule(g, blue, w * f, y, w * f, y + 15);
+        disk(g, pink, w * f, y + 25, 12 + (i % 2) * 4);
       }
     }
   }
-  ctx.restore();
-}
-
-function drawRisoCharacter(ctx, cx, cy, { scale = 1, variant = "beret-girl", action = "stand", tSec = 0 }) {
-  const s = scale;
-  const bob = Math.sin(tSec * 3.0) * 5 * s;
-
-  ctx.save();
-  ctx.translate(cx, cy + bob);
-  ctx.scale(s, s);
-
-  if (variant === "beret-girl") {
-    // Tight 7px white knockout outline hugging flowing hair + flared trench coat (NO giant snowman oval!)
-    ctx.save();
-    ctx.strokeStyle = "#FAF6EA";
-    ctx.lineWidth = 14;
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(-64, -144);
-    ctx.bezierCurveTo(-72, -212, 72, -212, 64, -144);
-    ctx.lineTo(74, -42);
-    ctx.lineTo(66, 178);
-    ctx.lineTo(-66, 178);
-    ctx.lineTo(-74, -42);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.restore();
-
-    // Long flowing deep-violet indigo hair
-    ctx.fillStyle = "#281F5C";
-    ctx.beginPath();
-    ctx.moveTo(-64, -146);
-    ctx.bezierCurveTo(-70, -206, 70, -206, 64, -146);
-    ctx.lineTo(76, 36);
-    ctx.lineTo(-76, 36);
-    ctx.closePath();
-    ctx.fill();
-
-    // Misregistered Fluorescent Pink shadow undercoat + Bright Sun Yellow Trench Coat
-    ctx.fillStyle = "#FF3888";
-    ctx.beginPath();
-    ctx.moveTo(-48, -68); ctx.lineTo(48, -68); ctx.lineTo(64, 178); ctx.lineTo(-64, 178); ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = "#FFE234";
-    ctx.beginPath();
-    ctx.moveTo(-44, -72); ctx.lineTo(52, -72); ctx.lineTo(66, 176); ctx.lineTo(-60, 176); ctx.closePath();
-    ctx.fill();
-    // Halftone orange-pink shading column on left coat edge (signature benchmark detail!)
-    drawHalftonePatch(ctx, -56, -68, 40, 224, "rgba(255, 56, 136, 0.62)", 9);
-    // Red mittens & coat bow tie + indigo toggle buttons
-    ctx.fillStyle = "#FF3888";
-    ctx.beginPath(); ctx.moveTo(0, -68); ctx.lineTo(-26, -46); ctx.lineTo(-8, -78); ctx.moveTo(0, -68); ctx.lineTo(26, -46); ctx.lineTo(8, -78); ctx.fill();
-    ctx.fillStyle = "#26389E";
-    ctx.fillRect(-10, -26, 22, 6);
-    ctx.fillRect(-10, 6, 22, 6);
-    ctx.fillStyle = "#FF3888";
-    ctx.fillRect(-52, 42, 114, 14);
-    ctx.beginPath(); ctx.ellipse(-60, 118, 16, 24, 0.1, 0, Math.PI * 2); ctx.ellipse(62, 118, 16, 24, -0.1, 0, Math.PI * 2); ctx.fill();
-
-    // Delicate Neck & Warm Peach Illustrated Face
-    ctx.fillStyle = "#E8C2A2";
-    ctx.fillRect(-12, -92, 24, 24);
-    ctx.fillStyle = "#FCE3C8";
-    ctx.beginPath(); ctx.ellipse(0, -134, 46, 52, 0, 0, Math.PI * 2); ctx.fill();
-    // Rosy fluorescent-pink halftone cheeks
-    for (const rx of [-26, 26]) {
-      ctx.fillStyle = "rgba(255, 56, 136, 0.42)";
-      ctx.beginPath(); ctx.arc(rx, -118, 13, 0, Math.PI * 2); ctx.fill();
-    }
-    // Expressive Indigo Eyes + Upper Eyelashes + Gentle Mouth
-    for (const ex of [-18, 18]) {
-      ctx.fillStyle = "#242A78";
-      ctx.beginPath(); ctx.ellipse(ex, -136, 8, 10.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#FAF6EA";
-      ctx.beginPath(); ctx.arc(ex + 3, -140, 3.2, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#281F5C"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(ex - 11, -148); ctx.quadraticCurveTo(ex, -154, ex + 11, -148); ctx.stroke();
-    }
-    ctx.strokeStyle = "#D83868"; ctx.lineWidth = 3.2;
-    ctx.beginPath(); ctx.arc(0, -108, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-
-    // Styled Indigo Bangs framing forehead
-    ctx.fillStyle = "#281F5C";
-    ctx.beginPath();
-    ctx.moveTo(-48, -148); ctx.quadraticCurveTo(-30, -186, 48, -156);
-    ctx.lineTo(42, -138); ctx.lineTo(18, -154); ctx.lineTo(-4, -140); ctx.lineTo(-28, -154);
-    ctx.closePath(); ctx.fill();
-
-    // Iconic Tangerine-Pink Misregistered Beret Hat!
-    ctx.fillStyle = "#FAF6EA";
-    ctx.beginPath(); ctx.ellipse(0, -194, 64, 26, -0.06, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FF3888";
-    ctx.beginPath(); ctx.ellipse(-4, -191, 58, 22, -0.06, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FF7836";
-    ctx.beginPath(); ctx.ellipse(3, -196, 56, 20, -0.06, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FFE234";
-    ctx.beginPath(); ctx.ellipse(14, -203, 22, 6, -0.08, 0, Math.PI * 2); ctx.fill();
-
-    // Giant Celebratory Pink-Orange Paper Rocket in Chorus!
-    if (action === "leap") {
-      ctx.save();
-      ctx.translate(78, -32);
-      ctx.rotate(-0.68);
-      ctx.strokeStyle = "#FAF6EA"; ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.moveTo(0, -92); ctx.bezierCurveTo(44, -36, 40, 48, 22, 82); ctx.lineTo(-22, 82); ctx.bezierCurveTo(-40, 48, -44, -36, 0, -92); ctx.closePath(); ctx.stroke();
-      ctx.fillStyle = "#FF4668"; ctx.fill();
-      ctx.fillStyle = "#FFE234"; ctx.beginPath(); ctx.arc(0, -18, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-  } else {
-    // Companion Boy in Crisp White Tailored Coat + Vibrant Fluorescent Pink Scarf (tight contoured knockout!)
-    ctx.save();
-    ctx.strokeStyle = "#FAF6EA";
-    ctx.lineWidth = 12;
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.arc(0, -138, 52, 0, Math.PI * 2);
-    ctx.moveTo(-48, -74); ctx.lineTo(48, -74); ctx.lineTo(58, 176); ctx.lineTo(-58, 176); ctx.closePath();
-    ctx.stroke();
-    ctx.restore();
-
-    // White winter coat with subtle blue indigo lapel & halftone chest shading
-    ctx.fillStyle = "#FAF6EA";
-    ctx.strokeStyle = "#26389E";
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(-46, -74); ctx.lineTo(46, -74); ctx.lineTo(56, 176); ctx.lineTo(-56, 176); ctx.closePath();
-    ctx.fill(); ctx.stroke();
-    drawHalftonePatch(ctx, -28, -56, 56, 112, "rgba(38, 56, 158, 0.28)", 9);
-
-    // Cozy Fluorescent Pink Knit Scarf wrapping neck with hanging fringe tail
-    ctx.fillStyle = "#FF3888";
-    ctx.beginPath(); ctx.roundRect(-38, -86, 76, 30, 12); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(10, -60, 28, 108, 10); ctx.fill();
-    ctx.strokeStyle = "rgba(255, 226, 52, 0.65)"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(-26, -70); ctx.lineTo(26, -70); ctx.moveTo(14, 38); ctx.lineTo(34, 38); ctx.stroke();
-
-    // Warm Peach Boy Face with Yellow Halftone Glow & Stylish Parted Indigo Hair
-    ctx.fillStyle = "#FCE3C8";
-    ctx.beginPath(); ctx.ellipse(0, -134, 46, 50, 0, 0, Math.PI * 2); ctx.fill();
-    drawHalftonePatch(ctx, -32, -148, 64, 52, "rgba(255, 214, 58, 0.44)", 8);
-    ctx.fillStyle = "#2A205C";
-    ctx.beginPath();
-    ctx.arc(0, -146, 50, Math.PI * 0.90, Math.PI * 2.10);
-    ctx.lineTo(46, -134); ctx.quadraticCurveTo(8, -166, -46, -132);
-    ctx.closePath(); ctx.fill();
-    for (const ex of [-16, 16]) {
-      ctx.fillStyle = "#242A78"; ctx.beginPath(); ctx.ellipse(ex, -134, 6.5, 8, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#FAF6EA"; ctx.beginPath(); ctx.arc(ex + 2, -137, 2.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.strokeStyle = "#FF3888"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(0, -108, 6.5, 0.12 * Math.PI, 0.88 * Math.PI); ctx.stroke();
+  g.restore();
+  g.save();
+  // A squeezed, inverted city under the baseline. Let it dissolve well before the lyric.
+  if (scene === "rooftop-dawn" || scene === "alley-lantern") {
+    g.save(); g.globalAlpha = .13; g.translate(0, base + 6); g.scale(1, -.33);
+    roofs(g, -12, 0, w, 1.27, blue, paper); g.restore();
   }
-  ctx.restore();
+  // A short second impression peeks out from one side of the blue dot, not a fourth ink.
+  g.globalCompositeOperation = "multiply";
+  g.globalAlpha = 0.17;
+  screen(g, pink, -2.7, base + 7, w + 3, h * 0.116);
+  g.globalAlpha = 0.28;
+  screen(g, blue, 0, base + 5, w, h * 0.14);
+  g.restore();
 }
-
+// A fashion croquis cut into three stencils: a single long gesture from hat to heel.
+function walker(g, t, leap, { indigo: b, fluoPink: p, yellow: y, paperWhite: white }) {
+  const wind = Math.sin(t * 2.1) * 3,
+    shift = leap ? 6 : 0;
+  const tail = [
+    [-10, -149],
+    [-33, -150, -62, -135 + wind, -100, -157 + wind],
+    [-83, -136 + wind],
+    [-98, -130 + wind],
+    [-61, -119, -39, -141, -9, -136],
+  ];
+  plate(g, b, [
+    [-13, -146],
+    [-51, -135, -61, -147 + wind, -103, -130 + wind],
+    [-69, -147 + wind, -51, -155, -14, -151],
+  ]);
+  plate(g, p, tail);
+  plate(g, "#ffd4c9", [
+    [-96, -151 + wind],
+    [-66, -135 + wind, -43, -144, -21, -144],
+    [-47, -138, -75, -134 + wind, -96, -151 + wind],
+  ]);
+  // Each leg is a separate continuous brush shape, with tapered ankles, exposed
+  // socks and an ink-trapped rubber sole; no ball-and-stick joints on the leap.
+  const knee = leap ? [-50, -44] : [-27, -42],
+    heel = leap ? [-90, -47] : [-37, -9];
+  const [kx, ky] = knee,
+    [hx, hy] = heel,
+    fx = leap ? 64 : 32,
+    fy = -14;
+  if (leap) {
+    for (const [x, y0, len] of [
+      [-106, -44, 20],
+      [-102, -39, 12],
+      [-88, -88, 28],
+      [-96, -83, 16],
+      [40, -10, 27],
+      [49, -5, 25],
+    ]) {
+      rule(g, p, x, y0, x + len, y0 - 1, 1.6);
+      rule(g, b, x + 4, y0 + 2.5, x + len * 0.75, y0 + 1.8, 0.7);
+    }
+  }
+  plate(g, b, [
+    [-18, -94],
+    [0, -90, 9, -77, 3, -67],
+    [kx + 12, ky + 6, kx + 3, ky + 10, kx - 4, ky + 9],
+    [hx - 2, hy + 3],
+    [hx, hy - 3],
+    [kx - 3, ky - 1],
+    [kx + 9, ky - 11, -23, -85, -18, -94],
+  ]);
+  plate(g, b, [
+    [-7, -82],
+    [8, -97, 18, -91, 24, -78],
+    [fx - 17, -60, fx - 14, -58, fx - 13, -53],
+    [fx + 3, fy + 1],
+    [fx - 2, fy + 4],
+    [fx - 23, -48],
+    [fx - 27, -54, 18, -58, -7, -68],
+  ]);
+  plate(g, "#7160ad", [
+    [-6, -77],
+    [18, -70, fx - 20, -59, fx - 16, -53],
+    [fx - 21, -54],
+    [18, -63, -6, -77],
+  ]);
+  for (const [x, y0, flip] of [
+    [hx, hy, -1],
+    [fx, fy, 1],
+  ]) {
+    g.save();
+    g.translate(x, y0);
+    g.scale(flip, 1);
+    plate(g, white, [
+      [-2, -5],
+      [4, -5],
+      [6, 1],
+      [-1, 2],
+    ]);
+    plate(g, p, [
+      [-2, 1],
+      [5, 0],
+      [12, 4, 18, 4, 21, 7],
+      [22, 9],
+      [-3, 9],
+    ]);
+    plate(g, b, [
+      [-3, -1],
+      [4, -2],
+      [9, 3],
+      [18, 2, 22, 5, 21, 7],
+      [3, 8],
+      [-4, 6],
+    ]);
+    rule(g, white, 7, 2, 10, 0, 0.9);
+    rule(g, white, 10, 3, 13, 1, 0.8);
+    g.restore();
+  }
+  const coat = [
+    [-17, -145],
+    [1, -151],
+    [17, -141],
+    [23, -110],
+    [6, -76],
+    [-20, -78],
+    [-40, -74, -57, -85, -64, -89],
+    [-43, -99, -31, -137, -17, -145],
+  ];
+  g.save();
+  g.translate(3, -2);
+  plate(g, p, coat);
+  g.restore();
+  plate(g, y, coat);
+  g.save();
+  g.clip();
+  g.globalCompositeOperation = "multiply";
+  plate(g, p, [
+    [-64, -94],
+    [-14, -131],
+    [-27, -81],
+    [-60, -72],
+  ]);
+  g.translate(-67, -91);
+  g.scale(0.18, 0.18);
+  screen(g, b, 0, 0, 530, 170);
+  g.restore();
+  plate(g, b, [
+    [-17, -143],
+    [-7, -147],
+    [-4, -133],
+    [-23, -109],
+    [-17, -131],
+    [-25, -131],
+  ]);
+  plate(g, p, [
+    [-2, -139],
+    [13, -138],
+    [25, -119],
+    [43 + shift, -128],
+    [47 + shift, -122],
+    [22, -106],
+    [15, -107],
+  ]);
+  plate(g, b, [
+    [43 + shift, -128],
+    [48 + shift, -132],
+    [51 + shift, -137, 53 + shift, -135],
+    [52 + shift, -131],
+    [59 + shift, -134, 61 + shift, -131],
+    [59 + shift, -127, 54 + shift, -124],
+    [47 + shift, -122],
+  ]);
+  plate(g, b, [
+    [-4, -181],
+    [-24, -187, -32, -167, -50, -165],
+    [-65, -163, -69, -170 + wind, -82, -163 + wind],
+    [-72, -165 + wind, -68, -154 + wind, -59, -156],
+    [-68, -151, -80, -153 + wind, -87, -147 + wind],
+    [-68, -151 + wind, -57, -141, -44, -149],
+    [-28, -159, -24, -147, -7, -153],
+    [8, -163],
+  ]);
+  plate(g, "#7351a3", [
+    [-71, -161 + wind],
+    [-54, -153, -49, -165, -34, -166],
+    [-43, -160, -52, -153, -59, -155],
+  ]);
+  rule(g, b, -25, -105, -13, -111, 1.6);
+  rule(g, b, -25, -103, -14, -108, 0.65);
+  plate(g, p, [
+    [1, -151],
+    [9, -149],
+    [5, -139],
+    [-1, -145],
+  ]);
+  rule(g, "#ffeb9a", 20, -116, 26, -111, 1.1);
+  // Broader cheek and a rounded, lifted bill; the nose is a small break in the keyline.
+  const profile = [
+    [12, -172],
+    [13, -168, 17, -165],
+    [19, -163, 14, -162],
+    [14, -154, 5, -153],
+  ];
+  plate(g, white, [
+    [-14, -180],
+    [4, -182, 11, -179, 12, -172],
+    ...profile.slice(1),
+    [1, -146],
+    [-11, -151],
+    [-9, -163],
+  ]);
+  g.strokeStyle = b;
+  g.lineWidth = 1.35;
+  g.beginPath();
+  g.moveTo(...profile[0]);
+  for (const curve of profile.slice(1)) g.quadraticCurveTo(...curve);
+  g.stroke();
+  rule(g, b, 6, -170, 11, -170.5, 1.6);
+  disk(g, b, 10, -169.1, 0.9);
+  plate(g, p, [
+    [-31, -176],
+    [-28, -189, -15, -194, -4, -191],
+    [5, -190, 12, -185, 16, -181],
+    [0, -174],
+    [-27, -171],
+  ]);
+  plate(g, b, [
+    [-27, -174],
+    [11, -183],
+    [18, -185, 23, -184, 21, -180],
+    [18, -177, 11, -177, 4, -174],
+    [-18, -168],
+  ]);
+  plate(g, "#ef196b", [
+    [-28, -179],
+    [-22, -189, -9, -193, -3, -190],
+    [-16, -189, -20, -182, -28, -179],
+  ]);
+  disk(g, y, -9, -162, 2.7);
+  rule(g, p, 10, -157.5, 13.1, -158, 1.05);
+  for (let j = 0; j < 3; j++) disk(g, b, -1 - j * 2, -122 + j * 10, 1.4);
+}
+// Slug and register belong to the printed page edge, not the moving illustration.
+function marks(g, w, h, u, scene, [pink, blue, yellow], cam) {
+  const zoom = cam?.z || 1,
+    cx = w / 2,
+    cy = h / 2;
+  g.save();
+  g.translate(cx + ((cam?.x ?? cx) - 2 * cx) / zoom, cy + ((cam?.y ?? cy) - 2 * cy) / zoom);
+  g.scale(1 / zoom, 1 / zoom);
+  const left = w * 0.055,
+    right = w - left,
+    top = h * 0.075;
+  g.globalAlpha = 0.7;
+  drawRegistrationMark(g, left, top, 7 * u, blue);
+  const [n, title] = ISSUES[scene];
+  g.fillStyle = blue;
+  g.font = `600 ${13 * u}px monospace`;
+  g.fillText(`F.E. ${n} / ${title}`, left + 16 * u, top + 4 * u);
+  g.globalAlpha = 0.62;
+  drawRegistrationMark(g, right, h * 0.56, 6 * u, blue);
+  [yellow, pink, blue].forEach((c, i) =>
+    box(g, c, right - 10 * u + i * 7 * u, h * 0.56 + 15 * u, 5 * u, 3 * u),
+  );
+  // The colophon lives at the corners; leave the centre strip for any lyric length.
+  const Y = h * 0.935;
+  g.globalAlpha = 0.72;
+  rule(g, blue, left, Y - 15 * u, left + w * 0.14, Y - 15 * u, u);
+  g.font = `600 ${11 * u}px monospace`;
+  g.fillText(`FIELD EDITION / ${n}`, left, Y);
+  for (let k = 0; k < 7; k++) {
+    rule(
+      g,
+      k % 2 ? pink : blue,
+      right - (35 - k * 4) * u,
+      Y - 12 * u,
+      right - (42 - k * 4) * u,
+      Y + u,
+      ((k % 3) + 1) * u,
+    );
+  }
+  g.restore();
+}
 export function createRisographZineStyle(overrides = {}) {
   const tokens = { ...DEFAULT_META.tokens, ...(overrides.tokens || {}) };
 
@@ -258,111 +588,63 @@ export function createRisographZineStyle(overrides = {}) {
         textShadow: "2px 2px 0 rgba(255, 226, 52, 0.72)",
       };
     },
-    render({ bgCtx, worldCtx, foreCtx, overscan, state }) {
-      const { geometry, tSec, shot, shotIndex, shotProgress, kick } = state;
-      const { width: W, height: H } = geometry;
-      const isPortrait = geometry.aspect === "9:16";
-      const u = geometry.unit ?? (Math.min(W, H) / 1080);
-      const fScale = getFramingScale(shot?.framing);
-      const scene = resolveNarrativeScene(shot, shotIndex);
-      const beat = kick?.impulse || 0;
-      const isClimax = scene === "rooftop-dawn" || shot?.paletteMood === "climax";
-      const bw = W + overscan * 2;
-      const bh = H + overscan * 2;
-
-      const sky = bgCtx.createLinearGradient(0, 0, 0, bh);
-      sky.addColorStop(0, tokens.bgBase || "#241E54");
-      sky.addColorStop(0.55, "#422A72");
-      sky.addColorStop(1, "#62327C");
-      bgCtx.fillStyle = sky;
-      bgCtx.fillRect(0, 0, bw, bh);
-      applyAdaptToneGlaze(bgCtx, bw, bh, tokens, DEFAULT_META.tokens);
-
-      // Sweeping diagonal halftone dot light cone behind hero (benchmark frame 15!)
-      bgCtx.save();
-      bgCtx.translate(bw * 0.5, bh * 0.42);
-      bgCtx.rotate(-0.34);
-      drawHalftonePatch(bgCtx, -bw * 0.34, -bh * 0.42, bw * 0.68, bh * 0.84, "rgba(255, 240, 232, 0.30)", 14);
-      bgCtx.restore();
-
-      // Misregistered City Skyline + Pink/Yellow Glowing Halftone Ribbon along Horizon!
-      const cityY = overscan + H * (isPortrait ? 0.54 : 0.64);
-      drawHalftonePatch(bgCtx, overscan, cityY - 120, W, 120, "rgba(255, 76, 152, 0.44)", 11);
-      for (let i = 0; i < 16; i++) {
-        const bx = overscan + i * (W / 14);
-        const bh2 = 82 + (i % 4) * 56;
-        const bw2 = W / 16;
-        bgCtx.fillStyle = "rgba(255, 56, 136, 0.38)";
-        bgCtx.fillRect(bx - 6, cityY - bh2 + 5, bw2, bh2);
-        bgCtx.fillStyle = "rgba(38, 56, 158, 0.80)";
-        bgCtx.fillRect(bx, cityY - bh2, bw2, bh2);
-        bgCtx.fillStyle = "rgba(255, 226, 52, 0.82)";
-        for (let wy = cityY - bh2 + 16; wy < cityY - 12; wy += 22) {
-          if ((i + Math.floor(wy)) % 2 === 0) bgCtx.fillRect(bx + 10, wy, 10, 8);
-        }
+    render({ bgCtx: g, worldCtx: a, overscan: o, state }) {
+      const { geometry, tSec, shot, shotIndex } = state,
+        {
+          width: W,
+          height: H,
+          unit: u,
+          safeZone: { heroZone: z },
+        } = geometry;
+      const scene = resolveNarrativeScene(shot, shotIndex),
+        inks = [tokens.fluoPink, tokens.indigo, tokens.yellow],
+        paper = tokens.paperWhite;
+      box(g, paper, 0, 0, W + 2 * o, H + 2 * o);
+      g.save();
+      g.translate(o, o);
+      g.scale(u, u);
+      illustration(g, W / u, H / u, scene, tSec, inks, paper);
+      if (scene !== "rooftop-dawn" && shot?.paletteMood === "climax") {
+        burst(g, (W * 0.78) / u, (H * 0.27) / u, (Math.min(W, H) * 0.13) / u, tSec, inks);
       }
-      bgCtx.fillStyle = "rgba(250, 246, 234, 0.34)";
-      bgCtx.fillRect(0, cityY, bw, 4);
-
-      // 2. Huge Bursting Radial Pink-Yellow Misregistered Fireworks!
-      drawRisoFirework(worldCtx, W * 0.20, H * 0.24, (isPortrait ? 200 : 270) * (1 + beat * 0.14), {
-        rays: 44, rot: tSec * 0.14, progress: clamp(0.45 + shotProgress * 0.85, 0, 1),
-      });
-      drawRisoFirework(worldCtx, W * 0.82, H * 0.26, (isPortrait ? 160 : 220) * (1 + beat * 0.12), {
-        rays: 36, rot: -tSec * 0.18, progress: clamp(0.35 + shotProgress * 0.9, 0, 1),
-      });
-
-      worldCtx.fillStyle = "#FF3888";
-      worldCtx.beginPath(); worldCtx.arc(W * 0.10 - 6, H * 0.14 + 4, 24, 0, Math.PI * 2); worldCtx.fill();
-      worldCtx.fillStyle = "#FFE234";
-      worldCtx.beginPath(); worldCtx.arc(W * 0.10, H * 0.14, 24, 0, Math.PI * 2); worldCtx.fill();
-
-      // 3. Expressive Knockout Risograph Protagonists
-      const heroBounds = [];
-      if (isClimax) {
-        const cx = W * 0.48;
-        const cy = H * (isPortrait ? 0.49 : 0.60);
-        const sc = (isPortrait ? 1.24 : 1.44) * u * fScale;
-        drawRisoCharacter(worldCtx, cx, cy, { scale: sc, variant: "beret-girl", action: "leap", tSec });
-        const hw = Math.min(W - 32, 220 * sc);
-        const hh = Math.min(geometry.safeZone.heroZone.bottom - 24, 330 * sc);
-        heroBounds.push({
-          id: "riso-leap",
-          label: "孔版跃起主角",
-          x: clamp(cx - hw * 0.5, 16, W - hw - 16),
-          y: clamp(cy - hh * 0.65, 16, geometry.safeZone.heroZone.bottom - hh),
-          w: hw,
-          h: hh,
-        });
-      } else {
-        const cy = H * (isPortrait ? 0.50 : 0.62);
-        const sc = (isPortrait ? 1.14 : 1.38) * u * fScale;
-        drawRisoCharacter(worldCtx, W * (isPortrait ? 0.32 : 0.36), cy, { scale: sc, variant: "scarf-boy", tSec });
-        drawRisoCharacter(worldCtx, W * (isPortrait ? 0.68 : 0.62), cy + 10 * u, { scale: sc, variant: "beret-girl", tSec: tSec + 0.5 });
-        const hw = Math.min(W - 32, W * 0.56 * fScale);
-        const hh = Math.min(geometry.safeZone.heroZone.bottom - 24, 320 * sc);
-        heroBounds.push({
-          id: "riso-duo",
-          label: "孔版烟花双人",
-          x: clamp(W * 0.50 - hw * 0.5, 16, W - hw - 16),
-          y: clamp(cy - hh * 0.65, 16, geometry.safeZone.heroZone.bottom - hh),
-          w: hw,
-          h: hh,
-        });
+      g.restore();
+      g.save();
+      g.globalCompositeOperation = "multiply";
+      fillPaperSurface(g, W + 2 * o, H + 2 * o, "riso-paper", 0.25);
+      g.restore();
+      const grain = dryStock(g);
+      if (grain) { g.save(); g.globalAlpha = .43; box(g,grain,0,0,W+2*o,H+2*o); g.restore(); }
+      applyAdaptToneGlaze(g, W + 2 * o, H + 2 * o, tokens, DEFAULT_META.tokens);
+      const leap = scene === "rooftop-dawn" || shot?.paletteMood === "climax",
+        f = getFramingScale(shot?.framing);
+      const s = Math.min(((z.bottom - z.top) * 0.67) / 196, ((z.right - z.left) * 0.68) / 204) * f,
+        hh = 196 * s,
+        ww = 204 * s;
+      const left = clamp(W * (leap ? 0.47 : 0.37) - 109 * s, z.left, z.right - ww),
+        bottom = z.bottom - (leap ? 0.09 : 0.025) * (z.bottom - z.top);
+      a.save();
+      a.translate(left + 109 * s, bottom);
+      a.scale(s, s);
+      walker(a, tSec, leap, tokens);
+      const wear = dryStock(a);
+      if (wear) {
+        a.save(); a.globalCompositeOperation = "source-atop"; a.globalAlpha = .45;
+        a.scale(.45,.45); box(a,wear,-245,-433,470,435); a.restore();
       }
-
-      // 4. Diagonal White-Pink Shooting Stars
-      foreCtx.save();
-      foreCtx.strokeStyle = "rgba(250, 246, 234, 0.78)";
-      foreCtx.lineWidth = 3.5;
-      for (let i = 0; i < 6; i++) {
-        const sx = ((rand(i * 53 + 7) * W + tSec * 165) % (W + 300)) - 150;
-        const sy = rand(i * 89 + 11) * H * 0.62;
-        foreCtx.beginPath(); foreCtx.moveTo(sx, sy); foreCtx.lineTo(sx + 120, sy - 82); foreCtx.stroke();
-      }
-      foreCtx.restore();
-
-      return { heroBounds };
+      a.restore();
+      marks(a, W, H, u, scene, inks, state.cam);
+      return {
+        heroBounds: [
+          {
+            id: leap ? "riso-leap" : "riso-traveler",
+            label: "孔版旅人",
+            x: left,
+            y: bottom - hh,
+            w: ww,
+            h: hh,
+          },
+        ],
+      };
     },
   };
 }
