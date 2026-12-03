@@ -74,11 +74,11 @@ versecut export  --project skills/versecut/showcase/rainy-window-song --format e
 | 主题 | 链接 |
 | :--- | :--- |
 | **在线双语有声展映站** | [suozi44.github.io/versecut](https://suozi44.github.io/versecut/) |
-| **快速入门与完整工作流** | [docs/getting-started.md](https://github.com/suozi44/versecut/blob/main/docs/getting-started.md) |
+| **快速入门与完整工作流** | [docs/README.md](https://github.com/suozi44/versecut/blob/main/docs/README.md) |
 | **剪映 / PR / 达芬奇交接指南** | [docs/nle-handoff.md](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md) |
 | **导演 Skill 与 CLI 手册** | [SKILL.md](skills/versecut/SKILL.md) · [核心 CLI 文档](skills/versecut/core/README.md) |
 | **零依赖本地 stdio MCP 适配层** | [adapters/mcp/README.md](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md) |
-| **架构、路线图与社区治理** | [开发架构](https://github.com/suozi44/versecut/blob/main/docs/development.md) · [公开路线图](https://github.com/suozi44/versecut/blob/main/docs/roadmap.md) · [贡献指南](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md) · [安全声明](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md) · [更新日志](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) |
+| **架构、路线图与社区治理** | [开发架构与路线图](https://github.com/suozi44/versecut/blob/main/docs/development.md) · [贡献指南](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md) · [安全声明](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md) · [更新日志](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) |
 
 ---
 

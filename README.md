@@ -74,11 +74,11 @@ versecut export  --project skills/versecut/showcase/rainy-window-song --format e
 | Topic | Link |
 | :--- | :--- |
 | **Live Bilingual Showcase** | [suozi44.github.io/versecut](https://suozi44.github.io/versecut/) |
-| **Getting Started & Full Workflow** | [docs/getting-started.md](https://github.com/suozi44/versecut/blob/main/docs/getting-started.md) |
+| **Getting Started & Full Workflow** | [docs/README.md](https://github.com/suozi44/versecut/blob/main/docs/README.md) |
 | **Universal NLE Handoff (`edit-kit`)** | [docs/nle-handoff.md](https://github.com/suozi44/versecut/blob/main/docs/nle-handoff.md) |
 | **Director Skill & CLI Reference** | [SKILL.md](skills/versecut/SKILL.md) · [Core CLI Manual](skills/versecut/core/README.md) |
 | **Optional Local stdio MCP Adapter** | [adapters/mcp/README.md](https://github.com/suozi44/versecut/blob/main/adapters/mcp/README.md) |
-| **Architecture, Roadmap & Governance** | [Development](https://github.com/suozi44/versecut/blob/main/docs/development.md) · [Roadmap](https://github.com/suozi44/versecut/blob/main/docs/roadmap.md) · [Contributing](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md) · [Security](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md) · [Changelog](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) |
+| **Architecture, Roadmap & Governance** | [Development & Roadmap](https://github.com/suozi44/versecut/blob/main/docs/development.md) · [Contributing](https://github.com/suozi44/versecut/blob/main/.github/CONTRIBUTING.md) · [Security](https://github.com/suozi44/versecut/blob/main/.github/SECURITY.md) · [Changelog](https://github.com/suozi44/versecut/blob/main/CHANGELOG.md) |
 
 ---
 

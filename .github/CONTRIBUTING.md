@@ -1,6 +1,6 @@
 # Contributing to Versecut (词镜)
 
-Thank you for helping improve Versecut! Please review the architecture and invariants in [docs/development.md](../docs/development.md) and [docs/roadmap.md](../docs/roadmap.md) before opening a pull request.
+Thank you for helping improve Versecut! Please review the architecture, invariants, and roadmap in [docs/development.md](../docs/development.md) before opening a pull request.
 
 ## Ground Rules
 

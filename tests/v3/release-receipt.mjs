@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { readJsonSafe, shaFile, writeJson } from '../../skills/versecut/core/utils/io.mjs';
 import { sourceStamp } from './acceptance-inputs.mjs';
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const archive = 'archive/v2-legacy-9c2a544';
+const archive = '9c2a5440c5ae070f8a78d8da834baca10e170b6d';
 const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8', windowsHide: true }).trim();
 export async function publishReceipt(dir) {
   const get = (file) => readJsonSafe(path.join(dir, file));

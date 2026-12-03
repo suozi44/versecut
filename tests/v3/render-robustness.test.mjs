@@ -239,7 +239,9 @@ test('findTool resolves ffmpeg across worker threads even when Windows PATH uses
     env.Path = pathVal;
   }
   const w = new Worker(code, { eval: true, env });
-  const [found] = await once(w, 'message');
-  await once(w, 'exit');
+  const msgP = once(w, 'message');
+  const exitP = once(w, 'exit');
+  const [[found], [exitCode]] = await Promise.all([msgP, exitP]);
+  assert.equal(exitCode, 0);
   assert.equal(found, expected);
 });
